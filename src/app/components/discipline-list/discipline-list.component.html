@@ -1,22 +1,28 @@
-<div *ngFor="let discipline of disciplines" class="table-row">
-  <uav-button
-    *ngIf="componentOptions['canAdd']"
-    icon-button
-    (click)="addToAdventurer(discipline)"
-  >
-    <fa-icon [icon]="icons.add" />
-  </uav-button>
-  <uav-button
-    *ngIf="componentOptions['canDelete']"
-    icon-button
-    (click)="removeFromAdventurer(discipline)"
-  >
-    <fa-icon [icon]="icons.remove" />
-  </uav-button>
-  <div class="discipline">
-    <div>{{ discipline.name }}</div>
-    <div class="description">{{ discipline.description }}</div>
+@for (discipline of disciplines; track discipline) {
+  <div class="table-row">
+    @if (componentOptions['canAdd']) {
+      <uav-button
+        icon-button
+        (click)="addToAdventurer(discipline)"
+        >
+        <fa-icon [icon]="icons.add" />
+      </uav-button>
+    }
+    @if (componentOptions['canDelete']) {
+      <uav-button
+        icon-button
+        (click)="removeFromAdventurer(discipline)"
+        >
+        <fa-icon [icon]="icons.remove" />
+      </uav-button>
+    }
+    <div class="discipline">
+      <div>{{ discipline.name }}</div>
+      <div class="description">{{ discipline.description }}</div>
+    </div>
   </div>
-</div>
+}
 
-<div *ngIf="!disciplines.length">Aucune discipline</div>
+@if (!disciplines.length) {
+  <div>Aucune discipline</div>
+}

@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { coerceBoolean } from '@core/coercion';
 import { CoercedBoolean } from '@core/common-types';
 
 @Component({
     selector: 'uav-number-input',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './number-input.component.html',
     styleUrls: ['./number-input.component.scss']
 })

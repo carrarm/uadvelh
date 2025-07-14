@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Input, OnInit } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { CheckboxComponent } from '@components/checkbox/checkbox.component';
@@ -11,7 +11,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
     selector: 'uav-discipline-list',
-    imports: [CommonModule, CheckboxComponent, ButtonComponent, FontAwesomeModule],
+    imports: [CheckboxComponent, ButtonComponent, FontAwesomeModule],
     templateUrl: './discipline-list.component.html',
     styleUrls: ['./discipline-list.component.scss']
 })

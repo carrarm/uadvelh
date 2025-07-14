@@ -8,7 +8,7 @@
         hideButtons
         [value]="currentChapter"
         (valueChange)="changeChapter($event)"
-      />
+        />
     </div>
     <uav-adventurer-stats />
 
@@ -42,30 +42,35 @@
   </div>
 </div>
 
-<uav-dialog
-  *ngIf="disciplineEditorOpen"
-  title="Sélection des disciplines"
-  (closed)="toggleDisciplineEditor()"
->
-  <uav-discipline-editor />
-</uav-dialog>
+@if (disciplineEditorOpen) {
+  <uav-dialog
+    title="Sélection des disciplines"
+    (closed)="toggleDisciplineEditor()"
+    >
+    <uav-discipline-editor />
+  </uav-dialog>
+}
 
-<uav-dialog
-  *ngIf="weaponEditorOpen"
-  title="Sélection des armes"
-  (closed)="toggleWeaponEditor()"
->
-  <uav-weapon-editor />
-</uav-dialog>
+@if (weaponEditorOpen) {
+  <uav-dialog
+    title="Sélection des armes"
+    (closed)="toggleWeaponEditor()"
+    >
+    <uav-weapon-editor />
+  </uav-dialog>
+}
 
-<uav-dialog
-  *ngIf="specialItemEditorOpen"
-  title="Objets spéciaux"
-  (closed)="toggleSpecialItemEditor()"
->
-  <uav-object-editor special />
-</uav-dialog>
+@if (specialItemEditorOpen) {
+  <uav-dialog
+    title="Objets spéciaux"
+    (closed)="toggleSpecialItemEditor()"
+    >
+    <uav-object-editor special />
+  </uav-dialog>
+}
 
-<uav-dialog *ngIf="itemEditorOpen" title="Objets" (closed)="toggleItemEditor()">
-  <uav-object-editor />
-</uav-dialog>
+@if (itemEditorOpen) {
+  <uav-dialog title="Objets" (closed)="toggleItemEditor()">
+    <uav-object-editor />
+  </uav-dialog>
+}

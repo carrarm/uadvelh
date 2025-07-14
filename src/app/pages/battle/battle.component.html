@@ -1,6 +1,6 @@
 <h1>Combat</h1>
 
-<ng-container *ngIf="battleOngoing; else battleConfig">
+@if (battleOngoing) {
   <div class="wrapper">
     <div class="configuration">
       <div class="row">
@@ -9,10 +9,9 @@
           unit="END"
           [(value)]="adventurerEnd"
           (valueChange)="manualBlow()"
-        />
+          />
       </div>
     </div>
-
     <div class="configuration">
       <div class="row">
         <h2>Ennemi</h2>
@@ -20,23 +19,23 @@
       </div>
     </div>
   </div>
-
   <div class="battle-log">
     <div class="title">
       <h2>Feuille de combat</h2>
       <uav-button (click)="cancelBattle()">Annuler le combat</uav-button>
     </div>
-
     <div class="blow-row">
-      <ng-container *ngIf="battleDone; else addBlow">
-        <span *ngIf="adventurerEnd === 0">Vous avez été vaincu</span>
-        <span *ngIf="foeEnd === 0">Vous avez vaincu l'ennemi !</span>
+      @if (battleDone) {
+        @if (adventurerEnd === 0) {
+          <span>Vous avez été vaincu</span>
+        }
+        @if (foeEnd === 0) {
+          <span>Vous avez vaincu l'ennemi !</span>
+        }
         <uav-button type="primary" (click)="battleCompleted()">
           Terminer le combat
         </uav-button>
-      </ng-container>
-
-      <ng-template #addBlow>
+      } @else {
         <span>Puissance de l'attaque</span>
         <uav-number-input [(value)]="blowStrength" />
         <uav-button icon-button (click)="randomAttack()">
@@ -46,48 +45,41 @@
           <fa-icon [icon]="icons.fight" size="xl" />
           Attaquer
         </uav-button>
-      </ng-template>
+      }
     </div>
-
-    <div *ngFor="let blow of blowHistory">
-      <div>Loup Solitaire a perdu {{ blow.adventurerLostEnd }} END</div>
-      <div>L'ennemi a perdu {{ blow.foeLostEnd }} END</div>
-    </div>
+    @for (blow of blowHistory; track blow) {
+      <div>
+        <div>Loup Solitaire a perdu {{ blow.adventurerLostEnd }} END</div>
+        <div>L'ennemi a perdu {{ blow.foeLostEnd }} END</div>
+      </div>
+    }
   </div>
-</ng-container>
-
-<ng-template #battleConfig>
+} @else {
   <div class="wrapper">
     <div class="configuration">
       <h2>Loup Solitaire</h2>
-
       <div class="row">
         <span>Habilité de base</span>
         <uav-number-input unit="HAB" hideButtons readonly [value]="config.startingHab" />
       </div>
-
       <uav-weapon-list
         fromAdventurer
         readonly
         canSelect
         (selected)="config.weaponHab = $event.habModifier"
-      />
-
+        />
       <div class="row">
         <span>Modificateur</span>
         <uav-number-input unit="HAB" [(value)]="config.habModifier" />
       </div>
     </div>
-
     <div class="foe-wrapper">
       <div class="configuration">
         <h2>Ennemi</h2>
-
         <div class="row">
           <span>Habilité</span>
           <uav-number-input unit="HAB" [(value)]="config.foeHab" />
         </div>
-
         <div class="row">
           <span>Endurance</span>
           <uav-number-input unit="END" [(value)]="foeEnd" />
@@ -101,6 +93,6 @@
       </div>
     </div>
   </div>
-
   <uav-button type="primary" (click)="startBattle()">Démarrer le combat</uav-button>
-</ng-template>
+}
+

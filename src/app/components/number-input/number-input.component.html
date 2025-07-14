@@ -1,16 +1,22 @@
-<div *ngIf="label" class="input-field-label">{{ label }}</div>
+@if (label) {
+  <div class="input-field-label">{{ label }}</div>
+}
 <div class="wrapper input-field">
-  <div class="modifiers" *ngIf="hasModifierButtons">
-    <div (click)="addValue(-1)">-1</div>
-  </div>
+  @if (hasModifierButtons) {
+    <div class="modifiers">
+      <div (click)="addValue(-1)">-1</div>
+    </div>
+  }
   <input
     type="number"
     [value]="value"
     (change)="onChange($event)"
     [readOnly]="isReadOnly"
-  />
+    />
   <div class="unit">{{ unit }}</div>
-  <div class="modifiers" *ngIf="hasModifierButtons">
-    <div (click)="addValue(1)">+1</div>
-  </div>
+  @if (hasModifierButtons) {
+    <div class="modifiers">
+      <div (click)="addValue(1)">+1</div>
+    </div>
+  }
 </div>

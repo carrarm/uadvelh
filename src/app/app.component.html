@@ -5,9 +5,11 @@
   <div routerLink="/combat" routerLinkActive="actif">
     <fa-icon [icon]="icones.combat" size="lg" />
   </div>
-  <div *ngIf="false" routerLink="/historique" routerLinkActive="actif">
-    <fa-icon [icon]="icones.historique" size="lg" />
-  </div>
+  @if (false) {
+    <div routerLink="/historique" routerLinkActive="actif">
+      <fa-icon [icon]="icones.historique" size="lg" />
+    </div>
+  }
 </div>
 <div class="contenu-principal">
   <router-outlet />

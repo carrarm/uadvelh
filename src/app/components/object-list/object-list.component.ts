@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -14,12 +14,11 @@ import { Subscription } from 'rxjs';
 @Component({
     selector: 'uav-object-list',
     imports: [
-        ButtonComponent,
-        CommonModule,
-        FontAwesomeModule,
-        NumberInputComponent,
-        TextInputComponent,
-    ],
+    ButtonComponent,
+    FontAwesomeModule,
+    NumberInputComponent,
+    TextInputComponent
+],
     templateUrl: './object-list.component.html',
     styleUrls: ['./object-list.component.scss']
 })
