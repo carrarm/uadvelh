@@ -8,7 +8,7 @@ describe('WeaponListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [WeaponListComponent]
+      imports: [WeaponListComponent],
     });
     fixture = TestBed.createComponent(WeaponListComponent);
     component = fixture.componentInstance;

@@ -8,6 +8,7 @@ import { Subscription } from 'rxjs';
   selector: 'uav-adventurer-stats',
   templateUrl: './adventurer-stats.component.html',
   styleUrls: ['./adventurer-stats.component.scss'],
+  standalone: false,
 })
 export class AdventurerStatsComponent implements OnDestroy {
   public adventurerTitle = '';

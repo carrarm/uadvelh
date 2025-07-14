@@ -8,7 +8,7 @@ describe('TextInputComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [TextInputComponent]
+      imports: [TextInputComponent],
     });
     fixture = TestBed.createComponent(TextInputComponent);
     component = fixture.componentInstance;

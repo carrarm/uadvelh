@@ -1,10 +1,8 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'uav-text-input',
-  standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './text-input.component.html',
   styleUrls: ['./text-input.component.scss'],
 })

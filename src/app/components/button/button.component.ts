@@ -5,7 +5,6 @@ import { CoercedBoolean } from '@core/common-types';
 
 @Component({
   selector: 'uav-button',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss'],

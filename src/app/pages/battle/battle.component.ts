@@ -9,6 +9,7 @@ import { Subscription } from 'rxjs';
   selector: 'uav-battle',
   templateUrl: './battle.component.html',
   styleUrls: ['./battle.component.scss'],
+  standalone: false,
 })
 export class BattleComponent implements OnDestroy {
   public adventurer = this.adventurerService.adventurer;

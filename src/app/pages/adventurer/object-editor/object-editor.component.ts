@@ -7,6 +7,7 @@ import { InventoryService } from '@core/services/inventory.service';
   selector: 'uav-object-editor',
   templateUrl: './object-editor.component.html',
   styleUrls: ['./object-editor.component.scss'],
+  standalone: false,
 })
 export class ObjectEditorComponent {
   @Input() special?: CoercedBoolean;

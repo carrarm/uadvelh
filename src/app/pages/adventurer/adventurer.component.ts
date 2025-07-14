@@ -5,6 +5,7 @@ import { AdventurerService } from '@core/services/adventurer.service';
   selector: 'uav-adventurer',
   templateUrl: './adventurer.component.html',
   styleUrls: ['./adventurer.component.scss'],
+  standalone: false,
 })
 export class AdventurerComponent {
   public disciplineEditorOpen = false;

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -16,8 +15,7 @@ import {
 
 @Component({
   selector: 'uav-weapon-list',
-  standalone: true,
-  imports: [ButtonComponent, CommonModule, FontAwesomeModule, NumberInputComponent],
+  imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
   templateUrl: './weapon-list.component.html',
   styleUrls: ['./weapon-list.component.scss'],
 })

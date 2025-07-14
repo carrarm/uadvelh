@@ -1,7 +1,5 @@
-import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
-import { CheckboxComponent } from '@components/checkbox/checkbox.component';
 import { CoercedProperties, coerceAll } from '@core/coercion';
 import { CoercedBoolean } from '@core/common-types';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
@@ -11,8 +9,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'uav-discipline-list',
-  standalone: true,
-  imports: [CommonModule, CheckboxComponent, ButtonComponent, FontAwesomeModule],
+  imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './discipline-list.component.html',
   styleUrls: ['./discipline-list.component.scss'],
 })

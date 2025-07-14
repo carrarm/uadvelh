@@ -8,7 +8,7 @@ describe('DialogComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [DialogComponent]
+      imports: [DialogComponent],
     });
     fixture = TestBed.createComponent(DialogComponent);
     component = fixture.componentInstance;

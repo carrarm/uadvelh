@@ -1,39 +1,48 @@
-<div *ngIf="!componentOptions['special'] && hasReachedMaxLimit" class="warning">
-  Vous ne pouvez avoir que 8 objets au maximum dans votre sac (repas inclus).
-</div>
-
-<div *ngIf="componentOptions['canCreate']" class="add-object-field">
-  <uav-text-input label="Objet" [(value)]="newObject.name" />
-  <uav-number-input label="Endurance" [(value)]="newObject.endModifier" />
-  <uav-number-input label="Habileté" [(value)]="newObject.habModifier" />
-  <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>
-</div>
-
-<div *ngFor="let obj of objects" class="table-row">
-  <div class="object">
-    <uav-button
-      *ngIf="componentOptions['canDelete']"
-      icon-button
-      (click)="removeObject(obj)"
-    >
-      <fa-icon [icon]="icons.delete" />
-    </uav-button>
-    <uav-button
-      *ngIf="componentOptions['history']"
-      icon-button
-      (click)="addFromHistory(obj)"
-    >
-      <fa-icon [icon]="icons.add" />
-    </uav-button>
-    <uav-number-input
-      *ngIf="componentOptions['hasQuantity']"
-      [value]="obj.quantity"
-      (valueChange)="updateObjectQuantity(obj, $event)"
-    />
-    <div>{{ obj.name }}</div>
-    <div class="uav-chip" *ngIf="obj.habModifier">{{ obj.habModifier }} HAB</div>
-    <div class="uav-chip" *ngIf="obj.endModifier">{{ obj.endModifier }} END</div>
+@if (!componentOptions['special'] && hasReachedMaxLimit) {
+  <div class="warning">
+    Vous ne pouvez avoir que 8 objets au maximum dans votre sac (repas inclus).
   </div>
-</div>
+}
 
-<div *ngIf="!objects.length">Aucun objet</div>
+@if (componentOptions['canCreate']) {
+  <div class="add-object-field">
+    <uav-text-input label="Objet" [(value)]="newObject.name" />
+    <uav-number-input label="Endurance" [(value)]="newObject.endModifier" />
+    <uav-number-input label="Habileté" [(value)]="newObject.habModifier" />
+    <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>
+  </div>
+}
+
+@for (obj of objects; track obj) {
+  <div class="table-row">
+    <div class="object">
+      @if (componentOptions['canDelete']) {
+        <uav-button icon-button (click)="removeObject(obj)">
+          <fa-icon [icon]="icons.delete" />
+        </uav-button>
+      }
+      @if (componentOptions['history']) {
+        <uav-button icon-button (click)="addFromHistory(obj)">
+          <fa-icon [icon]="icons.add" />
+        </uav-button>
+      }
+      @if (componentOptions['hasQuantity']) {
+        <uav-number-input
+          [value]="obj.quantity"
+          (valueChange)="updateObjectQuantity(obj, $event)"
+        />
+      }
+      <div>{{ obj.name }}</div>
+      @if (obj.habModifier) {
+        <div class="uav-chip">{{ obj.habModifier }} HAB</div>
+      }
+      @if (obj.endModifier) {
+        <div class="uav-chip">{{ obj.endModifier }} END</div>
+      }
+    </div>
+  </div>
+}
+
+@if (!objects.length) {
+  <div>Aucun objet</div>
+}
