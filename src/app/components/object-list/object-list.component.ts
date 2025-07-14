@@ -12,17 +12,16 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'uav-object-list',
-  standalone: true,
-  imports: [
-    ButtonComponent,
-    CommonModule,
-    FontAwesomeModule,
-    NumberInputComponent,
-    TextInputComponent,
-  ],
-  templateUrl: './object-list.component.html',
-  styleUrls: ['./object-list.component.scss'],
+    selector: 'uav-object-list',
+    imports: [
+        ButtonComponent,
+        CommonModule,
+        FontAwesomeModule,
+        NumberInputComponent,
+        TextInputComponent,
+    ],
+    templateUrl: './object-list.component.html',
+    styleUrls: ['./object-list.component.scss']
 })
 export class ObjectListComponent implements OnInit, OnDestroy {
   @Input() history?: CoercedBoolean;

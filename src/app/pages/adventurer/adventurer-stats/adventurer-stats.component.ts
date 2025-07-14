@@ -5,9 +5,10 @@ import { AdventurerService } from '@core/services/adventurer.service';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'uav-adventurer-stats',
-  templateUrl: './adventurer-stats.component.html',
-  styleUrls: ['./adventurer-stats.component.scss'],
+    selector: 'uav-adventurer-stats',
+    templateUrl: './adventurer-stats.component.html',
+    styleUrls: ['./adventurer-stats.component.scss'],
+    standalone: false
 })
 export class AdventurerStatsComponent implements OnDestroy {
   public adventurerTitle = '';

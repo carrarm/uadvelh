@@ -4,11 +4,10 @@ import { coerceBoolean } from '@core/coercion';
 import { CoercedBoolean } from '@core/common-types';
 
 @Component({
-  selector: 'uav-number-input',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './number-input.component.html',
-  styleUrls: ['./number-input.component.scss'],
+    selector: 'uav-number-input',
+    imports: [CommonModule],
+    templateUrl: './number-input.component.html',
+    styleUrls: ['./number-input.component.scss']
 })
 export class NumberInputComponent {
   @Input() unit?: string;

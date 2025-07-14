@@ -15,11 +15,10 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'uav-weapon-list',
-  standalone: true,
-  imports: [ButtonComponent, CommonModule, FontAwesomeModule, NumberInputComponent],
-  templateUrl: './weapon-list.component.html',
-  styleUrls: ['./weapon-list.component.scss'],
+    selector: 'uav-weapon-list',
+    imports: [ButtonComponent, CommonModule, FontAwesomeModule, NumberInputComponent],
+    templateUrl: './weapon-list.component.html',
+    styleUrls: ['./weapon-list.component.scss']
 })
 export class WeaponListComponent implements OnInit {
   @Input() fromAdventurer?: CoercedBoolean;

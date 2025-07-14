@@ -10,11 +10,10 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  selector: 'uav-discipline-list',
-  standalone: true,
-  imports: [CommonModule, CheckboxComponent, ButtonComponent, FontAwesomeModule],
-  templateUrl: './discipline-list.component.html',
-  styleUrls: ['./discipline-list.component.scss'],
+    selector: 'uav-discipline-list',
+    imports: [CommonModule, CheckboxComponent, ButtonComponent, FontAwesomeModule],
+    templateUrl: './discipline-list.component.html',
+    styleUrls: ['./discipline-list.component.scss']
 })
 export class DisciplineListComponent implements OnInit {
   @Input() fromAdventurer?: CoercedBoolean;

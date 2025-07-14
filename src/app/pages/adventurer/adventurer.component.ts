@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
-  selector: 'uav-adventurer',
-  templateUrl: './adventurer.component.html',
-  styleUrls: ['./adventurer.component.scss'],
+    selector: 'uav-adventurer',
+    templateUrl: './adventurer.component.html',
+    styleUrls: ['./adventurer.component.scss'],
+    standalone: false
 })
 export class AdventurerComponent {
   public disciplineEditorOpen = false;
