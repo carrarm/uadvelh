@@ -17,18 +17,12 @@
   <div class="table-row">
     <div class="object">
       @if (componentOptions['canDelete']) {
-        <uav-button
-          icon-button
-          (click)="removeObject(obj)"
-          >
+        <uav-button icon-button (click)="removeObject(obj)">
           <fa-icon [icon]="icons.delete" />
         </uav-button>
       }
       @if (componentOptions['history']) {
-        <uav-button
-          icon-button
-          (click)="addFromHistory(obj)"
-          >
+        <uav-button icon-button (click)="addFromHistory(obj)">
           <fa-icon [icon]="icons.add" />
         </uav-button>
       }
@@ -36,7 +30,7 @@
         <uav-number-input
           [value]="obj.quantity"
           (valueChange)="updateObjectQuantity(obj, $event)"
-          />
+        />
       }
       <div>{{ obj.name }}</div>
       @if (obj.habModifier) {

@@ -8,7 +8,7 @@ describe('DisciplineListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [DisciplineListComponent]
+      imports: [DisciplineListComponent],
     });
     fixture = TestBed.createComponent(DisciplineListComponent);
     component = fixture.componentInstance;

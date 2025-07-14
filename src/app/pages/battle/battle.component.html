@@ -9,7 +9,7 @@
           unit="END"
           [(value)]="adventurerEnd"
           (valueChange)="manualBlow()"
-          />
+        />
       </div>
     </div>
     <div class="configuration">
@@ -67,7 +67,7 @@
         readonly
         canSelect
         (selected)="config.weaponHab = $event.habModifier"
-        />
+      />
       <div class="row">
         <span>Modificateur</span>
         <uav-number-input unit="HAB" [(value)]="config.habModifier" />
@@ -95,4 +95,3 @@
   </div>
   <uav-button type="primary" (click)="startBattle()">Démarrer le combat</uav-button>
 }
-

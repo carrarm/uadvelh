@@ -6,10 +6,10 @@ import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'uav-battle',
-    templateUrl: './battle.component.html',
-    styleUrls: ['./battle.component.scss'],
-    standalone: false
+  selector: 'uav-battle',
+  templateUrl: './battle.component.html',
+  styleUrls: ['./battle.component.scss'],
+  standalone: false,
 })
 export class BattleComponent implements OnDestroy {
   public adventurer = this.adventurerService.adventurer;

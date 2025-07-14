@@ -1,4 +1,3 @@
-
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -15,10 +14,10 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-    selector: 'uav-weapon-list',
-    imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
-    templateUrl: './weapon-list.component.html',
-    styleUrls: ['./weapon-list.component.scss']
+  selector: 'uav-weapon-list',
+  imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
+  templateUrl: './weapon-list.component.html',
+  styleUrls: ['./weapon-list.component.scss'],
 })
 export class WeaponListComponent implements OnInit {
   @Input() fromAdventurer?: CoercedBoolean;

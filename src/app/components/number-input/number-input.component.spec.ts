@@ -8,7 +8,7 @@ describe('NumberInputComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [NumberInputComponent]
+      imports: [NumberInputComponent],
     });
     fixture = TestBed.createComponent(NumberInputComponent);
     component = fixture.componentInstance;

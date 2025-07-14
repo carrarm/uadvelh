@@ -1,4 +1,3 @@
-
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -12,15 +11,10 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 import { Subscription } from 'rxjs';
 
 @Component({
-    selector: 'uav-object-list',
-    imports: [
-    ButtonComponent,
-    FontAwesomeModule,
-    NumberInputComponent,
-    TextInputComponent
-],
-    templateUrl: './object-list.component.html',
-    styleUrls: ['./object-list.component.scss']
+  selector: 'uav-object-list',
+  imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent, TextInputComponent],
+  templateUrl: './object-list.component.html',
+  styleUrls: ['./object-list.component.scss'],
 })
 export class ObjectListComponent implements OnInit, OnDestroy {
   @Input() history?: CoercedBoolean;
