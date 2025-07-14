@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--table-row-space);
+}
+
+.weapon {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .name {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  fa-icon {
+    color: #2dbb0e;
+  }
+}
+
+.warning {
+  color: #e8d000;
+  font-size: small;
+  margin-bottom: 1rem;
+}

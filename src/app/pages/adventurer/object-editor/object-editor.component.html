@@ -1,0 +1,10 @@
+<div>
+  <div class="section-title">Possédés</div>
+  <uav-object-list owned canCreate canDelete [special]="special" />
+</div>
+
+<div class="section">
+  <div class="section-title">Objets récents</div>
+  <uav-button (click)="clearHistory()">Effacer l'historique</uav-button>
+  <uav-object-list [special]="special" history />
+</div>

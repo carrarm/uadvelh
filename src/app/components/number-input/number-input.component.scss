@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  width: fit-content;
+  text-align: center;
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 2.8rem;
+    font-size: large;
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+
+  .unit {
+    font-size: small;
+    font-family: var(--title-font-family);
+    color: white;
+    width: 2.5rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .modifiers {
+    display: flex;
+    align-items: center;
+
+    div {
+      padding: 0.5rem 0.7rem;
+      font-size: small;
+      color: #989898;
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<div
+  [ngClass]="{
+    'icon-button': isIconButton,
+    'no-background': hideBackground,
+    elevated: hasShadow
+  }"
+  [class]="type"
+>
+  <ng-content />
+</div>

@@ -1,0 +1,4 @@
+<div *ngIf="label" class="input-field-label">{{ label }}</div>
+<div class="input-field">
+  <input [value]="value" (change)="onChange($event)" />
+</div>

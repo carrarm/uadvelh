@@ -1,0 +1,26 @@
+<div class="wrapper">
+  <div class="adventurer-title">{{ adventurerTitle }}</div>
+  <div class="editable-stats">
+    <div class="stat">
+      <uav-number-input
+        label="Habilité"
+        [value]="adventurer.hab"
+        (valueChange)="adventurer.updateHab($event)"
+      />
+    </div>
+    <div class="stat">
+      <uav-number-input
+        label="Endurance"
+        [value]="adventurer.end"
+        (valueChange)="adventurer.updateEnd($event)"
+      />
+    </div>
+    <div class="stat">
+      <uav-number-input
+        label="Bourse"
+        [value]="adventurer.purse"
+        (valueChange)="adventurer.updatePurse($event)"
+      />
+    </div>
+  </div>
+</div>

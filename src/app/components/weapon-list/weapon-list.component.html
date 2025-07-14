@@ -1,0 +1,43 @@
+<div *ngIf="componentOptions['fromAdventurer'] && weapons.length > 2" class="warning">
+  Vous ne pouvez avoir que deux armes en votre possession
+</div>
+<div *ngFor="let weapon of weapons" class="table-row">
+  <uav-button
+    *ngIf="componentOptions['canAdd']"
+    icon-button
+    (click)="addToAdventurer(weapon)"
+  >
+    <fa-icon [icon]="icons.add" />
+  </uav-button>
+  <uav-button
+    *ngIf="componentOptions['canDelete']"
+    icon-button
+    (click)="removeFromAdventurer(weapon)"
+  >
+    <fa-icon [icon]="icons.remove" />
+  </uav-button>
+  <uav-button
+    *ngIf="componentOptions['canSelect']"
+    icon-button
+    (click)="selectWeapon(weapon)"
+  >
+    <fa-icon [icon]="icons.select" />
+  </uav-button>
+  <div class="weapon">
+    <div class="name">
+      {{ weapon.name }}
+      <span class="uav-chip" *ngIf="componentOptions['readonly'] && weapon.habModifier">
+        {{ weapon.habModifier }} HAB
+      </span>
+    </div>
+    <uav-number-input
+      *ngIf="componentOptions['hasModifiers']"
+      unit="HAB"
+      [value]="weapon.habModifier"
+      (valueChange)="modifyStat(weapon, $event)"
+    />
+    <fa-icon *ngIf="weapon === selectedWeapon" [icon]="icons.selected" size="lg" />
+  </div>
+</div>
+
+<div *ngIf="!weapons.length">Aucune arme</div>

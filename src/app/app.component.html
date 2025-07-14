@@ -1,0 +1,14 @@
+<div class="onglets">
+  <div routerLink="/aventurier" routerLinkActive="actif">
+    <fa-icon [icon]="icones.aventurier" size="lg" />
+  </div>
+  <div routerLink="/combat" routerLinkActive="actif">
+    <fa-icon [icon]="icones.combat" size="lg" />
+  </div>
+  <div *ngIf="false" routerLink="/historique" routerLinkActive="actif">
+    <fa-icon [icon]="icones.historique" size="lg" />
+  </div>
+</div>
+<div class="contenu-principal">
+  <router-outlet />
+</div>

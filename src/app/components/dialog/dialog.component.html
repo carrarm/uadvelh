@@ -1,0 +1,13 @@
+<div class="overlay" (click)="closed.emit()">
+  <div class="dialog-body" (click)="$event.stopImmediatePropagation()">
+    <div class="dialog-title">
+      <div>{{ title }}</div>
+      <uav-button icon-button no-background (click)="closed.emit()">
+        <fa-icon [icon]="icons.close" size="xs" />
+      </uav-button>
+    </div>
+    <div class="dialog-content">
+      <ng-content slot="[dialog-content]" />
+    </div>
+  </div>
+</div>
