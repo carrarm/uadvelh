@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
@@ -8,13 +8,13 @@ import { AdventurerService } from '@core/services/adventurer.service';
   standalone: false,
 })
 export class AdventurerComponent {
+  private adventurerService = inject(AdventurerService);
+
   public disciplineEditorOpen = false;
   public weaponEditorOpen = false;
   public specialItemEditorOpen = false;
   public itemEditorOpen = false;
   public currentChapter = this.adventurerService.currentChapter.getValue();
-
-  constructor(private adventurerService: AdventurerService) {}
 
   public toggleDisciplineEditor(): void {
     this.disciplineEditorOpen = !this.disciplineEditorOpen;

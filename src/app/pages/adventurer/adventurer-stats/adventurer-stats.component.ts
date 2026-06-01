@@ -1,8 +1,8 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Adventurer } from '@core/data/adventurer';
 import { getAdventurerTitle } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'uav-adventurer-stats',
@@ -10,24 +10,18 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./adventurer-stats.component.scss'],
   standalone: false,
 })
-export class AdventurerStatsComponent implements OnDestroy {
+export class AdventurerStatsComponent {
+  private readonly adventurerService = inject(AdventurerService);
   public adventurerTitle = '';
   public adventurer: Adventurer;
 
-  private subscriptions = new Subscription();
-
-  constructor(adventurerService: AdventurerService) {
-    this.subscriptions.add(
-      adventurerService.disciplines
-        .getStream()
-        .subscribe(
-          (disciplines) => (this.adventurerTitle = getAdventurerTitle(disciplines.length))
-        )
-    );
-    this.adventurer = adventurerService.adventurer;
-  }
-
-  ngOnDestroy(): void {
-    this.subscriptions.unsubscribe();
+  constructor() {
+    this.adventurerService.disciplines
+      .getStream()
+      .pipe(takeUntilDestroyed())
+      .subscribe(
+        (disciplines) => (this.adventurerTitle = getAdventurerTitle(disciplines.length, 0))
+      );
+    this.adventurer = this.adventurerService.adventurer;
   }
 }

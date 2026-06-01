@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ContextItem } from '@core/context-item';
 import { Battle } from '@core/data/battle';
 import { getBlow } from '@core/data/blow-table';
@@ -9,9 +9,10 @@ import { AdventurerService } from './adventurer.service';
   providedIn: 'root',
 })
 export class BattleService {
+  private readonly adventurerService = inject(AdventurerService);
+  
   private activeBattle = new ContextItem<Battle | undefined>('active-battle', undefined);
 
-  constructor(private adventurerService: AdventurerService) {}
 
   public startBattle(battle: Battle): void {
     this.activeBattle.setValue(battle);

@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { BattleBlow, BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
@@ -12,6 +12,9 @@ import { Subscription } from 'rxjs';
   standalone: false,
 })
 export class BattleComponent implements OnDestroy {
+  private readonly adventurerService = inject(AdventurerService);
+  private readonly battleService = inject(BattleService);
+
   public adventurer = this.adventurerService.adventurer;
   public config: BattleConfiguration = {
     startingHab: this.adventurer.hab,
@@ -32,10 +35,9 @@ export class BattleComponent implements OnDestroy {
 
   private subscription: Subscription;
 
-  constructor(
-    private adventurerService: AdventurerService,
-    private battleService: BattleService
-  ) {
+  constructor() {
+    const battleService = this.battleService;
+
     this.subscription = battleService.getActiveBattle().subscribe((battle) => {
       if (battle) {
         this.battleOngoing = true;
