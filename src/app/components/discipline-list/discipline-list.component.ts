@@ -1,6 +1,5 @@
 import { Component, input, inject, computed, booleanAttribute } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
-import { CoercedProperties, coerceAll } from '@core/coercion';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';

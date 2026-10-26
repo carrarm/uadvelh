@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
-import { CoercedProperties, coerceAll } from '@core/coercion';
 import { WEAPONS, Weapon } from '@core/data/objects';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
