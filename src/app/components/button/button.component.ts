@@ -1,8 +1,15 @@
-import { booleanAttribute, Component, Input, input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  Input,
+  input,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   selector: 'uav-button',
   templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./button.component.scss'],
 })
 export class ButtonComponent {

@@ -1,4 +1,4 @@
-import { Component, output, input } from '@angular/core';
+import { Component, output, input, ChangeDetectionStrategy } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
@@ -7,6 +7,7 @@ import { faClose } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-dialog',
   imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dialog.component.scss'],
 })
 export class DialogComponent {

@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
   selector: 'uav-adventurer',
   templateUrl: './adventurer.component.html',
   styleUrls: ['./adventurer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AdventurerComponent {

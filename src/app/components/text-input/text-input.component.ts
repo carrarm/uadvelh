@@ -1,9 +1,17 @@
-import { Component, Input, input, model, output } from '@angular/core';
+import {
+  Component,
+  Input,
+  input,
+  model,
+  output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   selector: 'uav-text-input',
   imports: [],
   templateUrl: './text-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./text-input.component.scss'],
 })
 export class TextInputComponent {

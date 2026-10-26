@@ -1,9 +1,18 @@
-import { booleanAttribute, Component, Input, input, model, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  Input,
+  input,
+  model,
+  output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 @Component({
   selector: 'uav-number-input',
   imports: [],
   templateUrl: './number-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./number-input.component.scss'],
 })
 export class NumberInputComponent {

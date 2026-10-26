@@ -1,4 +1,11 @@
-import { Component, input, inject, computed, booleanAttribute } from '@angular/core';
+import {
+  Component,
+  input,
+  inject,
+  computed,
+  booleanAttribute,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
@@ -9,6 +16,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-discipline-list',
   imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './discipline-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./discipline-list.component.scss'],
 })
 export class DisciplineListComponent {

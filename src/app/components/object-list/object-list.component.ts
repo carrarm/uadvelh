@@ -8,6 +8,7 @@ import {
   signal,
   computed,
   effect,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -21,6 +22,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-object-list',
   imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent, TextInputComponent],
   templateUrl: './object-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./object-list.component.scss'],
 })
 export class ObjectListComponent {

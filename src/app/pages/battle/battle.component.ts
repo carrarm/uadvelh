@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { BattleBlow, BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
@@ -8,6 +8,7 @@ import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-battle',
   templateUrl: './battle.component.html',
   styleUrls: ['./battle.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class BattleComponent {
