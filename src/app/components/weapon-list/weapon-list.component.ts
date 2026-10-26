@@ -1,8 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  inject,
+  booleanAttribute,
+  computed,
+  signal,
+} from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { CoercedProperties, coerceAll } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
 import { WEAPONS, Weapon } from '@core/data/objects';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -19,59 +26,44 @@ import {
   templateUrl: './weapon-list.component.html',
   styleUrls: ['./weapon-list.component.scss'],
 })
-export class WeaponListComponent implements OnInit {
-  @Input() fromAdventurer?: CoercedBoolean;
-  @Input() canAdd?: CoercedBoolean;
-  @Input() canDelete?: CoercedBoolean;
-  @Input() canSelect?: CoercedBoolean;
-  @Input() hasModifiers?: CoercedBoolean;
-  @Input() readonly?: CoercedBoolean;
+export class WeaponListComponent {
+  private adventurerService = inject(AdventurerService);
 
-  @Output() selected = new EventEmitter<Weapon>();
+  public readonly fromAdventurer = input(false, { transform: booleanAttribute });
+  public readonly canAdd = input(false, { transform: booleanAttribute });
+  public readonly canDelete = input(false, { transform: booleanAttribute });
+  public readonly canSelect = input(false, { transform: booleanAttribute });
+  public readonly hasModifiers = input(false, { transform: booleanAttribute });
+  public readonly readonly = input(false, { transform: booleanAttribute });
 
-  public componentOptions: CoercedProperties = {};
-  public weapons: Weapon[] = [...WEAPONS];
-  public icons = {
+  public readonly selected = output<Weapon>();
+
+  protected readonly icons = {
     add: faAdd,
     remove: faMinus,
     select: faArrowRight,
     selected: faCircleCheck,
   };
-  public selectedWeapon?: Weapon;
+  protected readonly selectedWeapon = signal<Weapon | undefined>(undefined);
 
-  constructor(private adventurerService: AdventurerService) {}
+  public readonly weapons = computed(() =>
+    this.fromAdventurer() ? this.adventurerService.weapons() : WEAPONS
+  );
 
-  ngOnInit(): void {
-    this.componentOptions = coerceAll(this, [
-      'fromAdventurer',
-      'canAdd',
-      'canDelete',
-      'canSelect',
-      'hasModifiers',
-      'readonly',
-    ]);
-
-    if (this.componentOptions['fromAdventurer']) {
-      this.adventurerService.weapons.getStream().subscribe((ownedWeapons) => {
-        this.weapons = ownedWeapons;
-      });
-    }
+  protected addToAdventurer(weapon: Weapon): void {
+    this.adventurerService.addWeapon(weapon);
   }
 
-  public addToAdventurer(weapon: Weapon): void {
-    this.adventurerService.weapons.addValue(weapon);
+  protected removeFromAdventurer(weapon: Weapon): void {
+    this.adventurerService.removeWeapon(weapon);
   }
 
-  public removeFromAdventurer(weapon: Weapon): void {
-    this.adventurerService.weapons.removeValue(weapon);
-  }
-
-  public modifyStat(weapon: Weapon, habValue: number): void {
+  protected modifyStat(weapon: Weapon, habValue: number): void {
     this.adventurerService.updateWeapon(weapon, habValue);
   }
 
-  public selectWeapon(weapon: Weapon): void {
+  protected selectWeapon(weapon: Weapon): void {
     this.selected.emit(weapon);
-    this.selectedWeapon = weapon;
+    this.selectedWeapon.set(weapon);
   }
 }

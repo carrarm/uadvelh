@@ -1,14 +1,21 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  input,
+  inject,
+  booleanAttribute,
+  signal,
+  computed,
+  effect,
+} from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { TextInputComponent } from '@components/text-input/text-input.component';
-import { CoercedProperties, coerceAll } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
 import { InventoryObject } from '@core/data/objects';
 import { InventoryService } from '@core/services/inventory.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'uav-object-list',
@@ -16,17 +23,22 @@ import { Subscription } from 'rxjs';
   templateUrl: './object-list.component.html',
   styleUrls: ['./object-list.component.scss'],
 })
-export class ObjectListComponent implements OnInit, OnDestroy {
-  @Input() history?: CoercedBoolean;
-  @Input() special?: CoercedBoolean;
-  @Input() canCreate?: CoercedBoolean;
-  @Input() canDelete?: CoercedBoolean;
-  @Input() hasQuantity?: CoercedBoolean;
+export class ObjectListComponent {
+  private readonly inventoryService = inject(InventoryService);
 
-  public objects: InventoryObject[] = [];
-  public componentOptions: CoercedProperties = {};
-  public newObject: InventoryObject = { ...ObjectListComponent.DEFAULT_NEW_OBJECT };
-  public hasReachedMaxLimit = false;
+  public readonly history = input(false, { transform: booleanAttribute });
+  public readonly special = input(false, { transform: booleanAttribute });
+  public readonly canCreate = input(false, { transform: booleanAttribute });
+  public readonly canDelete = input(false, { transform: booleanAttribute });
+  public readonly hasQuantity = input(false, { transform: booleanAttribute });
+
+  protected readonly objects = signal<InventoryObject[]>([]);
+  protected readonly newObject = signal<InventoryObject>({
+    ...ObjectListComponent.DEFAULT_NEW_OBJECT,
+  });
+  protected readonly hasReachedMaxLimit = computed(
+    () => this.objects().reduce((total, obj) => total + obj.quantity, 0) > 8
+  );
   public icons = {
     delete: faMinus,
     add: faAdd,
@@ -38,54 +50,41 @@ export class ObjectListComponent implements OnInit, OnDestroy {
     habModifier: 0,
     quantity: 1,
   };
-  private subscription = new Subscription();
 
-  constructor(private inventoryService: InventoryService) {}
+  constructor() {
+    effect(() => {
+      const history = this.history();
+      const special = this.special();
 
-  ngOnInit(): void {
-    this.componentOptions = coerceAll(this, [
-      'owned',
-      'history',
-      'special',
-      'canCreate',
-      'canDelete',
-      'hasQuantity',
-    ]);
-    const objects$ = this.componentOptions['history']
-      ? this.inventoryService.getObjectHistory(this.componentOptions['special'])
-      : this.inventoryService.getObjects(this.componentOptions['special']);
-    this.subscription = objects$.subscribe((objects) => {
-      this.objects = objects;
-      this.hasReachedMaxLimit =
-        this.objects.reduce((acc, obj) => acc + obj.quantity, 0) > 8;
+      const objects = history
+        ? this.inventoryService.getObjectHistory(special)
+        : this.inventoryService.getObjects(special);
+
+      this.objects.set(objects);
     });
   }
 
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
-
   public addObject(): void {
-    if (this.newObject.name) {
-      this.inventoryService.addObject(this.newObject, this.componentOptions['special']);
-      this.newObject = { ...ObjectListComponent.DEFAULT_NEW_OBJECT };
+    const object = this.newObject();
+    if (object.name) {
+      this.inventoryService.addObject(object, this.special());
+      this.newObject.set({ ...ObjectListComponent.DEFAULT_NEW_OBJECT });
     }
   }
 
   public removeObject(obj: InventoryObject): void {
-    this.inventoryService.removeObject(obj, this.componentOptions['special']);
+    this.inventoryService.removeObject(obj, this.special());
   }
 
   public addFromHistory(obj: InventoryObject): void {
-    this.inventoryService.addObject(obj, this.componentOptions['special']);
+    this.inventoryService.addObject(obj, this.special());
   }
 
   public updateObjectQuantity(obj: InventoryObject, quantity: number): void {
     if (quantity <= 0) {
       this.removeObject(obj);
     } else {
-      obj.quantity = quantity;
-      this.inventoryService.persistObjectCollection(this.componentOptions['special']);
+      this.inventoryService.updateObjectQuantity(obj, quantity, this.special());
     }
   }
 }

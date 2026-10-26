@@ -37,6 +37,6 @@ export const areSameWeapons = (weapon1: Weapon, weapon2: Weapon): boolean =>
 export interface InventoryObject {
   name: string;
   quantity: number;
-  habModifier?: number;
-  endModifier?: number;
+  habModifier: number;
+  endModifier: number;
 }

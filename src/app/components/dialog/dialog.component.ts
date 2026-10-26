@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, output, input } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
@@ -10,8 +10,8 @@ import { faClose } from '@fortawesome/free-solid-svg-icons';
   styleUrls: ['./dialog.component.scss'],
 })
 export class DialogComponent {
-  @Input({ required: true }) title!: string;
-  @Output() closed = new EventEmitter<void>();
+  public readonly title = input.required<string>();
+  public readonly closed = output<void>();
 
   public icons = {
     close: faClose,

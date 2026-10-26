@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, Input, input, model, output } from '@angular/core';
 
 @Component({
   selector: 'uav-text-input',
@@ -7,13 +7,6 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrls: ['./text-input.component.scss'],
 })
 export class TextInputComponent {
-  @Input() label?: string;
-  @Input() value?: string;
-  @Output() valueChange = new EventEmitter<string>();
-
-  public onChange(event: Event): void {
-    if (event.target instanceof HTMLInputElement) {
-      this.valueChange.emit(event.target.value);
-    }
-  }
+  public readonly label = input<string>();
+  public readonly value = model<string>();
 }

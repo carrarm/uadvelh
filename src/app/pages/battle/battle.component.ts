@@ -1,9 +1,8 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { BattleBlow, BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
 import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'uav-battle',
@@ -11,11 +10,11 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./battle.component.scss'],
   standalone: false,
 })
-export class BattleComponent implements OnDestroy {
+export class BattleComponent {
   private readonly adventurerService = inject(AdventurerService);
   private readonly battleService = inject(BattleService);
 
-  public adventurer = this.adventurerService.adventurer;
+  public adventurer = this.adventurerService.adventurer();
   public config: BattleConfiguration = {
     startingHab: this.adventurer.hab,
     foeHab: 0,
@@ -33,25 +32,17 @@ export class BattleComponent implements OnDestroy {
   public blowHistory: BattleBlow[] = [];
   public battleDone = false;
 
-  private subscription: Subscription;
-
   constructor() {
-    const battleService = this.battleService;
+    const battle = this.battleService.battle();
 
-    this.subscription = battleService.getActiveBattle().subscribe((battle) => {
-      if (battle) {
-        this.battleOngoing = true;
-        this.foeEnd = battle.foeEnd;
-        this.adventurerEnd = battle.adventurerEnd;
-        this.config = battle.configuration;
-        this.blowHistory = battle.history;
-        this.battleDone = battle.foeEnd === 0 || battle.adventurerEnd === 0;
-      }
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    if (battle) {
+      this.battleOngoing = true;
+      this.foeEnd = battle.foeEnd;
+      this.adventurerEnd = battle.adventurerEnd;
+      this.config = battle.configuration;
+      this.blowHistory = battle.history;
+      this.battleDone = battle.foeEnd === 0 || battle.adventurerEnd === 0;
+    }
   }
 
   public computeQuotient(): number {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, effect, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Adventurer } from '@core/data/adventurer';
 import { getAdventurerTitle } from '@core/data/disciplines';
@@ -16,12 +16,11 @@ export class AdventurerStatsComponent {
   public adventurer: Adventurer;
 
   constructor() {
-    this.adventurerService.disciplines
-      .getStream()
-      .pipe(takeUntilDestroyed())
-      .subscribe(
-        (disciplines) => (this.adventurerTitle = getAdventurerTitle(disciplines.length, 0))
-      );
-    this.adventurer = this.adventurerService.adventurer;
+    effect(() => {
+      const disciplines = this.adventurerService.disciplines();
+      this.adventurerTitle = getAdventurerTitle(disciplines.length, 0);
+    });
+
+    this.adventurer = this.adventurerService.adventurer();
   }
 }

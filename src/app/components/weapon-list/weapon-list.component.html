@@ -1,19 +1,19 @@
-@if (componentOptions['fromAdventurer'] && weapons.length > 2) {
+@if (fromAdventurer() && weapons.length > 2) {
   <div class="warning">Vous ne pouvez avoir que deux armes en votre possession</div>
 }
-@for (weapon of weapons; track weapon) {
+@for (weapon of weapons(); track weapon) {
   <div class="table-row">
-    @if (componentOptions['canAdd']) {
+    @if (canAdd()) {
       <uav-button icon-button (click)="addToAdventurer(weapon)">
         <fa-icon [icon]="icons.add" />
       </uav-button>
     }
-    @if (componentOptions['canDelete']) {
+    @if (canDelete()) {
       <uav-button icon-button (click)="removeFromAdventurer(weapon)">
         <fa-icon [icon]="icons.remove" />
       </uav-button>
     }
-    @if (componentOptions['canSelect']) {
+    @if (canSelect()) {
       <uav-button icon-button (click)="selectWeapon(weapon)">
         <fa-icon [icon]="icons.select" />
       </uav-button>
@@ -21,24 +21,24 @@
     <div class="weapon">
       <div class="name">
         {{ weapon.name }}
-        @if (componentOptions['readonly'] && weapon.habModifier) {
+        @if (readonly() && weapon.habModifier) {
           <span class="uav-chip"> {{ weapon.habModifier }} HAB </span>
         }
       </div>
-      @if (componentOptions['hasModifiers']) {
+      @if (hasModifiers()) {
         <uav-number-input
           unit="HAB"
           [value]="weapon.habModifier"
           (valueChange)="modifyStat(weapon, $event)"
         />
       }
-      @if (weapon === selectedWeapon) {
+      @if (weapon === selectedWeapon()) {
         <fa-icon [icon]="icons.selected" size="lg" />
       }
     </div>
   </div>
 }
 
-@if (!weapons.length) {
+@if (!weapons().length) {
   <div>Aucune arme</div>
 }

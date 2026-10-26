@@ -1,20 +1,20 @@
-@if (label) {
-  <div class="input-field-label">{{ label }}</div>
+@if (label()) {
+  <div class="input-field-label">{{ label() }}</div>
 }
 <div class="wrapper input-field">
-  @if (hasModifierButtons) {
+  @if (!hideButtons()) {
     <div class="modifiers">
       <div (click)="addValue(-1)">-1</div>
     </div>
   }
   <input
     type="number"
-    [value]="value"
+    [value]="value()"
     (change)="onChange($event)"
-    [readOnly]="isReadOnly"
+    [readOnly]="readonly()"
   />
-  <div class="unit">{{ unit }}</div>
-  @if (hasModifierButtons) {
+  <div class="unit">{{ unit() }}</div>
+  @if (!hideButtons()) {
     <div class="modifiers">
       <div (click)="addValue(1)">+1</div>
     </div>

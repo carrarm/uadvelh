@@ -1,6 +1,4 @@
-import { Component, input, inject } from '@angular/core';
-import { coerceBoolean } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
+import { Component, input, inject, booleanAttribute } from '@angular/core';
 import { InventoryService } from '@core/services/inventory.service';
 
 @Component({
@@ -12,9 +10,9 @@ import { InventoryService } from '@core/services/inventory.service';
 export class ObjectEditorComponent {
   private readonly inventoryService = inject(InventoryService);
 
-  public readonly special = input<CoercedBoolean>();
+  public readonly special = input(false, { transform: booleanAttribute });
 
   public clearHistory(): void {
-    this.inventoryService.clearObjectHistory(coerceBoolean(this.special()));
+    this.inventoryService.clearObjectHistory(this.special());
   }
 }

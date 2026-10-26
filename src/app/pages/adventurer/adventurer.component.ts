@@ -14,7 +14,7 @@ export class AdventurerComponent {
   public weaponEditorOpen = false;
   public specialItemEditorOpen = false;
   public itemEditorOpen = false;
-  public currentChapter = this.adventurerService.currentChapter.getValue();
+  public currentChapter = this.adventurerService.currentChapter();
 
   public toggleDisciplineEditor(): void {
     this.disciplineEditorOpen = !this.disciplineEditorOpen;
@@ -33,7 +33,7 @@ export class AdventurerComponent {
   }
 
   public changeChapter(chapter: number): void {
-    this.adventurerService.currentChapter.setValue(chapter);
+    this.adventurerService.currentChapter.update(() => chapter);
     this.currentChapter = chapter;
   }
 }
