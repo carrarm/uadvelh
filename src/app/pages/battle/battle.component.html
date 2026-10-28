@@ -1,21 +1,25 @@
 <h1>Combat</h1>
 
-@if (battleOngoing) {
+@if (battleOngoing()) {
   <div class="wrapper">
     <div class="configuration">
       <div class="row">
         <h2>Loup Solitaire</h2>
         <uav-number-input
           unit="END"
-          [(value)]="adventurerEnd"
-          (valueChange)="manualBlow()"
+          [value]="adventurerEnd()"
+          (valueChange)="manualBlow($event, foeEnd())"
         />
       </div>
     </div>
     <div class="configuration">
       <div class="row">
         <h2>Ennemi</h2>
-        <uav-number-input unit="END" [(value)]="foeEnd" (valueChange)="manualBlow()" />
+        <uav-number-input
+          unit="END"
+          [value]="foeEnd()"
+          (valueChange)="manualBlow(adventurerEnd(), $event)"
+        />
       </div>
     </div>
   </div>
@@ -25,11 +29,11 @@
       <uav-button (click)="cancelBattle()">Annuler le combat</uav-button>
     </div>
     <div class="blow-row">
-      @if (battleDone) {
-        @if (adventurerEnd === 0) {
+      @if (battleDone()) {
+        @if (adventurerEnd() === 0) {
           <span>Vous avez été vaincu</span>
         }
-        @if (foeEnd === 0) {
+        @if (foeEnd() === 0) {
           <span>Vous avez vaincu l'ennemi !</span>
         }
         <uav-button type="primary" (click)="battleCompleted()">
@@ -47,7 +51,7 @@
         </uav-button>
       }
     </div>
-    @for (blow of blowHistory; track blow) {
+    @for (blow of blowHistory(); track $index) {
       <div>
         <div>Loup Solitaire a perdu {{ blow.adventurerLostEnd }} END</div>
         <div>L'ennemi a perdu {{ blow.foeLostEnd }} END</div>
@@ -82,7 +86,7 @@
         </div>
         <div class="row">
           <span>Endurance</span>
-          <uav-number-input unit="END" [(value)]="foeEnd" />
+          <uav-number-input unit="END" [(value)]="foeEndDraft" />
         </div>
       </div>
       <div class="configuration">

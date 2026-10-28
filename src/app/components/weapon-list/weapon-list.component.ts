@@ -48,15 +48,15 @@ export class WeaponListComponent {
   protected readonly selectedWeapon = signal<Weapon | undefined>(undefined);
 
   public readonly weapons = computed(() =>
-    this.fromAdventurer() ? this.adventurerService.weapons() : WEAPONS
+    this.fromAdventurer() ? this.adventurerService.weapons.getValue() : WEAPONS
   );
 
   protected addToAdventurer(weapon: Weapon): void {
-    this.adventurerService.addWeapon(weapon);
+    this.adventurerService.weapons.addValue(weapon);
   }
 
   protected removeFromAdventurer(weapon: Weapon): void {
-    this.adventurerService.removeWeapon(weapon);
+    this.adventurerService.weapons.removeValue(weapon);
   }
 
   protected modifyStat(weapon: Weapon, habValue: number): void {

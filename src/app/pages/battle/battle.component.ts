@@ -30,34 +30,45 @@ export class BattleComponent {
   private readonly adventurerService = inject(AdventurerService);
   private readonly battleService = inject(BattleService);
 
-  public adventurer = this.adventurerService.adventurer();
-  public config: BattleConfiguration = {
+  private readonly adventurer = this.adventurerService.adventurer();
+
+  protected readonly activeBattle = this.battleService.getActiveBattle();
+
+  public readonly battleOngoing = computed(() => !!this.activeBattle());
+
+  public readonly adventurerEnd = computed(
+    () => this.activeBattle()?.adventurerEnd ?? this.adventurer.end
+  );
+
+  public readonly foeEnd = computed(() => this.activeBattle()?.foeEnd ?? 0);
+
+  public readonly blowHistory = computed(() => this.activeBattle()?.history ?? []);
+
+  public readonly battleDone = computed(() => {
+    const battle = this.activeBattle();
+
+    return !!battle && (battle.foeEnd === 0 || battle.adventurerEnd === 0);
+  });
+
+  protected config: BattleConfiguration = {
     startingHab: this.adventurer.hab,
     foeHab: 0,
     habModifier: 0,
     weaponHab: 0,
   };
-  public adventurerEnd = this.adventurer.end;
-  public foeEnd = 0;
-  public battleOngoing = false;
-  public icons = {
+
+  protected readonly foeEndDraft = signal(0);
+  protected icons = {
     randomThrow: faDiceThree,
     fight: faHandFist,
   };
-  public blowStrength = 0;
-  public blowHistory: BattleBlow[] = [];
-  public battleDone = false;
+  protected blowStrength = 0;
 
   constructor() {
-    const battle = this.battleService.battle();
+    const battle = this.battleService.getActiveBattle()();
 
     if (battle) {
-      this.battleOngoing = true;
-      this.foeEnd = battle.foeEnd;
-      this.adventurerEnd = battle.adventurerEnd;
-      this.config = battle.configuration;
-      this.blowHistory = battle.history;
-      this.battleDone = battle.foeEnd === 0 || battle.adventurerEnd === 0;
+      this.config = { ...battle.configuration };
     }
   }
 
@@ -69,17 +80,15 @@ export class BattleComponent {
 
   public startBattle(): void {
     this.battleService.startBattle({
-      foeEnd: this.foeEnd,
-      adventurerEnd: this.adventurerEnd,
-      configuration: this.config,
+      foeEnd: this.foeEndDraft(),
+      adventurerEnd: this.adventurer.end,
+      configuration: { ...this.config },
       quotient: this.computeQuotient(),
       history: [],
     });
-    this.battleOngoing = true;
   }
 
   public cancelBattle(): void {
-    this.battleOngoing = false;
     this.battleService.cancelBattle();
   }
 
@@ -94,10 +103,9 @@ export class BattleComponent {
 
   public battleCompleted(): void {
     this.battleService.endBattle();
-    this.battleOngoing = false;
   }
 
-  public manualBlow(): void {
-    this.battleService.updateBattleEnd(this.adventurerEnd, this.foeEnd);
+  public manualBlow(adventurerEnd: number, foeEnd: number): void {
+    this.battleService.updateBattleEnd(adventurerEnd, foeEnd);
   }
 }

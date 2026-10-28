@@ -25,7 +25,7 @@ export class AdventurerStatsComponent {
 
   constructor() {
     effect(() => {
-      const disciplines = this.adventurerService.disciplines();
+      const disciplines = this.adventurerService.disciplines.getValue();
       this.adventurerTitle = getAdventurerTitle(disciplines.length, 0);
     });
 

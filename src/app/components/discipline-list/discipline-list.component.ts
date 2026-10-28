@@ -33,7 +33,7 @@ export class DisciplineListComponent {
   };
 
   public readonly disciplines = computed(() => {
-    const activeDisciplines = this.adventurerService.disciplines();
+    const activeDisciplines = this.adventurerService.disciplines.getValue();
 
     if (this.fromAdventurer()) {
       return activeDisciplines;
@@ -54,6 +54,6 @@ export class DisciplineListComponent {
   }
 
   public removeFromAdventurer(discipline: Discipline): void {
-    this.adventurerService.removeDiscipline(discipline);
+    this.adventurerService.disciplines.removeValue(discipline);
   }
 }
