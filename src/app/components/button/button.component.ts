@@ -9,7 +9,7 @@ import {
 @Component({
   selector: 'uav-button',
   templateUrl: './button.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./button.component.scss'],
 })
 export class ButtonComponent {

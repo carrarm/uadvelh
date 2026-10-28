@@ -6,9 +6,9 @@
 
 @if (canCreate()) {
   <div class="add-object-field">
-    <uav-text-input label="Objet" [(value)]="newObject().name" />
-    <uav-number-input label="Endurance" [(value)]="newObject().endModifier" />
-    <uav-number-input label="Habileté" [(value)]="newObject().habModifier" />
+    <uav-text-input label="Objet" [formField]="objectForm.name" />
+    <uav-number-input label="Endurance" [formField]="objectForm.endModifier" />
+    <uav-number-input label="Habileté" [formField]="objectForm.habModifier" />
     <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>
   </div>
 }

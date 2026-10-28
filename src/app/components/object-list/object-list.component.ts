@@ -10,6 +10,7 @@ import {
   effect,
   ChangeDetectionStrategy,
 } from '@angular/core';
+import { FormField, form, required } from '@angular/forms/signals';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { TextInputComponent } from '@components/text-input/text-input.component';
@@ -20,9 +21,15 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'uav-object-list',
-  imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent, TextInputComponent],
+  imports: [
+    ButtonComponent,
+    FontAwesomeModule,
+    NumberInputComponent,
+    TextInputComponent,
+    FormField,
+  ],
   templateUrl: './object-list.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./object-list.component.scss'],
 })
 export class ObjectListComponent {
@@ -37,6 +44,11 @@ export class ObjectListComponent {
   protected readonly objects = signal<InventoryObject[]>([]);
   protected readonly newObject = signal<InventoryObject>({
     ...ObjectListComponent.DEFAULT_NEW_OBJECT,
+  });
+  protected readonly objectForm = form(this.newObject, (path) => {
+    required(path.name, {
+      message: 'Le nom est obligatoire.',
+    });
   });
   protected readonly hasReachedMaxLimit = computed(
     () => this.objects().reduce((total, obj) => total + obj.quantity, 0) > 8
@@ -67,11 +79,14 @@ export class ObjectListComponent {
   }
 
   public addObject(): void {
-    const object = this.newObject();
-    if (object.name) {
-      this.inventoryService.addObject(object, this.special());
-      this.newObject.set({ ...ObjectListComponent.DEFAULT_NEW_OBJECT });
+    if (this.objectForm().invalid()) {
+      return;
     }
+
+    const object = { ...this.newObject() };
+
+    this.inventoryService.addObject(object, this.special());
+    this.newObject.set({ ...ObjectListComponent.DEFAULT_NEW_OBJECT });
   }
 
   public removeObject(obj: InventoryObject): void {

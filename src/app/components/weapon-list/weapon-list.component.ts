@@ -24,7 +24,7 @@ import {
   selector: 'uav-weapon-list',
   imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
   templateUrl: './weapon-list.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./weapon-list.component.scss'],
 })
 export class WeaponListComponent {

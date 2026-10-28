@@ -16,7 +16,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-discipline-list',
   imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './discipline-list.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./discipline-list.component.scss'],
 })
 export class DisciplineListComponent {

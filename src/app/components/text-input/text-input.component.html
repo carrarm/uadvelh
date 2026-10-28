@@ -2,5 +2,5 @@
   <div class="input-field-label">{{ label() }}</div>
 }
 <div class="input-field">
-  <input [value]="value()" />
+  <input [value]="value()" (input)="value.set($any($event.target).value)" />
 </div>

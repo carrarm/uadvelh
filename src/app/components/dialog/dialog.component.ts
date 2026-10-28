@@ -7,7 +7,7 @@ import { faClose } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-dialog',
   imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './dialog.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./dialog.component.scss'],
 })
 export class DialogComponent {

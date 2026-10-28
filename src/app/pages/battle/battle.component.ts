@@ -1,15 +1,30 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  inject,
+  ChangeDetectionStrategy,
+  computed,
+  signal,
+} from '@angular/core';
+import { ButtonComponent } from '@components/button/button.component';
+import { NumberInputComponent } from '@components/number-input/number-input.component';
+import { WeaponListComponent } from '@components/weapon-list/weapon-list.component';
 import { BattleBlow, BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'uav-battle',
+  imports: [
+    ButtonComponent,
+    FontAwesomeModule,
+    NumberInputComponent,
+    WeaponListComponent,
+  ],
   templateUrl: './battle.component.html',
   styleUrls: ['./battle.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BattleComponent {
   private readonly adventurerService = inject(AdventurerService);
