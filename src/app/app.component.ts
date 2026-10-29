@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
@@ -11,11 +11,10 @@ import {
   selector: 'uav-root',
   imports: [FontAwesomeModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  public icones = {
+  protected readonly icons = {
     aventurier: faUserNinja,
     combat: faHandBackFist,
     historique: faClipboardList,

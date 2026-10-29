@@ -1,10 +1,9 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'uav-checkbox',
   imports: [],
   templateUrl: './checkbox.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./checkbox.component.scss'],
+  styleUrl: './checkbox.component.scss',
 })
 export class CheckboxComponent {}

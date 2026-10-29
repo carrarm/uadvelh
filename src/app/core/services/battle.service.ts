@@ -1,4 +1,4 @@
-import { effect, inject, Injectable, Signal, signal } from '@angular/core';
+import { effect, inject, Service, Signal, signal } from '@angular/core';
 import { ContextItem } from '@core/context-item';
 import { Battle } from '@core/data/battle';
 import { getBlow } from '@core/data/blow-table';
@@ -6,9 +6,7 @@ import { Observable } from 'rxjs';
 import { AdventurerService } from './adventurer.service';
 import { StorageService } from './storage.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class BattleService {
   private readonly adventurerService = inject(AdventurerService);
   private readonly storage = inject(StorageService);

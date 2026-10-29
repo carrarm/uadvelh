@@ -2,7 +2,7 @@ export interface Discipline {
   name: string;
   notes?: string;
   description: string;
-  arme?: string;
+  weapons?: string[];
 }
 
 export const DISCIPLINES: Discipline[] = [
@@ -24,7 +24,7 @@ export const DISCIPLINES: Discipline[] = [
     name: 'Maîtrise des Armes',
     notes: "+2 HAB avec l'arme maîtrisée",
     description: "Donne un bonus d'HAB lorsque Loup Solitaire combat avec cette arme",
-    arme: '',
+    weapons: [],
   },
   {
     name: 'Bouclier Psychique',

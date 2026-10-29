@@ -1,10 +1,4 @@
-import {
-  Component,
-  inject,
-  ChangeDetectionStrategy,
-  computed,
-  signal,
-} from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { WeaponListComponent } from '@components/weapon-list/weapon-list.component';
@@ -23,8 +17,7 @@ import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
     WeaponListComponent,
   ],
   templateUrl: './battle.component.html',
-  styleUrls: ['./battle.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './battle.component.scss',
 })
 export class BattleComponent {
   private readonly adventurerService = inject(AdventurerService);
@@ -33,30 +26,23 @@ export class BattleComponent {
   private readonly adventurer = this.adventurerService.adventurer();
 
   protected readonly activeBattle = this.battleService.getActiveBattle();
-
-  public readonly battleOngoing = computed(() => !!this.activeBattle());
-
-  public readonly adventurerEnd = computed(
+  protected readonly battleOngoing = computed(() => !!this.activeBattle());
+  protected readonly adventurerEnd = computed(
     () => this.activeBattle()?.adventurerEnd ?? this.adventurer.end
   );
-
-  public readonly foeEnd = computed(() => this.activeBattle()?.foeEnd ?? 0);
-
-  public readonly blowHistory = computed(() => this.activeBattle()?.history ?? []);
-
-  public readonly battleDone = computed(() => {
+  protected readonly foeEnd = computed(() => this.activeBattle()?.foeEnd ?? 0);
+  protected readonly blowHistory = computed(() => this.activeBattle()?.history ?? []);
+  protected readonly battleDone = computed(() => {
     const battle = this.activeBattle();
 
     return !!battle && (battle.foeEnd === 0 || battle.adventurerEnd === 0);
   });
-
   protected config: BattleConfiguration = {
     startingHab: this.adventurer.hab,
     foeHab: 0,
     habModifier: 0,
     weaponHab: 0,
   };
-
   protected readonly foeEndDraft = signal(0);
   protected icons = {
     randomThrow: faDiceThree,
@@ -65,20 +51,20 @@ export class BattleComponent {
   protected blowStrength = 0;
 
   constructor() {
-    const battle = this.battleService.getActiveBattle()();
+    const battle = this.activeBattle();
 
     if (battle) {
       this.config = { ...battle.configuration };
     }
   }
 
-  public computeQuotient(): number {
+  protected computeQuotient(): number {
     const totalAdventurerHab =
       this.config.startingHab + this.config.habModifier + this.config.weaponHab;
     return totalAdventurerHab - this.config.foeHab;
   }
 
-  public startBattle(): void {
+  protected startBattle(): void {
     this.battleService.startBattle({
       foeEnd: this.foeEndDraft(),
       adventurerEnd: this.adventurer.end,
@@ -88,24 +74,24 @@ export class BattleComponent {
     });
   }
 
-  public cancelBattle(): void {
+  protected cancelBattle(): void {
     this.battleService.cancelBattle();
   }
 
-  public randomAttack(): void {
+  protected randomAttack(): void {
     this.blowStrength = Math.round(Math.random() * 10);
   }
 
-  public attack(): void {
+  protected attack(): void {
     this.battleService.attack(this.blowStrength);
     this.blowStrength = 0;
   }
 
-  public battleCompleted(): void {
+  protected battleCompleted(): void {
     this.battleService.endBattle();
   }
 
-  public manualBlow(adventurerEnd: number, foeEnd: number): void {
+  protected manualBlow(adventurerEnd: number, foeEnd: number): void {
     this.battleService.updateBattleEnd(adventurerEnd, foeEnd);
   }
 }

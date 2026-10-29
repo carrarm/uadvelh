@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { AdventurerStatsComponent } from './adventurer-stats/adventurer-stats.component';
@@ -26,36 +26,37 @@ import { ObjectEditorComponent } from './object-editor/object-editor.component';
     ObjectEditorComponent,
   ],
   templateUrl: './adventurer.component.html',
-  styleUrls: ['./adventurer.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './adventurer.component.scss',
 })
 export class AdventurerComponent {
   private adventurerService = inject(AdventurerService);
 
-  public disciplineEditorOpen = false;
-  public weaponEditorOpen = false;
-  public specialItemEditorOpen = false;
-  public itemEditorOpen = false;
-  public currentChapter = this.adventurerService.currentChapter.getValue();
+  protected readonly disciplineEditorOpen = signal(false);
+  protected readonly weaponEditorOpen = signal(false);
+  protected readonly specialItemEditorOpen = signal(false);
+  protected readonly itemEditorOpen = signal(false);
+  protected readonly currentChapter = signal(
+    this.adventurerService.currentChapter.getValue()
+  );
 
-  public toggleDisciplineEditor(): void {
-    this.disciplineEditorOpen = !this.disciplineEditorOpen;
+  protected toggleDisciplineEditor(): void {
+    this.disciplineEditorOpen.update((value) => !value);
   }
 
-  public toggleWeaponEditor(): void {
-    this.weaponEditorOpen = !this.weaponEditorOpen;
+  protected toggleWeaponEditor(): void {
+    this.weaponEditorOpen.update((value) => !value);
   }
 
-  public toggleSpecialItemEditor(): void {
-    this.specialItemEditorOpen = !this.specialItemEditorOpen;
+  protected toggleSpecialItemEditor(): void {
+    this.specialItemEditorOpen.update((value) => !value);
   }
 
-  public toggleItemEditor(): void {
-    this.itemEditorOpen = !this.itemEditorOpen;
+  protected toggleItemEditor(): void {
+    this.itemEditorOpen.update((value) => !value);
   }
 
-  public changeChapter(chapter: number): void {
+  protected changeChapter(chapter: number): void {
     this.adventurerService.currentChapter.setValue(chapter);
-    this.currentChapter = chapter;
+    this.currentChapter.set(chapter);
   }
 }

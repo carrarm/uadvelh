@@ -6,7 +6,7 @@
       Paragraphe en cours
       <uav-number-input
         hideButtons
-        [value]="currentChapter"
+        [value]="currentChapter()"
         (valueChange)="changeChapter($event)"
       />
     </div>
@@ -42,25 +42,25 @@
   </div>
 </div>
 
-@if (disciplineEditorOpen) {
+@if (disciplineEditorOpen()) {
   <uav-dialog title="Sélection des disciplines" (closed)="toggleDisciplineEditor()">
     <uav-discipline-editor />
   </uav-dialog>
 }
 
-@if (weaponEditorOpen) {
+@if (weaponEditorOpen()) {
   <uav-dialog title="Sélection des armes" (closed)="toggleWeaponEditor()">
     <uav-weapon-editor />
   </uav-dialog>
 }
 
-@if (specialItemEditorOpen) {
+@if (specialItemEditorOpen()) {
   <uav-dialog title="Objets spéciaux" (closed)="toggleSpecialItemEditor()">
     <uav-object-editor special />
   </uav-dialog>
 }
 
-@if (itemEditorOpen) {
+@if (itemEditorOpen()) {
   <uav-dialog title="Objets" (closed)="toggleItemEditor()">
     <uav-object-editor />
   </uav-dialog>

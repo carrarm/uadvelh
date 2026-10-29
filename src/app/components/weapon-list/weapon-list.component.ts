@@ -6,7 +6,6 @@ import {
   booleanAttribute,
   computed,
   signal,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
 import { NumberInputComponent } from '@components/number-input/number-input.component';
@@ -24,8 +23,7 @@ import {
   selector: 'uav-weapon-list',
   imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
   templateUrl: './weapon-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./weapon-list.component.scss'],
+  styleUrl: './weapon-list.component.scss',
 })
 export class WeaponListComponent {
   private adventurerService = inject(AdventurerService);
@@ -47,7 +45,7 @@ export class WeaponListComponent {
   };
   protected readonly selectedWeapon = signal<Weapon | undefined>(undefined);
 
-  public readonly weapons = computed(() =>
+  protected readonly weapons = computed(() =>
     this.fromAdventurer() ? this.adventurerService.weapons.getValue() : WEAPONS
   );
 

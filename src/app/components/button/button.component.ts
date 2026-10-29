@@ -1,16 +1,9 @@
-import {
-  booleanAttribute,
-  Component,
-  Input,
-  input,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 
 @Component({
   selector: 'uav-button',
   templateUrl: './button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./button.component.scss'],
+  styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
   public readonly type = input<'primary' | 'default'>('default');

@@ -1,15 +1,12 @@
-import { inject, Injectable, Signal } from '@angular/core';
+import { inject, Service, Signal } from '@angular/core';
 import { ContextArrayItem } from '@core/context-item';
 import { InventoryObject } from '@core/data/objects';
-import { Observable } from 'rxjs';
 import { StorageService } from './storage.service';
 
 const objectComparator = (o1: InventoryObject, o2: InventoryObject) =>
   o1.name === o2.name;
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class InventoryService {
   private readonly storage = inject(StorageService);
 

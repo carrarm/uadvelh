@@ -1,20 +1,11 @@
-import {
-  booleanAttribute,
-  Component,
-  Input,
-  input,
-  model,
-  output,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { booleanAttribute, Component, input, model, output } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 
 @Component({
   selector: 'uav-number-input',
   imports: [],
   templateUrl: './number-input.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./number-input.component.scss'],
+  styleUrl: './number-input.component.scss',
 })
 export class NumberInputComponent implements FormValueControl<number> {
   public readonly unit = input<string>();

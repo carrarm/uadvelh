@@ -1,13 +1,11 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Adventurer } from '@core/data/adventurer';
 import { Weapon, areSameWeapons } from '@core/data/objects';
 import { ContextArrayItem, ContextItem } from '../context-item';
 import { Discipline } from '../data/disciplines';
 import { StorageService } from './storage.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class AdventurerService {
   private readonly storage = inject(StorageService);
 

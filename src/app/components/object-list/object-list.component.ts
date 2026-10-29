@@ -1,14 +1,11 @@
 import {
   Component,
-  OnDestroy,
-  OnInit,
   input,
   inject,
   booleanAttribute,
   signal,
   computed,
   effect,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { ButtonComponent } from '@components/button/button.component';
@@ -29,8 +26,7 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
     FormField,
   ],
   templateUrl: './object-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./object-list.component.scss'],
+  styleUrl: './object-list.component.scss',
 })
 export class ObjectListComponent {
   private readonly inventoryService = inject(InventoryService);
@@ -53,7 +49,7 @@ export class ObjectListComponent {
   protected readonly hasReachedMaxLimit = computed(
     () => this.objects().reduce((total, obj) => total + obj.quantity, 0) > 8
   );
-  public icons = {
+  protected readonly icons = {
     delete: faMinus,
     add: faAdd,
   };
@@ -78,7 +74,7 @@ export class ObjectListComponent {
     });
   }
 
-  public addObject(): void {
+  protected addObject(): void {
     if (this.objectForm().invalid()) {
       return;
     }
@@ -89,15 +85,15 @@ export class ObjectListComponent {
     this.newObject.set({ ...ObjectListComponent.DEFAULT_NEW_OBJECT });
   }
 
-  public removeObject(obj: InventoryObject): void {
+  protected removeObject(obj: InventoryObject): void {
     this.inventoryService.removeObject(obj, this.special());
   }
 
-  public addFromHistory(obj: InventoryObject): void {
+  protected addFromHistory(obj: InventoryObject): void {
     this.inventoryService.addObject(obj, this.special());
   }
 
-  public updateObjectQuantity(obj: InventoryObject, quantity: number): void {
+  protected updateObjectQuantity(obj: InventoryObject, quantity: number): void {
     if (quantity <= 0) {
       this.removeObject(obj);
     } else {
