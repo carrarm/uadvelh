@@ -18,29 +18,13 @@ header {
   border-radius: 20px;
 }
 
-.contenu-principal {
-  flex: 1;
+main {
+  display: flex;
+  gap: 2rem;
 }
 
-.onglets {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
+.sidebar {
   display: flex;
+  flex-direction: column;
   gap: 1rem;
-
-  div {
-    background-color: #3e4f5c;
-    border-radius: 25px;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: gray;
-
-    &.actif {
-      color: white;
-    }
-  }
 }

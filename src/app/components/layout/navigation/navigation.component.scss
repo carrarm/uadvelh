@@ -1,0 +1,23 @@
+ul {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+
+  list-style: none;
+}
+
+li {
+  width: 150px;
+  cursor: pointer;
+  padding: 1rem;
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  color: var(--accent-color);
+
+  &.active {
+    background: linear-gradient(to right, #37130B, #240F0B, #100A0A);
+  }
+}

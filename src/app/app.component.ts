@@ -7,6 +7,7 @@ import {
   faUserNinja,
 } from '@fortawesome/free-solid-svg-icons';
 import { HeaderComponent } from '@components/layout/header/header.component';
+import { NavigationComponent } from '@components/layout/navigation/navigation.component';
 
 @Component({
   selector: 'uav-root',
@@ -16,6 +17,7 @@ import { HeaderComponent } from '@components/layout/header/header.component';
     RouterLink,
     RouterLinkActive,
     HeaderComponent,
+    NavigationComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
