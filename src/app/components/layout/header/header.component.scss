@@ -1,0 +1,19 @@
+:host {
+  height: var(--header-height);
+  background-image: url('/assets/header-frame.svg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.header__book {
+  font-size: 1.3em;
+}
+
+img {
+  max-height: 80%;
+  margin-left: 4rem;
+}

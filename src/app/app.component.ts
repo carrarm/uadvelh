@@ -6,10 +6,17 @@ import {
   faHandBackFist,
   faUserNinja,
 } from '@fortawesome/free-solid-svg-icons';
+import { HeaderComponent } from '@components/layout/header/header.component';
 
 @Component({
   selector: 'uav-root',
-  imports: [FontAwesomeModule, RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [
+    FontAwesomeModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    HeaderComponent,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
