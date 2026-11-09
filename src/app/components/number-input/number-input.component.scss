@@ -17,18 +17,16 @@
   }
 }
 
-.wrapper {
+.uav-input-field {
   display: flex;
   align-items: center;
 
   input {
-    width: 2.8rem;
-    font-size: large;
+    width: var(--number-input-field-width, 5ch);
     text-align: center;
-    padding: 0.5rem 0;
   }
 
-  .unit {
+  .input__unit {
     font-size: small;
     font-family: var(--title-font-family);
     color: white;
@@ -39,7 +37,7 @@
     }
   }
 
-  .modifiers {
+  .input__modifiers {
     display: flex;
     align-items: center;
 

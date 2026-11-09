@@ -8,6 +8,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { HeaderComponent } from '@components/layout/header/header.component';
 import { NavigationComponent } from '@components/layout/navigation/navigation.component';
+import { AdventureSheetComponent } from '@components/adventure-sheet/adventure-sheet.component';
 
 @Component({
   selector: 'uav-root',
@@ -18,6 +19,7 @@ import { NavigationComponent } from '@components/layout/navigation/navigation.co
     RouterLinkActive,
     HeaderComponent,
     NavigationComponent,
+    AdventureSheetComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
