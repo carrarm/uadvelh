@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
+
+import { NumberInputComponent } from '@components/common/number-input/number-input.component';
 import { AdventurerService } from '@core/services/adventurer.service';
-import { NumberInputComponent } from '@components/number-input/number-input.component';
 
 @Component({
   imports: [NumberInputComponent],

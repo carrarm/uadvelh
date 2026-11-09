@@ -8,22 +8,23 @@ import {
   effect,
 } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { ButtonComponent } from '@components/button/button.component';
-import { NumberInputComponent } from '@components/number-input/number-input.component';
-import { TextInputComponent } from '@components/text-input/text-input.component';
-import { InventoryObject } from '@core/data/objects';
-import { InventoryService } from '@core/services/inventory.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
+
+import { ButtonComponent } from '@components/common/button/button.component';
+import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { TextInputComponent } from '@components/common/text-input/text-input.component';
+import { InventoryObject } from '@core/data/objects';
+import { InventoryService } from '@core/services/inventory.service';
 
 @Component({
   selector: 'uav-object-list',
   imports: [
     ButtonComponent,
     FontAwesomeModule,
+    FormField,
     NumberInputComponent,
     TextInputComponent,
-    FormField,
   ],
   templateUrl: './object-list.component.html',
   styleUrl: './object-list.component.scss',
