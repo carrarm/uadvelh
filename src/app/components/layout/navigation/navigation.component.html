@@ -1,8 +1,10 @@
 <nav>
   <ul>
     @for (item of navItems; track item.label) {
-      <!--TODO: icons -->
-      <li [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</li>
+      <li [routerLink]="item.route" routerLinkActive="active">
+        <mat-icon [svgIcon]="item.icon" />
+        {{ item.label }}
+      </li>
     }
   </ul>
 </nav>
