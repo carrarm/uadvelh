@@ -1,11 +1,11 @@
-@for (discipline of disciplines; track discipline) {
+@for (discipline of disciplines(); track discipline) {
   <div class="table-row">
-    @if (componentOptions['canAdd']) {
+    @if (canAdd()) {
       <uav-button icon-button (click)="addToAdventurer(discipline)">
         <fa-icon [icon]="icons.add" />
       </uav-button>
     }
-    @if (componentOptions['canDelete']) {
+    @if (canDelete()) {
       <uav-button icon-button (click)="removeFromAdventurer(discipline)">
         <fa-icon [icon]="icons.remove" />
       </uav-button>
@@ -17,6 +17,6 @@
   </div>
 }
 
-@if (!disciplines.length) {
+@if (!disciplines().length) {
   <div>Aucune discipline</div>
 }

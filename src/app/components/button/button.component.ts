@@ -1,33 +1,25 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
-import { coerceBoolean } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
+import { booleanAttribute, Component, input } from '@angular/core';
 
 @Component({
   selector: 'uav-button',
-  imports: [CommonModule],
   templateUrl: './button.component.html',
-  styleUrls: ['./button.component.scss'],
+  styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
-  @Input() type: 'primary' | 'default' = 'default';
+  public readonly type = input<'primary' | 'default'>('default');
 
-  @Input('icon-button')
-  set iconButton(value: CoercedBoolean) {
-    this.isIconButton = coerceBoolean(value);
-  }
+  public readonly isIconButton = input(false, {
+    alias: 'icon-button',
+    transform: booleanAttribute,
+  });
 
-  @Input('no-background')
-  set noBackground(value: CoercedBoolean) {
-    this.hideBackground = coerceBoolean(value);
-  }
+  public readonly hideBackground = input(false, {
+    alias: 'no-background',
+    transform: booleanAttribute,
+  });
 
-  @Input()
-  set elevated(value: CoercedBoolean) {
-    this.hasShadow = coerceBoolean(value);
-  }
-
-  public isIconButton = false;
-  public hideBackground = false;
-  public hasShadow = false;
+  public readonly hasShadow = input(false, {
+    alias: 'elevated',
+    transform: booleanAttribute,
+  });
 }

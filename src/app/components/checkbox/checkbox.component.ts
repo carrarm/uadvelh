@@ -4,6 +4,6 @@ import { Component } from '@angular/core';
   selector: 'uav-checkbox',
   imports: [],
   templateUrl: './checkbox.component.html',
-  styleUrls: ['./checkbox.component.scss'],
+  styleUrl: './checkbox.component.scss',
 })
 export class CheckboxComponent {}

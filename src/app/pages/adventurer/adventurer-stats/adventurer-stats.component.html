@@ -1,5 +1,5 @@
 <div class="wrapper">
-  <div class="adventurer-title">{{ adventurerTitle }}</div>
+  <div class="adventurer-title">{{ adventurerTitle() }}</div>
   <div class="editable-stats">
     <div class="stat">
       <uav-number-input
@@ -17,8 +17,9 @@
     </div>
     <div class="stat">
       <uav-number-input
-        label="Bourse"
+        label="Bourse (50po max)"
         [value]="adventurer.purse"
+        [max]="50"
         (valueChange)="adventurer.updatePurse($event)"
       />
     </div>

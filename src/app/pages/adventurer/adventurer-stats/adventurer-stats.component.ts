@@ -1,33 +1,27 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { NumberInputComponent } from '@components/number-input/number-input.component';
 import { Adventurer } from '@core/data/adventurer';
 import { getAdventurerTitle } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'uav-adventurer-stats',
+  imports: [NumberInputComponent],
   templateUrl: './adventurer-stats.component.html',
-  styleUrls: ['./adventurer-stats.component.scss'],
-  standalone: false,
+  styleUrl: './adventurer-stats.component.scss',
 })
-export class AdventurerStatsComponent implements OnDestroy {
-  public adventurerTitle = '';
-  public adventurer: Adventurer;
+export class AdventurerStatsComponent {
+  private readonly adventurerService = inject(AdventurerService);
 
-  private subscriptions = new Subscription();
+  protected readonly adventurerTitle = signal('');
+  protected adventurer: Adventurer;
 
-  constructor(adventurerService: AdventurerService) {
-    this.subscriptions.add(
-      adventurerService.disciplines
-        .getStream()
-        .subscribe(
-          (disciplines) => (this.adventurerTitle = getAdventurerTitle(disciplines.length))
-        )
-    );
-    this.adventurer = adventurerService.adventurer;
-  }
+  constructor() {
+    effect(() => {
+      const disciplines = this.adventurerService.disciplines.getValue();
+      this.adventurerTitle.set(getAdventurerTitle(disciplines.length, 0));
+    });
 
-  ngOnDestroy(): void {
-    this.subscriptions.unsubscribe();
+    this.adventurer = this.adventurerService.adventurer();
   }
 }

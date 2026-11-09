@@ -1,38 +1,42 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { coerceBoolean } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
+import { booleanAttribute, Component, input, model, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 
 @Component({
   selector: 'uav-number-input',
   imports: [],
   templateUrl: './number-input.component.html',
-  styleUrls: ['./number-input.component.scss'],
+  styleUrl: './number-input.component.scss',
 })
-export class NumberInputComponent {
-  @Input() unit?: string;
-  @Input() label?: string;
-  @Input() value?: number = 0;
-  @Input()
-  set hideButtons(hidden: CoercedBoolean) {
-    this.hasModifierButtons = !coerceBoolean(hidden);
-  }
-  @Input()
-  set readonly(isReadonly: CoercedBoolean) {
-    this.isReadOnly = !coerceBoolean(isReadonly);
-  }
+export class NumberInputComponent implements FormValueControl<number> {
+  public readonly unit = input<string>();
+  public readonly label = input<string>();
+  public readonly value = model<number>(0);
+  public readonly max = input<number | undefined>();
+  public readonly hideButtons = input(false, { transform: booleanAttribute });
+  public readonly readonly = input(false, { transform: booleanAttribute });
 
-  public hasModifierButtons = true;
-  public isReadOnly = false;
-
-  @Output() valueChange = new EventEmitter<number>();
-
-  public onChange(event: Event): void {
+  protected onChange(event: Event): void {
     if (event.target instanceof HTMLInputElement) {
-      this.valueChange.emit(event.target.valueAsNumber);
+      const input = event.target;
+      const value = input.valueAsNumber;
+
+      if (!Number.isNaN(value)) {
+        const clampedValue = this.clampedValue(value);
+
+        this.value.set(clampedValue);
+        input.value = String(clampedValue);
+      }
     }
   }
 
-  public addValue(value: number): void {
-    this.valueChange.emit((this.value ?? 0) + value);
+  protected addValue(value: number): void {
+    this.value.update((current) => (current ?? 0) + value);
+  }
+
+  private clampedValue(value: number): number {
+    const min = 0;
+    const max = this.max();
+
+    return Math.max(min, max ? Math.min(value, max) : value);
   }
 }

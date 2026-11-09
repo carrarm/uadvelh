@@ -1,24 +1,28 @@
-import { Injectable } from '@angular/core';
+import { effect, inject, Service, Signal, signal } from '@angular/core';
 import { ContextItem } from '@core/context-item';
 import { Battle } from '@core/data/battle';
 import { getBlow } from '@core/data/blow-table';
 import { Observable } from 'rxjs';
 import { AdventurerService } from './adventurer.service';
+import { StorageService } from './storage.service';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class BattleService {
-  private activeBattle = new ContextItem<Battle | undefined>('active-battle', undefined);
+  private readonly adventurerService = inject(AdventurerService);
+  private readonly storage = inject(StorageService);
 
-  constructor(private adventurerService: AdventurerService) {}
+  private readonly activeBattle = new ContextItem<Battle | undefined>(
+    'active-battle',
+    undefined,
+    this.storage
+  );
 
   public startBattle(battle: Battle): void {
     this.activeBattle.setValue(battle);
   }
 
-  public getActiveBattle(): Observable<Battle | undefined> {
-    return this.activeBattle.getStream();
+  public getActiveBattle(): Signal<Battle | undefined> {
+    return this.activeBattle.value;
   }
 
   public cancelBattle(): void {
@@ -27,30 +31,52 @@ export class BattleService {
 
   public attack(dice: number): void {
     const battle = this.activeBattle.getValue();
-    if (battle) {
-      const blow = getBlow(battle.quotient, dice);
-      battle.history.push({ foeLostEnd: blow.foe, adventurerLostEnd: blow.adventurer });
-      battle.adventurerEnd =
-        blow.adventurer === 'T' ? 0 : Math.max(battle.adventurerEnd - blow.adventurer, 0);
-      battle.foeEnd = blow.foe === 'T' ? 0 : Math.max(battle.foeEnd - blow.foe, 0);
-      this.activeBattle.persist();
+
+    if (!battle) {
+      return;
     }
+
+    const blow = getBlow(battle.quotient, dice);
+
+    const updatedBattle: Battle = {
+      ...battle,
+      history: [
+        ...battle.history,
+        {
+          foeLostEnd: blow.foe,
+          adventurerLostEnd: blow.adventurer,
+        },
+      ],
+      adventurerEnd:
+        blow.adventurer === 'T' ? 0 : Math.max(battle.adventurerEnd - blow.adventurer, 0),
+      foeEnd: blow.foe === 'T' ? 0 : Math.max(battle.foeEnd - blow.foe, 0),
+    };
+
+    this.activeBattle.setValue(updatedBattle);
+    this.activeBattle.persist();
   }
 
   public endBattle(): void {
     const battle = this.activeBattle.getValue();
-    if (battle) {
-      this.adventurerService.adventurer.updateEnd(battle.adventurerEnd);
-      this.cancelBattle();
+
+    if (!battle) {
+      return;
     }
+    this.adventurerService.adventurer().updateEnd(battle.adventurerEnd);
+    this.cancelBattle();
   }
 
   public updateBattleEnd(adventurerEnd: number, foeEnd: number): void {
     const battle = this.activeBattle.getValue();
-    if (battle) {
-      battle.adventurerEnd = adventurerEnd;
-      battle.foeEnd = foeEnd;
-      this.activeBattle.persist();
+
+    if (!battle) {
+      return;
     }
+    this.activeBattle.setValue({
+      ...battle,
+      adventurerEnd,
+      foeEnd,
+    });
+    this.activeBattle.persist();
   }
 }

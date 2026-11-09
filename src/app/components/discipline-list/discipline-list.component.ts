@@ -1,7 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, input, inject, computed, booleanAttribute } from '@angular/core';
 import { ButtonComponent } from '@components/button/button.component';
-import { CoercedProperties, coerceAll } from '@core/coercion';
-import { CoercedBoolean } from '@core/common-types';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -11,52 +9,43 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
   selector: 'uav-discipline-list',
   imports: [ButtonComponent, FontAwesomeModule],
   templateUrl: './discipline-list.component.html',
-  styleUrls: ['./discipline-list.component.scss'],
+  styleUrl: './discipline-list.component.scss',
 })
-export class DisciplineListComponent implements OnInit {
-  @Input() fromAdventurer?: CoercedBoolean;
-  @Input() hideAdventurer?: CoercedBoolean;
-  @Input() canAdd?: CoercedBoolean;
-  @Input() canDelete?: CoercedBoolean;
+export class DisciplineListComponent {
+  private readonly adventurerService = inject(AdventurerService);
 
-  public componentOptions: CoercedProperties = {};
-  public disciplines: Discipline[] = [...DISCIPLINES];
-  public icons = {
+  public readonly fromAdventurer = input(false, { transform: booleanAttribute });
+  public readonly hideAdventurer = input(false, { transform: booleanAttribute });
+  public readonly canAdd = input(false, { transform: booleanAttribute });
+  public readonly canDelete = input(false, { transform: booleanAttribute });
+
+  protected readonly icons = {
     add: faAdd,
     remove: faMinus,
   };
 
-  constructor(private adventurerService: AdventurerService) {}
+  protected readonly disciplines = computed(() => {
+    const activeDisciplines = this.adventurerService.disciplines.getValue();
 
-  ngOnInit(): void {
-    this.componentOptions = coerceAll(this, [
-      'fromAdventurer',
-      'hideAdventurer',
-      'canAdd',
-      'canDelete',
-    ]);
-
-    if (this.componentOptions['fromAdventurer']) {
-      this.adventurerService.disciplines.getStream().subscribe((activeDisciplines) => {
-        this.disciplines = activeDisciplines;
-      });
+    if (this.fromAdventurer()) {
+      return activeDisciplines;
     }
 
-    if (this.componentOptions['hideAdventurer']) {
-      this.adventurerService.disciplines.getStream().subscribe((activeDisciplines) => {
-        const disciplineNames = activeDisciplines.map((d) => d.name);
-        this.disciplines = DISCIPLINES.filter(
-          (discipline) => !disciplineNames.includes(discipline.name)
-        );
-      });
+    if (this.hideAdventurer()) {
+      const disciplineNames = activeDisciplines.map((d) => d.name);
+      return DISCIPLINES.filter(
+        (discipline) => !disciplineNames.includes(discipline.name)
+      );
     }
-  }
 
-  public addToAdventurer(discipline: Discipline): void {
+    return DISCIPLINES;
+  });
+
+  protected addToAdventurer(discipline: Discipline): void {
     this.adventurerService.addDiscipline(discipline);
   }
 
-  public removeFromAdventurer(discipline: Discipline): void {
+  protected removeFromAdventurer(discipline: Discipline): void {
     this.adventurerService.disciplines.removeValue(discipline);
   }
 }
