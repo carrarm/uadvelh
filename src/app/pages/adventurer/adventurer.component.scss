@@ -26,3 +26,9 @@
   font-family: var(--title-font-family);
   font-weight: 600;
 }
+
+.inventory, .adventurer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

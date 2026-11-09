@@ -1,44 +1,55 @@
-<h1>Feuille d'aventure</h1>
-
 <div class="wrapper">
   <div class="adventurer-info">
-    <div class="current-chapter">
-      Paragraphe en cours
-      <uav-number-input
-        hideButtons
-        [value]="currentChapter()"
-        (valueChange)="changeChapter($event)"
-      />
-    </div>
     <uav-adventurer-stats />
 
-    <div class="title-with-action">
-      <h2>Disciplines Kaï</h2>
-      <uav-button (click)="toggleDisciplineEditor()" elevated>Modifier</uav-button>
-    </div>
-    <uav-discipline-list fromAdventurer />
+    <uav-card>
+      <mat-icon svgIcon="fire" card-icon />
+      <span card-title>Disciplines Kaï</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleDisciplineEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-discipline-list card-content fromAdventurer />
+    </uav-card>
   </div>
 
   <div class="inventory">
-    <div class="title-with-action">
-      <h2>Armes</h2>
-      <span>(2 max)</span>
-      <uav-button (click)="toggleWeaponEditor()" elevated>Modifier</uav-button>
-    </div>
-    <uav-weapon-list fromAdventurer readonly />
+    <uav-card>
+      <mat-icon svgIcon="swords" card-icon />
+      <span card-title>Armes</span>
+      <span card-description>(2 max)</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleWeaponEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-weapon-list card-content fromAdventurer readonly />
+    </uav-card>
 
-    <div class="title-with-action">
-      <h2>Sac à dos</h2>
-      <span>(8 max, repas compris)</span>
-      <uav-button (click)="toggleItemEditor()" elevated>Modifier</uav-button>
-    </div>
-    <uav-object-list owned hasQuantity />
+    <uav-card>
+      <mat-icon svgIcon="bag" card-icon />
+      <span card-title>Sac à dos</span>
+      <span card-description>(8 max, repas compris)</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleItemEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-object-list card-content owned hasQuantity />
+    </uav-card>
 
-    <div class="title-with-action">
-      <h2>Objets spéciaux</h2>
-      <uav-button (click)="toggleSpecialItemEditor()" elevated>Modifier</uav-button>
-    </div>
-    <uav-object-list owned special />
+    <uav-card>
+      <mat-icon svgIcon="bag" card-icon />
+      <span card-title>Objets spéciaux</span>
+      <span card-description>(8 max, repas compris)</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleSpecialItemEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-object-list card-content owned special />
+    </uav-card>
   </div>
 </div>
 

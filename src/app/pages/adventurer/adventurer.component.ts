@@ -12,6 +12,7 @@ import { WeaponEditorComponent } from './weapon-editor/weapon-editor.component';
 import { ObjectEditorComponent } from './object-editor/object-editor.component';
 import { CardComponent } from '@components/common/card/card.component';
 import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'uav-adventurer',
@@ -27,6 +28,7 @@ import { MatButton } from '@angular/material/button';
     WeaponListComponent,
     CardComponent,
     MatButton,
+    MatIcon,
   ],
   templateUrl: './adventurer.component.html',
   styleUrl: './adventurer.component.scss',

@@ -10,6 +10,9 @@
   gap: 1rem;
 
   color: black;
+
+  --input-field-bg-color: rgba(255, 255, 255, 0.5);
+  --input-field-color: black;
 }
 
 .title {
@@ -39,7 +42,7 @@
 
   .note__field {
     flex: 1;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: var(--input-field-bg-color);
     border: none;
     border-radius: var(--border-radius);
   }

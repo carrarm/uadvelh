@@ -6,21 +6,26 @@
   --table-row-space: 0.5rem;
 
   --bg-color: black;
-  --title-color: #B79660;
-  --accent-color: #D9A95B;
-  --primary-color: #C5B08F;
-  --secondary-color: #A18F78;
-  --danger-color: #C22123;
+  --title-color: #b79660;
+  --accent-color: #d9a95b;
+  --primary-color: #c5b08f;
+  --secondary-color: #a18f78;
+  --danger-color: #c22123;
   --text-color: #e9e9e9;
-  --text-description-color: #A1AAB5;
+  --text-description-color: #a1aab5;
 
-  --divider-color: #16242F;
+  --divider-color: #16242f;
 
   --header-height: 80px;
 
-  --border-color: #483D2B;
-  --border-color-danger: #7E0809;
+  --border-color: #483d2b;
+  --border-color-danger: #7e0809;
   --border-radius: 4px;
+
+  // Material overrides
+  --mat-sys-primary: var(--primary-color);
+  --mat-button-outlined-outline-color: var(--border-color);
+  --mat-button-outlined-horizontal-padding: 0.75rem;
 }
 
 html {
@@ -32,7 +37,8 @@ html {
         tertiary: mat.$orange-palette,
       ),
       typography: 'Crimson Pro',
-      density: 0,
+      // Low density allows for more compact components
+      density: -2,
     )
   );
 }
@@ -68,15 +74,15 @@ h3 {
 }
 
 .uav-input-field {
-  background-color: #0b0b0b;
+  background-color: var(--input-field-bg-color, #0b0b0b);
   border-radius: 5px;
   width: fit-content;
 
   input {
     background-color: unset;
     border: none;
-    color: white;
-    padding:var(--input-field-padding,  0.25rem);
+    color: var(--input-field-color, white);
+    padding: var(--input-field-padding, 0.25rem);
     font-size: var(--input-field-font-size, 0.85rem);
 
     &:focus-visible {
