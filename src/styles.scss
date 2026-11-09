@@ -55,19 +55,19 @@ h3 {
   font-family: var(--title-font-family);
 }
 
-.section-title {
+.uav-section__title {
   font-size: 1.3rem;
   font-family: var(--title-font-family);
   margin-bottom: 1rem;
 }
 
-.input-field-label {
+.uav-input__label {
   font-family: var(--title-font-family);
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
-.input-field {
+.uav-input {
   background-color: #0b0b0b;
   border-radius: 5px;
   width: fit-content;
@@ -85,7 +85,7 @@ h3 {
   }
 }
 
-.table-row {
+.uav-table__row {
   display: flex;
   align-items: center;
   gap: 1.5rem;

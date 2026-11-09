@@ -1,7 +1,7 @@
 @if (label()) {
-  <div class="input-field-label">{{ label() }}</div>
+  <div class="uav-input__label">{{ label() }}</div>
 }
-<div class="wrapper input-field">
+<div class="wrapper uav-input">
   @if (!hideButtons() && value() > 0) {
     <div class="modifiers">
       <div (click)="addValue(-1)">-1</div>
