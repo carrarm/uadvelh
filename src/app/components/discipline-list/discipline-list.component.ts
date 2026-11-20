@@ -1,9 +1,10 @@
 import { Component, input, inject, computed, booleanAttribute } from '@angular/core';
-import { ButtonComponent } from '@components/button/button.component';
-import { DISCIPLINES, Discipline } from '@core/data/disciplines';
-import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
+
+import { ButtonComponent } from '@components/common/button/button.component';
+import { DISCIPLINES, Discipline } from '@core/data/disciplines';
+import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
   selector: 'uav-discipline-list',

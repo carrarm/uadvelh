@@ -8,12 +8,13 @@ import { FormValueControl } from '@angular/forms/signals';
   styleUrl: './number-input.component.scss',
 })
 export class NumberInputComponent implements FormValueControl<number> {
-  public readonly unit = input<string>();
-  public readonly label = input<string>();
-  public readonly value = model<number>(0);
-  public readonly max = input<number | undefined>();
   public readonly hideButtons = input(false, { transform: booleanAttribute });
+  public readonly label = input<string>();
+  public readonly max = input<number | undefined>();
   public readonly readonly = input(false, { transform: booleanAttribute });
+  public readonly size = input<'small' |'medium' | 'large'>('medium');
+  public readonly unit = input<string>();
+  public readonly value = model<number>(0);
 
   protected onChange(event: Event): void {
     if (event.target instanceof HTMLInputElement) {

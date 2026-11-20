@@ -7,10 +7,6 @@ import {
   computed,
   signal,
 } from '@angular/core';
-import { ButtonComponent } from '@components/button/button.component';
-import { NumberInputComponent } from '@components/number-input/number-input.component';
-import { WEAPONS, Weapon } from '@core/data/objects';
-import { AdventurerService } from '@core/services/adventurer.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
   faAdd,
@@ -18,6 +14,11 @@ import {
   faCircleCheck,
   faMinus,
 } from '@fortawesome/free-solid-svg-icons';
+
+import { ButtonComponent } from '@components/common/button/button.component';
+import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { WEAPONS, Weapon } from '@core/data/objects';
+import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
   selector: 'uav-weapon-list',

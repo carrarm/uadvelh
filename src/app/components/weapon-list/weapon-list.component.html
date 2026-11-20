@@ -2,7 +2,7 @@
   <div class="warning">Vous ne pouvez avoir que deux armes en votre possession</div>
 }
 @for (weapon of weapons(); track weapon) {
-  <div class="table-row">
+  <div class="uav-table__row">
     @if (canAdd()) {
       <uav-button icon-button (click)="addToAdventurer(weapon)">
         <fa-icon [icon]="icons.add" />

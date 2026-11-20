@@ -1,0 +1,10 @@
+<nav>
+  <ul>
+    @for (item of navItems; track item.label) {
+      <li [routerLink]="item.route" routerLinkActive="active">
+        <mat-icon [svgIcon]="item.icon" />
+        {{ item.label }}
+      </li>
+    }
+  </ul>
+</nav>

@@ -14,7 +14,7 @@
 }
 
 @for (obj of objects(); track obj) {
-  <div class="table-row">
+  <div class="uav-table__row">
     <div class="object">
       @if (canDelete()) {
         <uav-button icon-button (click)="removeObject(obj)">

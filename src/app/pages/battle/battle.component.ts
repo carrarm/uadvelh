@@ -1,8 +1,8 @@
 import { Component, inject, computed, signal } from '@angular/core';
-import { ButtonComponent } from '@components/button/button.component';
-import { NumberInputComponent } from '@components/number-input/number-input.component';
+import { ButtonComponent } from '@components/common/button/button.component';
+import { NumberInputComponent } from '@components/common/number-input/number-input.component';
 import { WeaponListComponent } from '@components/weapon-list/weapon-list.component';
-import { BattleBlow, BattleConfiguration } from '@core/data/battle';
+import { BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';

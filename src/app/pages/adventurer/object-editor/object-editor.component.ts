@@ -1,5 +1,6 @@
 import { Component, input, inject, booleanAttribute } from '@angular/core';
-import { ButtonComponent } from '@components/button/button.component';
+
+import { ButtonComponent } from '@components/common/button/button.component';
 import { ObjectListComponent } from '@components/object-list/object-list.component';
 import { InventoryService } from '@core/services/inventory.service';
 

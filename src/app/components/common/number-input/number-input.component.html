@@ -1,9 +1,13 @@
 @if (label()) {
-  <div class="input-field-label">{{ label() }}</div>
+  <div class="uav-input-field__label">{{ label() }}</div>
 }
-<div class="wrapper input-field">
+<div
+  class="uav-input-field"
+  [class.uav-input-field--large]="size() === 'large'"
+  [class.uav-input-field--small]="size() === 'small'"
+>
   @if (!hideButtons() && value() > 0) {
-    <div class="modifiers">
+    <div class="input__modifiers">
       <div (click)="addValue(-1)">-1</div>
     </div>
   }
@@ -13,10 +17,10 @@
     (change)="onChange($event)"
     [readOnly]="readonly()"
   />
-  <div class="unit">{{ unit() }}</div>
+  <div class="input__unit">{{ unit() }}</div>
   @let maxValue = max();
   @if (!hideButtons() && (!maxValue || value() < maxValue)) {
-    <div class="modifiers">
+    <div class="input__modifiers">
       <div (click)="addValue(1)">+1</div>
     </div>
   }

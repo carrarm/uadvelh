@@ -1,7 +1,8 @@
 import { Component, output, input } from '@angular/core';
-import { ButtonComponent } from '@components/button/button.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
+
+import { ButtonComponent } from '@components/common/button/button.component';
 
 @Component({
   selector: 'uav-dialog',

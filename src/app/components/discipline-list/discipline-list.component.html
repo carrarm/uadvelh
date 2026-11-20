@@ -1,5 +1,5 @@
 @for (discipline of disciplines(); track discipline) {
-  <div class="table-row">
+  <div class="uav-table__row">
     @if (canAdd()) {
       <uav-button icon-button (click)="addToAdventurer(discipline)">
         <fa-icon [icon]="icons.add" />
