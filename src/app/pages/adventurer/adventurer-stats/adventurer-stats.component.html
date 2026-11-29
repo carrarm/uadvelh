@@ -1,27 +1,36 @@
-<div class="wrapper">
-  <div class="adventurer-title">{{ adventurerTitle() }}</div>
-  <div class="editable-stats">
-    <div class="stat">
-      <uav-number-input
-        label="Habilité"
-        [value]="adventurer.hab"
-        (valueChange)="adventurer.updateHab($event)"
-      />
-    </div>
-    <div class="stat">
-      <uav-number-input
-        label="Endurance"
-        [value]="adventurer.end"
-        (valueChange)="adventurer.updateEnd($event)"
-      />
-    </div>
-    <div class="stat">
-      <uav-number-input
-        label="Bourse (50po max)"
-        [value]="adventurer.purse"
-        [max]="50"
-        (valueChange)="adventurer.updatePurse($event)"
-      />
-    </div>
+<uav-card>
+  <mat-icon svgIcon="wolf" card-icon />
+  <span card-title>Personnage</span>
+  <span card-description>{{ adventurerTitle() }}</span>
+
+  <div class="card__content" card-content>
+    <uav-stat-card svgIcon="target" label="Habileté" [value]="adventurer.hab" />
+    <!--      <div class="stat">-->
+    <!--        <uav-number-input-->
+    <!--          label="Habilité"-->
+    <!--          [value]="adventurer.hab"-->
+    <!--          (valueChange)="adventurer.updateHab($event)"-->
+    <!--        />-->
+    <!--      </div>-->
+
+    <uav-stat-card svgIcon="heart" label="Endurance" [value]="adventurer.end" type="progress" [maxValue]="20" />
+
+    <uav-stat-card svgIcon="money" label="Bourse" [value]="adventurer.purse" />
+    <!--      <div class="stat">-->
+
+    <!--        <uav-counter-->
+    <!--          label="Endurance"-->
+    <!--          [value]="adventurer.end"-->
+    <!--          (valueChange)="adventurer.updateEnd($event)"-->
+    <!--        />-->
+    <!--      </div>-->
+    <!--      <div class="stat">-->
+    <!--        <uav-counter-->
+    <!--          label="Bourse (50po max)"-->
+    <!--          [value]="adventurer.purse"-->
+    <!--          [max]="50"-->
+    <!--          (valueChange)="adventurer.updatePurse($event)"-->
+    <!--        />-->
+    <!--      </div>-->
   </div>
-</div>
+</uav-card>

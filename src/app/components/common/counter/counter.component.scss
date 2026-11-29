@@ -1,7 +1,8 @@
 :host {
-  display: block;
+  display: flex;
   width: fit-content;
-  text-align: center;
+  align-items: center;
+  gap: 0.5rem;
 
   /* Chrome, Safari, Edge, Opera */
   input::-webkit-outer-spin-button,
@@ -20,31 +21,33 @@
 .uav-input-field {
   display: flex;
   align-items: center;
+  gap: 1rem;
 
   input {
     width: var(--number-input-field-width, 5ch);
     text-align: center;
   }
+}
 
-  .input__unit {
+.input__modifier {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1em;
+  height: 1em;
+
+  font-size: x-large;
+  font-family: sans-serif;
+
+
+  div {
+    padding: 0.5rem 0.7rem;
     font-size: small;
-    font-family: var(--title-font-family);
-    color: white;
-    width: 2.5rem;
-
-    &:empty {
-      display: none;
-    }
-  }
-
-  .input__modifiers {
-    display: flex;
-    align-items: center;
-
-    div {
-      padding: 0.5rem 0.7rem;
-      font-size: small;
-      color: #989898;
-    }
+    color: #989898;
   }
 }

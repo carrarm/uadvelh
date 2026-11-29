@@ -1,0 +1,21 @@
+<div class="stat__title">
+  <mat-icon [svgIcon]="svgIcon()" />
+  <div class="label">{{ label() }}</div>
+</div>
+
+<div class="stat__content">
+  @if (type() === 'progress') {
+    <div class="progress">
+      <div class="value">
+        <span class="value__current">{{ value() }}</span>
+        <span class="value__max"> / {{ maxValue() }}</span>
+      </div>
+
+      <uav-progress-bar [currentValue]="value()" [maxValue]="maxValue()!" />
+    </div>
+  } @else {
+    <span class="value__current">{{ value() }}</span>
+  }
+</div>
+
+<uav-counter />

@@ -5,7 +5,7 @@
     <div class="configuration">
       <div class="row">
         <h2>Loup Solitaire</h2>
-        <uav-number-input
+        <uav-counter
           unit="END"
           [value]="adventurerEnd()"
           (valueChange)="manualBlow($event, foeEnd())"
@@ -15,7 +15,7 @@
     <div class="configuration">
       <div class="row">
         <h2>Ennemi</h2>
-        <uav-number-input
+        <uav-counter
           unit="END"
           [value]="foeEnd()"
           (valueChange)="manualBlow(adventurerEnd(), $event)"
@@ -41,7 +41,7 @@
         </uav-button>
       } @else {
         <span>Puissance de l'attaque</span>
-        <uav-number-input [(value)]="blowStrength" />
+        <uav-counter [(value)]="blowStrength" />
         <uav-button icon-button (click)="randomAttack()">
           <fa-icon [icon]="icons.randomThrow" size="2xl" />
         </uav-button>
@@ -64,7 +64,7 @@
       <h2>Loup Solitaire</h2>
       <div class="row">
         <span>Habilité de base</span>
-        <uav-number-input unit="HAB" hideButtons readonly [value]="config.startingHab" />
+        <uav-counter unit="HAB" hideButtons readonly [value]="config.startingHab" />
       </div>
       <uav-weapon-list
         fromAdventurer
@@ -74,7 +74,7 @@
       />
       <div class="row">
         <span>Modificateur</span>
-        <uav-number-input unit="HAB" [(value)]="config.habModifier" />
+        <uav-counter unit="HAB" [(value)]="config.habModifier" />
       </div>
     </div>
     <div class="foe-wrapper">
@@ -82,17 +82,17 @@
         <h2>Ennemi</h2>
         <div class="row">
           <span>Habilité</span>
-          <uav-number-input unit="HAB" [(value)]="config.foeHab" />
+          <uav-counter unit="HAB" [(value)]="config.foeHab" />
         </div>
         <div class="row">
           <span>Endurance</span>
-          <uav-number-input unit="END" [(value)]="foeEndDraft" />
+          <uav-counter unit="END" [(value)]="foeEndDraft" />
         </div>
       </div>
       <div class="configuration">
         <div class="row">
           <span>Quotient d'attaque</span>
-          <uav-number-input hideButtons readonly [value]="computeQuotient()" />
+          <uav-counter hideButtons readonly [value]="computeQuotient()" />
         </div>
       </div>
     </div>
