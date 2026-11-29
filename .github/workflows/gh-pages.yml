@@ -1,0 +1,32 @@
+name: Deploy to Github Pags
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: ./.github/actions/common-setup
+
+      # Build and deploy
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build:github
+
+      - name: Deploy to Github Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: dist/uadvelh-aventure/browser
+          branch: gh-pages
