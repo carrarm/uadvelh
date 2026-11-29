@@ -1,0 +1,121 @@
+{
+  "configVersion": 1,
+  "timestamp": 1795952996772,
+  "index": "/uadvelh/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/uadvelh/chunk-CHrbhcnq.js",
+        "/uadvelh/chunk-DDQw-UH1.js",
+        "/uadvelh/chunk-DPFfxaTf.js",
+        "/uadvelh/chunk-FF1xZfy5.js",
+        "/uadvelh/chunk-aR3hzJa4.js",
+        "/uadvelh/favicon.ico",
+        "/uadvelh/index.html",
+        "/uadvelh/main-DXO7ZZGD.js",
+        "/uadvelh/manifest.webmanifest",
+        "/uadvelh/polyfills-LVNOU2XZ.js",
+        "/uadvelh/styles-LSM6TX5U.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/uadvelh/assets/header-bg.webp",
+        "/uadvelh/assets/header-frame.svg",
+        "/uadvelh/assets/header-logo.webp",
+        "/uadvelh/assets/icons/bag.svg",
+        "/uadvelh/assets/icons/fire.svg",
+        "/uadvelh/assets/icons/heart.svg",
+        "/uadvelh/assets/icons/icon-128x128.png",
+        "/uadvelh/assets/icons/icon-144x144.png",
+        "/uadvelh/assets/icons/icon-152x152.png",
+        "/uadvelh/assets/icons/icon-192x192.png",
+        "/uadvelh/assets/icons/icon-384x384.png",
+        "/uadvelh/assets/icons/icon-512x512.png",
+        "/uadvelh/assets/icons/icon-72x72.png",
+        "/uadvelh/assets/icons/icon-96x96.png",
+        "/uadvelh/assets/icons/map.svg",
+        "/uadvelh/assets/icons/money.svg",
+        "/uadvelh/assets/icons/monster.svg",
+        "/uadvelh/assets/icons/notes.svg",
+        "/uadvelh/assets/icons/settings.svg",
+        "/uadvelh/assets/icons/swords.svg",
+        "/uadvelh/assets/icons/target.svg",
+        "/uadvelh/assets/icons/wolf.svg",
+        "/uadvelh/assets/main-background.webp",
+        "/uadvelh/assets/parchment-bg.webp"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/uadvelh/assets/header-bg.webp": "1800a83cfb1d704772f712f8ed28e279ef0adeab",
+    "/uadvelh/assets/header-frame.svg": "08909df359e5239d5760589959987d1714cbf86d",
+    "/uadvelh/assets/header-logo.webp": "6c50e850635e7dd96f2882e761fb665b7fbdfac9",
+    "/uadvelh/assets/icons/bag.svg": "cb12fe59c54467e5b968bbf0bb3df916fb2ed79c",
+    "/uadvelh/assets/icons/fire.svg": "0df7ef7bf6c3c6d72ccc3f7cc1ba9412d199bac1",
+    "/uadvelh/assets/icons/heart.svg": "9de37340973116d63f112607c56a1cad4d705ff8",
+    "/uadvelh/assets/icons/icon-128x128.png": "b1f06c7d714abb4a0cc4d1f7c954feb26826e4c4",
+    "/uadvelh/assets/icons/icon-144x144.png": "96a0d629765c1bc85d9263c6bc83094ca776d267",
+    "/uadvelh/assets/icons/icon-152x152.png": "b1fbbee3902eb96a7658e3bb006f31f78ca5a44c",
+    "/uadvelh/assets/icons/icon-192x192.png": "e4211163bf0911688fbfb80278d8ff4d2f77691d",
+    "/uadvelh/assets/icons/icon-384x384.png": "329749cd6393768d3131ed6304c136b1ca05f2fd",
+    "/uadvelh/assets/icons/icon-512x512.png": "559d9c4318b45a1f2b10596bbb4c960fe521dbcc",
+    "/uadvelh/assets/icons/icon-72x72.png": "279825a1ac4377032ae996a1832c641e33ccf1b6",
+    "/uadvelh/assets/icons/icon-96x96.png": "592885efcbfee27e5e20be4fa3043589390d2740",
+    "/uadvelh/assets/icons/map.svg": "997751fa80a407f12d163c98fc3233dc81896900",
+    "/uadvelh/assets/icons/money.svg": "6f28ea3a786ef2310592ac520c76e5092a7fabb7",
+    "/uadvelh/assets/icons/monster.svg": "618013bf1e58b7ca80b828e43d758cc1353e63b4",
+    "/uadvelh/assets/icons/notes.svg": "918919b58c06a0c927e3e72eaf0a8c32dc03f41b",
+    "/uadvelh/assets/icons/settings.svg": "c1ee7ccb538babf37bfced2073fe55b7bd86b881",
+    "/uadvelh/assets/icons/swords.svg": "252cc1fcda79d70c7d97cca16e7c1aa336ae30a5",
+    "/uadvelh/assets/icons/target.svg": "5134035732867e249dedf22867cfa98fb7fe0c9d",
+    "/uadvelh/assets/icons/wolf.svg": "b551b782f38672a13c17c0eb5ad774852de20d99",
+    "/uadvelh/assets/main-background.webp": "db319c7d7900ff3095f399ce10c3f069d9dc2e1d",
+    "/uadvelh/assets/parchment-bg.webp": "8d785a131c3fdb2667f8561ccc1be6b3b95322bd",
+    "/uadvelh/chunk-CHrbhcnq.js": "98dcb7712fe426e7f3b5e1a3070c709983da4eff",
+    "/uadvelh/chunk-DDQw-UH1.js": "d44321a546e40cb096eb7152444bee2a6fdb5c83",
+    "/uadvelh/chunk-DPFfxaTf.js": "967349111837ab8eafbf3ee40ae64ef5bf4b7060",
+    "/uadvelh/chunk-FF1xZfy5.js": "7cae03ee370f667ecc8448bdff9be294b4f53112",
+    "/uadvelh/chunk-aR3hzJa4.js": "85333f62d71089408a484855208d2643a4360839",
+    "/uadvelh/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
+    "/uadvelh/index.html": "54b198a73f0cee76c5c219441deb51d1f9165dc5",
+    "/uadvelh/main-DXO7ZZGD.js": "3b1b2d7565609e7877b8389f564d1a06aa835f02",
+    "/uadvelh/manifest.webmanifest": "8d87e940b2d782da92e862be48a562993566abdc",
+    "/uadvelh/polyfills-LVNOU2XZ.js": "2f9a12d1b36d16ea2c21645c118124acea70f07e",
+    "/uadvelh/styles-LSM6TX5U.css": "ba36db98dbc441a0da4245b77cf61d220d8f6b4e"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}

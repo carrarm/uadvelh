@@ -1,7 +1,0 @@
-{
-  "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "js/ts.suggest.autoImports": true,
-  "editor.codeActionsOnSave": {
-  },
-  "js/ts.preferences.includePackageJsonAutoImports": "auto",
-}
