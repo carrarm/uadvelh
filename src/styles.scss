@@ -47,7 +47,8 @@ body {
   color-scheme: dark;
   margin: 0;
   height: 100%;
-  background-color: var(--bg-color);
+  background-image: url('./assets/main-background.webp');
+  background-size: cover;
 
   font-family: var(--font-family);
   color: var(--text-color);
