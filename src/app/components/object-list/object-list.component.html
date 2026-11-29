@@ -7,8 +7,8 @@
 @if (canCreate()) {
   <div class="add-object-field">
     <uav-text-input label="Objet" [formField]="objectForm.name" />
-    <uav-number-input label="Endurance" [formField]="objectForm.endModifier" />
-    <uav-number-input label="Habileté" [formField]="objectForm.habModifier" />
+    <!--    <uav-counter label="Endurance" [formField]="objectForm.endModifier" />-->
+    <!--    <uav-counter label="Habileté" [formField]="objectForm.habModifier" />-->
     <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>
   </div>
 }
@@ -27,10 +27,10 @@
         </uav-button>
       }
       @if (hasQuantity()) {
-        <uav-number-input
-          [value]="obj.quantity"
-          (valueChange)="updateObjectQuantity(obj, $event)"
-        />
+        <!--        <uav-counter-->
+        <!--          [value]="obj.quantity"-->
+        <!--          (valueChange)="updateObjectQuantity(obj, $event)"-->
+        <!--        />-->
       }
       <div>{{ obj.name }}</div>
       @if (obj.habModifier) {

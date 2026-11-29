@@ -1,6 +1,6 @@
 import { Component, inject, computed, signal } from '@angular/core';
 import { ButtonComponent } from '@components/common/button/button.component';
-import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { CounterComponent } from '@components/common/counter/counter.component';
 import { WeaponListComponent } from '@components/weapon-list/weapon-list.component';
 import { BattleConfiguration } from '@core/data/battle';
 import { AdventurerService } from '@core/services/adventurer.service';
@@ -10,12 +10,7 @@ import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'uav-battle',
-  imports: [
-    ButtonComponent,
-    FontAwesomeModule,
-    NumberInputComponent,
-    WeaponListComponent,
-  ],
+  imports: [ButtonComponent, FontAwesomeModule, CounterComponent, WeaponListComponent],
   templateUrl: './battle.component.html',
   styleUrl: './battle.component.scss',
 })

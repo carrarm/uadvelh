@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 
-import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { CounterComponent } from '@components/common/counter/counter.component';
 import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
-  imports: [NumberInputComponent],
+  imports: [CounterComponent],
   selector: 'uav-adventure-sheet',
   styleUrl: './adventure-sheet.component.scss',
   templateUrl: './adventure-sheet.component.html',

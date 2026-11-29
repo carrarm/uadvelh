@@ -16,13 +16,13 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import { ButtonComponent } from '@components/common/button/button.component';
-import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { CounterComponent } from '@components/common/counter/counter.component';
 import { WEAPONS, Weapon } from '@core/data/objects';
 import { AdventurerService } from '@core/services/adventurer.service';
 
 @Component({
   selector: 'uav-weapon-list',
-  imports: [ButtonComponent, FontAwesomeModule, NumberInputComponent],
+  imports: [ButtonComponent, FontAwesomeModule, CounterComponent],
   templateUrl: './weapon-list.component.html',
   styleUrl: './weapon-list.component.scss',
 })

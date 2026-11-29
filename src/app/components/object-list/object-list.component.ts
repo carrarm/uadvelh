@@ -12,7 +12,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 import { ButtonComponent } from '@components/common/button/button.component';
-import { NumberInputComponent } from '@components/common/number-input/number-input.component';
+import { CounterComponent } from '@components/common/counter/counter.component';
 import { TextInputComponent } from '@components/common/text-input/text-input.component';
 import { InventoryObject } from '@core/data/objects';
 import { InventoryService } from '@core/services/inventory.service';
@@ -23,7 +23,7 @@ import { InventoryService } from '@core/services/inventory.service';
     ButtonComponent,
     FontAwesomeModule,
     FormField,
-    NumberInputComponent,
+    CounterComponent,
     TextInputComponent,
   ],
   templateUrl: './object-list.component.html',

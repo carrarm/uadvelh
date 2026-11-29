@@ -26,7 +26,7 @@
         }
       </div>
       @if (hasModifiers()) {
-        <uav-number-input
+        <uav-counter
           unit="HAB"
           [value]="weapon.habModifier"
           (valueChange)="modifyStat(weapon, $event)"

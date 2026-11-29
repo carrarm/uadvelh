@@ -46,9 +46,9 @@ html {
 body {
   color-scheme: dark;
   margin: 0;
-  padding: 0.5rem;
   height: 100%;
-  background-color: var(--bg-color);
+  background-image: url('./assets/main-background.webp');
+  background-size: cover;
 
   font-family: var(--font-family);
   color: var(--text-color);
@@ -108,6 +108,10 @@ h3 {
   padding-bottom: var(--table-row-space);
 
   --icon-button-size: 2rem;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
 }
 
 .uav-chip {
