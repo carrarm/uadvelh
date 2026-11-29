@@ -10,8 +10,18 @@
   </div>
   <div class="card__header__actions">
     <ng-content select="[card-actions]" />
+    <button matIconButton (click)="expanded.set(!expanded())">
+      @if (expanded()) {
+        <mat-icon>keyboard_arrow_down</mat-icon>
+      } @else {
+        <mat-icon>chevron_right</mat-icon>
+      }
+    </button>
   </div>
 </div>
-<div class="card__content">
-  <ng-content select="[card-content]" />
-</div>
+
+@if (expanded()) {
+  <div class="card__content">
+    <ng-content select="[card-content]" />
+  </div>
+}
