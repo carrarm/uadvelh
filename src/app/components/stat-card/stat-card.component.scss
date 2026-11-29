@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.stat__title {
+  text-align: center;
+}
+
+.stat__content {
+  min-height: 45px;
+}
+
+mat-icon {
+  color: var(--accent-color);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+}
+
+.value__current {
+  font-size: xx-large;
+  flex: 1;
+}
+
+.value__max {
+  font-size: small;
+  color: var(--accent-color);
+}
+
+.progress {
+  width: 100%;
+  margin-bottom: 0.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+
+  .value__current {
+    font-size: x-large;
+  }
+}

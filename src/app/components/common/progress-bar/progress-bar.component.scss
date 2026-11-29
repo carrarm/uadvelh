@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.bar {
+  border: solid 1px var(--border-color);
+  height: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar__progress {
+  height: 100%;
+  background-color: #900000;
+}

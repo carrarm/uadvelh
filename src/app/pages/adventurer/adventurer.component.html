@@ -1,0 +1,77 @@
+<div class="wrapper">
+  <div class="adventurer-info">
+    <uav-adventurer-stats />
+
+    <uav-card>
+      <mat-icon svgIcon="fire" card-icon />
+      <span card-title>Disciplines Kaï</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleDisciplineEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-discipline-list card-content fromAdventurer />
+    </uav-card>
+  </div>
+
+  <div class="inventory">
+    <uav-card>
+      <mat-icon svgIcon="swords" card-icon />
+      <span card-title>Armes</span>
+      <span card-description>(2 max)</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleWeaponEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-weapon-list card-content fromAdventurer readonly />
+    </uav-card>
+
+    <uav-card>
+      <mat-icon svgIcon="bag" card-icon />
+      <span card-title>Sac à dos</span>
+      <span card-description>(8 max, repas compris)</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleItemEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-object-list card-content owned hasQuantity />
+    </uav-card>
+
+    <uav-card>
+      <mat-icon svgIcon="bag" card-icon />
+      <span card-title>Objets spéciaux</span>
+      <ng-container card-actions>
+        <button mat-stroked-button color="primary" (click)="toggleSpecialItemEditor()">
+          Modifier
+        </button>
+      </ng-container>
+      <uav-object-list card-content owned special />
+    </uav-card>
+  </div>
+</div>
+
+@if (disciplineEditorOpen()) {
+  <uav-dialog title="Sélection des disciplines" (closed)="toggleDisciplineEditor()">
+    <uav-discipline-editor />
+  </uav-dialog>
+}
+
+@if (weaponEditorOpen()) {
+  <uav-dialog title="Sélection des armes" (closed)="toggleWeaponEditor()">
+    <uav-weapon-editor />
+  </uav-dialog>
+}
+
+@if (specialItemEditorOpen()) {
+  <uav-dialog title="Objets spéciaux" (closed)="toggleSpecialItemEditor()">
+    <uav-object-editor special />
+  </uav-dialog>
+}
+
+@if (itemEditorOpen()) {
+  <uav-dialog title="Objets" (closed)="toggleItemEditor()">
+    <uav-object-editor />
+  </uav-dialog>
+}

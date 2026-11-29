@@ -1,0 +1,22 @@
+@for (discipline of disciplines(); track discipline) {
+  <div class="uav-table__row">
+    @if (canAdd()) {
+      <uav-button icon-button (click)="addToAdventurer(discipline)">
+        <fa-icon [icon]="icons.add" />
+      </uav-button>
+    }
+    @if (canDelete()) {
+      <uav-button icon-button (click)="removeFromAdventurer(discipline)">
+        <fa-icon [icon]="icons.remove" />
+      </uav-button>
+    }
+    <div class="discipline">
+      <div>{{ discipline.name }}</div>
+      <div class="description">{{ discipline.description }}</div>
+    </div>
+  </div>
+}
+
+@if (!disciplines().length) {
+  <div>Aucune discipline</div>
+}

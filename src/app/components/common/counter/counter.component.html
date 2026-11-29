@@ -1,0 +1,12 @@
+<div class="input__modifier" (click)="addValue(-1)">-</div>
+@if (withInput()) {
+  <div class="uav-input-field" [class]="sizeClass()">
+    <!--  <input-->
+    <!--    type="number"-->
+    <!--    [value]="value()"-->
+    <!--    (change)="onChange($event)"-->
+    <!--    [readOnly]="readonly()"-->
+    <!--  />-->
+  </div>
+}
+<div class="input__modifier" (click)="addValue(1)">+</div>

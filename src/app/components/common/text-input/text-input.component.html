@@ -1,0 +1,6 @@
+@if (label()) {
+  <div class="uav-input-field__label">{{ label() }}</div>
+}
+<div class="uav-input-field">
+  <input [value]="value()" (input)="value.set($any($event.target).value)" />
+</div>

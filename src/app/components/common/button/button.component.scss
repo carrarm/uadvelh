@@ -1,0 +1,33 @@
+div {
+  background-color: #484848;
+  color: white;
+  border-radius: 25px;
+  padding: 0.2rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: fit-content;
+  font-size: 0.8em;
+  padding: 0.5rem 1rem;
+  letter-spacing: 1px;
+
+  &.icon-button {
+    $buttonSize: 2.5rem;
+    padding: 0;
+    height: var(--icon-button-size, $buttonSize);
+    width: var(--icon-button-size, $buttonSize);
+  }
+
+  &.no-background {
+    background-color: unset;
+  }
+
+  &.elevated {
+    box-shadow: 1px 2px 0px #171717;
+  }
+
+  &.primary {
+    background-color: var(--primary-color);
+  }
+}

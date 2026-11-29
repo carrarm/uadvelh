@@ -1,0 +1,39 @@
+<uav-card>
+  <mat-icon svgIcon="wolf" card-icon />
+  <span card-title>Personnage</span>
+
+  <ng-container card-content>
+    <div>{{ adventurerTitle() }}</div>
+
+    <div class="card__content">
+      <uav-stat-card svgIcon="target" label="Habileté" [value]="adventurer.hab" />
+      <!--      <div class="stat">-->
+      <!--        <uav-number-input-->
+      <!--          label="Habilité"-->
+      <!--          [value]="adventurer.hab"-->
+      <!--          (valueChange)="adventurer.updateHab($event)"-->
+      <!--        />-->
+      <!--      </div>-->
+
+      <uav-stat-card svgIcon="heart" label="Endurance" [value]="adventurer.end" type="progress" [maxValue]="20" />
+
+      <uav-stat-card svgIcon="money" label="Bourse" [value]="adventurer.purse" />
+      <!--      <div class="stat">-->
+
+      <!--        <uav-counter-->
+      <!--          label="Endurance"-->
+      <!--          [value]="adventurer.end"-->
+      <!--          (valueChange)="adventurer.updateEnd($event)"-->
+      <!--        />-->
+      <!--      </div>-->
+      <!--      <div class="stat">-->
+      <!--        <uav-counter-->
+      <!--          label="Bourse (50po max)"-->
+      <!--          [value]="adventurer.purse"-->
+      <!--          [max]="50"-->
+      <!--          (valueChange)="adventurer.updatePurse($event)"-->
+      <!--        />-->
+      <!--      </div>-->
+    </div>
+  </ng-container>
+</uav-card>
