@@ -12,20 +12,13 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
 import { ButtonComponent } from '@components/common/button/button.component';
-import { CounterComponent } from '@components/common/counter/counter.component';
 import { TextInputComponent } from '@components/common/text-input/text-input.component';
 import { InventoryObject } from '@core/data/objects';
 import { InventoryService } from '@core/services/inventory.service';
 
 @Component({
   selector: 'uav-object-list',
-  imports: [
-    ButtonComponent,
-    FontAwesomeModule,
-    FormField,
-    CounterComponent,
-    TextInputComponent,
-  ],
+  imports: [ButtonComponent, FontAwesomeModule, FormField, TextInputComponent],
   templateUrl: './object-list.component.html',
   styleUrl: './object-list.component.scss',
 })

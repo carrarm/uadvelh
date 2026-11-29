@@ -1,17 +1,7 @@
 <div class="wrapper">
   <div class="adventurer-info">
     <uav-adventurer-stats />
-
-    <uav-card>
-      <mat-icon svgIcon="fire" card-icon />
-      <span card-title>Disciplines Kaï</span>
-      <ng-container card-actions>
-        <button mat-stroked-button color="primary" (click)="toggleDisciplineEditor()">
-          Modifier
-        </button>
-      </ng-container>
-      <uav-discipline-list card-content fromAdventurer />
-    </uav-card>
+    <uav-discipline-panel />
   </div>
 
   <div class="inventory">
@@ -51,12 +41,6 @@
     </uav-card>
   </div>
 </div>
-
-@if (disciplineEditorOpen()) {
-  <uav-dialog title="Sélection des disciplines" (closed)="toggleDisciplineEditor()">
-    <uav-discipline-editor />
-  </uav-dialog>
-}
 
 @if (weaponEditorOpen()) {
   <uav-dialog title="Sélection des armes" (closed)="toggleWeaponEditor()">
