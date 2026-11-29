@@ -1,10 +1,12 @@
 <div class="card__header">
-  <div class="card__header__title">
-    <ng-content select="[card-icon]" />
-    <ng-content select="[card-title]" />
-  </div>
-  <div class="card__header__description">
-    <ng-content select="[card-description]" />
+  <div class="card__header__texts">
+    <div class="card__header__title">
+      <ng-content select="[card-icon]" />
+      <ng-content select="[card-title]" />
+    </div>
+    <div class="card__header__description">
+      <ng-content select="[card-description]" />
+    </div>
   </div>
   <div class="card__header__actions">
     <ng-content select="[card-actions]" />

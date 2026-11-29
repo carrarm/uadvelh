@@ -108,6 +108,10 @@ h3 {
   padding-bottom: var(--table-row-space);
 
   --icon-button-size: 2rem;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
 }
 
 .uav-chip {
