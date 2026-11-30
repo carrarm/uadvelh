@@ -19,10 +19,18 @@ import { ButtonComponent } from '@components/common/button/button.component';
 import { CounterComponent } from '@components/common/counter/counter.component';
 import { WEAPONS, Weapon } from '@core/data/objects';
 import { AdventurerService } from '@core/services/adventurer.service';
+import { MatIcon } from '@angular/material/icon';
+import { MatMiniFabButton } from '@angular/material/button';
 
 @Component({
   selector: 'uav-weapon-list',
-  imports: [ButtonComponent, FontAwesomeModule, CounterComponent],
+  imports: [
+    ButtonComponent,
+    FontAwesomeModule,
+    CounterComponent,
+    MatIcon,
+    MatMiniFabButton,
+  ],
   templateUrl: './weapon-list.component.html',
   styleUrl: './weapon-list.component.scss',
 })

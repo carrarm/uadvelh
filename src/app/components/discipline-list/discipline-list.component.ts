@@ -2,7 +2,6 @@ import { Component, input, inject, computed, booleanAttribute } from '@angular/c
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 
-import { ButtonComponent } from '@components/common/button/button.component';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
 import { MatMiniFabButton } from '@angular/material/button';
@@ -10,7 +9,7 @@ import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'uav-discipline-list',
-  imports: [ButtonComponent, FontAwesomeModule, MatMiniFabButton, MatIcon],
+  imports: [FontAwesomeModule, MatMiniFabButton, MatIcon],
   templateUrl: './discipline-list.component.html',
   styleUrl: './discipline-list.component.scss',
 })
