@@ -1,13 +1,20 @@
 <uav-dialog-title label="Sélection des armes" />
 
 <mat-dialog-content>
-  <div>
-    <div class="uav-section__title">Actives</div>
-    <uav-discipline-list fromAdventurer canDelete />
-  </div>
+  <div class="content">
 
-  <div>
+  <section>
+    <div class="uav-section__title">Actives</div>
+    <uav-cropped-frame>
+      <uav-discipline-list fromAdventurer canDelete />
+    </uav-cropped-frame>
+  </section>
+
+  <section>
     <div class="uav-section__title">Disponibles</div>
+    <uav-cropped-frame>
     <uav-discipline-list hideAdventurer canAdd />
+    </uav-cropped-frame>
+  </section>
   </div>
 </mat-dialog-content>

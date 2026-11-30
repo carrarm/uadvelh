@@ -1,18 +1,21 @@
 @for (discipline of disciplines(); track discipline) {
   <div class="uav-table__row">
     @if (canAdd()) {
-      <uav-button icon-button (click)="addToAdventurer(discipline)">
-        <fa-icon [icon]="icons.add" />
-      </uav-button>
+      <button mat-mini-fab (click)="addToAdventurer(discipline)">
+        <mat-icon>add</mat-icon>
+      </button>
     }
     @if (canDelete()) {
-      <uav-button icon-button (click)="removeFromAdventurer(discipline)">
-        <fa-icon [icon]="icons.remove" />
-      </uav-button>
+      <button mat-mini-fab (click)="removeFromAdventurer(discipline)">
+        <mat-icon>remove</mat-icon>
+      </button>
     }
     <div class="discipline">
-      <div>{{ discipline.name }}</div>
-      <div class="description">{{ discipline.description }}</div>
+      <div class="discipline__title">
+        {{ discipline.name }}
+        <a>Voir plus</a>
+      </div>
+      <div class="discipline__description">{{ discipline.description }}</div>
     </div>
   </div>
 }

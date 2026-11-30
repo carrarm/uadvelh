@@ -5,10 +5,12 @@ import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
 import { ButtonComponent } from '@components/common/button/button.component';
 import { DISCIPLINES, Discipline } from '@core/data/disciplines';
 import { AdventurerService } from '@core/services/adventurer.service';
+import { MatMiniFabButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'uav-discipline-list',
-  imports: [ButtonComponent, FontAwesomeModule],
+  imports: [ButtonComponent, FontAwesomeModule, MatMiniFabButton, MatIcon],
   templateUrl: './discipline-list.component.html',
   styleUrl: './discipline-list.component.scss',
 })
