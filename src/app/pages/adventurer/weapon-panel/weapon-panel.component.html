@@ -1,0 +1,9 @@
+<uav-card>
+  <mat-icon svgIcon="swords" card-icon />
+  <span card-title>Armes</span>
+  <span card-description>(2 max)</span>
+  <ng-container card-actions>
+    <button mat-stroked-button color="primary" (click)="openEditor()">Modifier</button>
+  </ng-container>
+  <uav-weapon-list card-content fromAdventurer readonly />
+</uav-card>

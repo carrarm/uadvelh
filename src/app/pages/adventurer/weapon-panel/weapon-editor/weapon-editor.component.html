@@ -1,0 +1,19 @@
+<uav-dialog-title label="Sélection des armes" />
+
+<mat-dialog-content>
+  <div class="content">
+    <section>
+      <div class="uav-section__title">Possédées</div>
+      <uav-cropped-frame>
+        <uav-weapon-list fromAdventurer canDelete hasModifiers />
+      </uav-cropped-frame>
+    </section>
+
+    <section>
+      <div class="uav-section__title">Disponibles</div>
+      <uav-cropped-frame>
+        <uav-weapon-list canAdd />
+      </uav-cropped-frame>
+    </section>
+  </div>
+</mat-dialog-content>

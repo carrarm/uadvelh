@@ -4,14 +4,14 @@
 @for (weapon of weapons(); track weapon) {
   <div class="uav-table__row">
     @if (canAdd()) {
-      <uav-button icon-button (click)="addToAdventurer(weapon)">
-        <fa-icon [icon]="icons.add" />
-      </uav-button>
+      <button mat-mini-fab (click)="addToAdventurer(weapon)">
+        <mat-icon>add</mat-icon>
+      </button>
     }
     @if (canDelete()) {
-      <uav-button icon-button (click)="removeFromAdventurer(weapon)">
-        <fa-icon [icon]="icons.remove" />
-      </uav-button>
+      <button mat-mini-fab (click)="removeFromAdventurer(weapon)">
+        <mat-icon>remove</mat-icon>
+      </button>
     }
     @if (canSelect()) {
       <uav-button icon-button (click)="selectWeapon(weapon)">
@@ -27,7 +27,6 @@
       </div>
       @if (hasModifiers()) {
         <uav-counter
-          unit="HAB"
           [value]="weapon.habModifier"
           (valueChange)="modifyStat(weapon, $event)"
         />

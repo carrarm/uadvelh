@@ -5,12 +5,19 @@
 }
 
 .discipline {
+  width: 100%;
+
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
 
-  .description {
-    font-size: 0.8em;
-    color: gray;
+  .discipline__title {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .discipline__description {
+    font-size: 0.8rem;
+    color: var(--text-description-color);
   }
 }
