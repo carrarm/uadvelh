@@ -1,14 +1,15 @@
-import { effect, inject, Service, Signal, signal } from '@angular/core';
+import { inject, Service, Signal } from '@angular/core';
+
 import { ContextItem } from '@core/context-item';
 import { Battle } from '@core/data/battle';
 import { getBlow } from '@core/data/blow-table';
-import { Observable } from 'rxjs';
-import { AdventurerService } from './adventurer.service';
+import { AdventurerStateService } from '@core/services/adventurer-state.service';
+
 import { StorageService } from './storage.service';
 
 @Service()
 export class BattleService {
-  private readonly adventurerService = inject(AdventurerService);
+  private readonly adventurerState = inject(AdventurerStateService);
   private readonly storage = inject(StorageService);
 
   private readonly activeBattle = new ContextItem<Battle | undefined>(
@@ -62,7 +63,7 @@ export class BattleService {
     if (!battle) {
       return;
     }
-    this.adventurerService.adventurer().updateEnd(battle.adventurerEnd);
+    this.adventurerState.endurance.set(battle.adventurerEnd);
     this.cancelBattle();
   }
 

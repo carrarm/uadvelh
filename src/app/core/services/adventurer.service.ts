@@ -1,6 +1,7 @@
-import { inject, Service, signal } from '@angular/core';
-import { Adventurer } from '@core/data/adventurer';
+import { inject, Service } from '@angular/core';
+
 import { Weapon, areSameWeapons } from '@core/data/objects';
+
 import { ContextArrayItem, ContextItem } from '../context-item';
 import { Discipline } from '../data/disciplines';
 import { StorageService } from './storage.service';
@@ -22,8 +23,6 @@ export class AdventurerService {
     this.storage
   );
   public readonly currentChapter = new ContextItem('chapter', 0, this.storage);
-
-  public readonly adventurer = signal(new Adventurer());
 
   public addDiscipline(discipline: Discipline): void {
     const currentDisciplines = this.disciplines.getValue().map((d) => d.name);

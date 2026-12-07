@@ -1,10 +1,10 @@
-import { booleanAttribute, Component, input } from '@angular/core';
+import { booleanAttribute, Component, input, model } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { CounterComponent } from '@components/common/counter/counter.component';
-import { ProgressBarComponent } from '@components/common/progress-bar/progress-bar.component';
+import { LifeBarComponent } from '@components/common/life-bar/life-bar.component';
 
 @Component({
-  imports: [MatIcon, CounterComponent, ProgressBarComponent],
+  imports: [MatIcon, CounterComponent, LifeBarComponent],
   selector: 'uav-stat-card',
   styleUrl: './stat-card.component.scss',
   templateUrl: './stat-card.component.html',
@@ -12,7 +12,7 @@ import { ProgressBarComponent } from '@components/common/progress-bar/progress-b
 export class StatCardComponent {
   public readonly svgIcon = input.required<string>();
   public readonly label = input.required<string>();
-  public readonly value = input.required<number>();
+  public readonly value = model.required<number>();
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly type = input<'value' | 'progress'>('value');
   public readonly maxValue = input<number>();

@@ -2,11 +2,11 @@ import { Component, computed, input, Input } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'uav-progress-bar',
-  styleUrl: './progress-bar.component.scss',
-  templateUrl: './progress-bar.component.html',
+  selector: 'uav-life-bar',
+  styleUrl: './life-bar.component.scss',
+  templateUrl: './life-bar.component.html',
 })
-export class ProgressBarComponent {
+export class LifeBarComponent {
   public readonly currentValue = input.required<number>();
   public readonly maxValue = input.required<number>();
 

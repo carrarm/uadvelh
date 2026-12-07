@@ -1,0 +1,15 @@
+<uav-dialog-title label="Modification du personnage" />
+
+<mat-dialog-content>
+  <div class="editor-content">
+    <div class="stat-row">
+      <span>Habileté de base</span>
+      <uav-counter [(value)]="adventurerState.dexterity" withInput />
+    </div>
+
+    <div class="stat-row">
+      <span>Endurance max</span>
+      <uav-counter [value]="adventurerState.maxEndurance()" (valueChange)="changeMaxEndurance($event)" withInput />
+    </div>
+  </div>
+</mat-dialog-content>

@@ -1,8 +1,26 @@
+:host {
+  --mat-icon-button-icon-size: 16px;
+}
+
 h2 {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
 
   span {
     flex: 1;
   }
+
+  // Override the default ::before of material dialogs
+  &::before {
+    display: none;
+  }
+}
+
+mat-icon {
+  color: gray;
+  width: var(--mat-icon-button-icon-size);
+  height: var(--mat-icon-button-icon-size);
+  font-size: var(--mat-icon-button-icon-size);
 }

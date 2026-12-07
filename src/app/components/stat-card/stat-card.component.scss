@@ -1,9 +1,11 @@
 :host {
+  height: 100%;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-  height: 100%;
 }
 
 .stat__title {
@@ -12,6 +14,11 @@
 
 .stat__content {
   min-height: 45px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  justify-content: center;
 }
 
 mat-icon {
@@ -21,12 +28,16 @@ mat-icon {
 .value {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.2rem;
 }
 
 .value__current {
   font-size: xx-large;
-  flex: 1;
+
+  &--small {
+    font-size: x-large;
+  }
 }
 
 .value__max {
@@ -34,16 +45,6 @@ mat-icon {
   color: var(--accent-color);
 }
 
-.progress {
-  width: 100%;
-  margin-bottom: 0.5rem;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-
-  .value__current {
-    font-size: x-large;
-  }
+uav-life-bar {
+  width: 7ch;
 }

@@ -1,11 +1,12 @@
 .card__content {
   margin-top: 1rem;
+  margin-bottom: 0.5rem;
 
   display: flex;
   justify-content: space-evenly;
-  align-items: center;
 }
 
-uav-stat-card {
-  height: 100%;
+.adventurer-title {
+  display: flex;
+  gap: 0.5rem;
 }

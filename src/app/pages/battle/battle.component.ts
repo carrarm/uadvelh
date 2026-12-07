@@ -7,6 +7,7 @@ import { AdventurerService } from '@core/services/adventurer.service';
 import { BattleService } from '@core/services/battle.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
+import { AdventurerStateService } from '@core/services/adventurer-state.service';
 
 @Component({
   selector: 'uav-battle',
@@ -15,15 +16,13 @@ import { faDiceThree, faHandFist } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './battle.component.scss',
 })
 export class BattleComponent {
-  private readonly adventurerService = inject(AdventurerService);
+  private readonly adventurerState = inject(AdventurerStateService);
   private readonly battleService = inject(BattleService);
-
-  private readonly adventurer = this.adventurerService.adventurer();
 
   protected readonly activeBattle = this.battleService.getActiveBattle();
   protected readonly battleOngoing = computed(() => !!this.activeBattle());
   protected readonly adventurerEnd = computed(
-    () => this.activeBattle()?.adventurerEnd ?? this.adventurer.end
+    () => this.activeBattle()?.adventurerEnd ?? this.adventurerState.endurance()
   );
   protected readonly foeEnd = computed(() => this.activeBattle()?.foeEnd ?? 0);
   protected readonly blowHistory = computed(() => this.activeBattle()?.history ?? []);
@@ -33,7 +32,7 @@ export class BattleComponent {
     return !!battle && (battle.foeEnd === 0 || battle.adventurerEnd === 0);
   });
   protected config: BattleConfiguration = {
-    startingHab: this.adventurer.hab,
+    startingHab: this.adventurerState.dexterity(),
     foeHab: 0,
     habModifier: 0,
     weaponHab: 0,
@@ -62,7 +61,7 @@ export class BattleComponent {
   protected startBattle(): void {
     this.battleService.startBattle({
       foeEnd: this.foeEndDraft(),
-      adventurerEnd: this.adventurer.end,
+      adventurerEnd: this.adventurerState.endurance(),
       configuration: { ...this.config },
       quotient: this.computeQuotient(),
       history: [],
