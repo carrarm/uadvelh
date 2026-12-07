@@ -1,12 +1,7 @@
-<div class="input__modifier" (click)="addValue(-1)">-</div>
+<div class="input__modifier uav-unselectable" (click)="addValue(-1)">-</div>
 @if (withInput()) {
-  <div class="uav-input-field" [class]="sizeClass()">
-    <!--  <input-->
-    <!--    type="number"-->
-    <!--    [value]="value()"-->
-    <!--    (change)="onChange($event)"-->
-    <!--    [readOnly]="readonly()"-->
-    <!--  />-->
-  </div>
+  <mat-form-field class="uav-input-number">
+    <input matInput type="number" [(ngModel)]="value" />
+  </mat-form-field>
 }
-<div class="input__modifier" (click)="addValue(1)">+</div>
+<div class="input__modifier uav-unselectable" (click)="addValue(1)">+</div>

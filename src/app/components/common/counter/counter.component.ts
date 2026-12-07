@@ -7,10 +7,12 @@ import {
   output,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
+import { MatFormField, MatInput } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'uav-counter',
-  imports: [],
+  imports: [MatFormField, MatInput, FormsModule],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',
 })
@@ -22,9 +24,13 @@ export class CounterComponent {
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly size = input<'small' | 'medium' | 'large'>('medium');
 
-  protected sizeClass = computed(() => `uav-input-field--${this.size()}`);
-
   protected addValue(value: number): void {
-    this.value.update((current) => (current ?? 0) + value);
+    const max = this.max();
+    const min = this.min();
+    const updatedValue = (this.value() ?? 0) + value;
+    if ((max && updatedValue > max) || updatedValue < min) {
+      return;
+    }
+    this.value.set(updatedValue);
   }
 }

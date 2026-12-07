@@ -94,6 +94,8 @@ const LORDS = [
   { order: 'Grand Maître Kaï', titles: GRAND_MASTER_KAI_TITLES },
 ];
 
+export const getLordTitle = (order: number): string => LORDS[order].order;
+
 /**
  * Récupère le titre de l'aventurier selon son niveau d'entraînement.
  *
