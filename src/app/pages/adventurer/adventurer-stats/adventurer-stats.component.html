@@ -3,9 +3,9 @@
   <span card-title>Personnage</span>
   <span card-description>
     <div class="adventurer-title">
-      {{ lordTitle() }}
+      {{ adventurerService.heroOrder() }}
       <span>·</span>
-      {{ adventurerTitle() }}
+      {{ adventurerService.heroTitle() }}
     </div></span>
   <ng-container card-actions>
     <button mat-stroked-button color="primary" (click)="openEditor()">Modifier</button>

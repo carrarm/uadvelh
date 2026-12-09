@@ -1,53 +1,57 @@
-import { Component, input, inject, computed, booleanAttribute } from '@angular/core';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
+import {
+  Component,
+  input,
+  inject,
+  computed,
+  booleanAttribute,
+  signal,
+} from '@angular/core';
 
-import { DISCIPLINES, Discipline } from '@core/data/disciplines';
-import { AdventurerService } from '@core/services/adventurer.service';
-import { MatMiniFabButton } from '@angular/material/button';
+import { MatButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { Discipline } from '@core/data/disciplines/discipline.model';
+import { DisciplinesService } from '@core/services/disciplines.service';
 
 @Component({
   selector: 'uav-discipline-list',
-  imports: [FontAwesomeModule, MatMiniFabButton, MatIcon],
+  imports: [MatMiniFabButton, MatIcon, MatButton, MatIconButton],
   templateUrl: './discipline-list.component.html',
   styleUrl: './discipline-list.component.scss',
 })
 export class DisciplineListComponent {
-  private readonly adventurerService = inject(AdventurerService);
+  private readonly disciplineService = inject(DisciplinesService);
 
-  public readonly fromAdventurer = input(false, { transform: booleanAttribute });
-  public readonly hideAdventurer = input(false, { transform: booleanAttribute });
+  public readonly list = input<'known' | 'unknown' | 'all'>('all');
+  public readonly text = input<'full' | 'summary'>('full');
   public readonly canAdd = input(false, { transform: booleanAttribute });
   public readonly canDelete = input(false, { transform: booleanAttribute });
 
-  protected readonly icons = {
-    add: faAdd,
-    remove: faMinus,
-  };
-
-  protected readonly disciplines = computed(() => {
-    const activeDisciplines = this.adventurerService.disciplines.getValue();
-
-    if (this.fromAdventurer()) {
-      return activeDisciplines;
-    }
-
-    if (this.hideAdventurer()) {
-      const disciplineNames = activeDisciplines.map((d) => d.name);
-      return DISCIPLINES.filter(
-        (discipline) => !disciplineNames.includes(discipline.name)
-      );
-    }
-
-    return DISCIPLINES;
+  protected readonly disciplines = computed<Discipline[]>(() => {
+    const listByType = {
+      known: this.disciplineService.knownDisciplines(),
+      unknown: this.disciplineService.unknownDisciplines(),
+      all: this.disciplineService.allDisciplines,
+    };
+    return listByType[this.list()];
   });
 
+  protected readonly withDescription = computed(() => this.text() === 'full');
+
+  protected readonly expandedDiscipline = signal<string | undefined>(undefined);
+
   protected addToAdventurer(discipline: Discipline): void {
-    this.adventurerService.addDiscipline(discipline);
+    this.disciplineService.learnDiscipline(discipline.key);
   }
 
   protected removeFromAdventurer(discipline: Discipline): void {
-    this.adventurerService.disciplines.removeValue(discipline);
+    this.disciplineService.forgetDiscipline(discipline.key);
+  }
+
+  protected seeMore(discipline: Discipline): void {
+    this.expandedDiscipline.set(discipline.key);
+  }
+
+  protected seeLess(): void {
+    this.expandedDiscipline.set(undefined);
   }
 }

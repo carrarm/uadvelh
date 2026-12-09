@@ -1,4 +1,4 @@
-@for (discipline of disciplines(); track discipline) {
+@for (discipline of disciplines(); track discipline.key) {
   <div class="uav-table__row">
     @if (canAdd()) {
       <button mat-mini-fab (click)="addToAdventurer(discipline)">
@@ -11,11 +11,28 @@
       </button>
     }
     <div class="discipline">
+      @let isExpanded = expandedDiscipline() === discipline.key;
       <div class="discipline__title">
         {{ discipline.name }}
-        <a>Voir plus</a>
+        @if (!withDescription()) {
+          @if (isExpanded) {
+            <button class="discipline__expand" mat-button (click)="seeLess()">Voir moins</button>
+          } @else {
+            <button class="discipline__expand" mat-icon-button (click)="seeMore(discipline)">
+              <mat-icon>help</mat-icon>
+            </button>
+          }
+        }
       </div>
-      <div class="discipline__description">{{ discipline.description }}</div>
+      @if (withDescription() || isExpanded) {
+        <div class="discipline__description">{{ discipline.description }}</div>
+      }
+      <div
+        class="discipline__summary"
+        [class.discipline__summary--highlight]="withDescription()"
+      >
+        {{ discipline.summary }}
+      </div>
     </div>
   </div>
 }
