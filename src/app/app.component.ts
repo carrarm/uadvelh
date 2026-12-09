@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { Component, inject, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import {
   faClipboardList,
   faHandBackFist,
@@ -11,31 +10,24 @@ import { NavigationComponent } from '@components/layout/navigation/navigation.co
 import { AdventureSheetComponent } from '@components/adventure-sheet/adventure-sheet.component';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
+import { ConfigStateService } from '@core/services/config-state.service';
 
 @Component({
   selector: 'uav-root',
-  imports: [
-    AdventureSheetComponent,
-    FontAwesomeModule,
-    HeaderComponent,
-    NavigationComponent,
-    RouterOutlet,
-  ],
+  imports: [AdventureSheetComponent, HeaderComponent, NavigationComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   private readonly iconRegistry = inject(MatIconRegistry);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly configState = inject(ConfigStateService);
 
-  protected readonly icons = {
-    aventurier: faUserNinja,
-    combat: faHandBackFist,
-    historique: faClipboardList,
-  };
+  protected readonly smallScreen = this.configState.mobileDisplay;
 
   constructor() {
     this.registerIcons();
+    this.observeScreen();
   }
 
   private registerIcons(): void {
@@ -58,5 +50,16 @@ export class AppComponent {
         this.sanitizer.bypassSecurityTrustResourceUrl(`assets/icons/${icon}.svg`)
       );
     });
+  }
+
+  private observeScreen(): void {
+    const resizeObserver = new ResizeObserver((entries) => {
+      const body = entries.at(0);
+      if (!body) {
+        return;
+      }
+      this.configState.screenSize.set(body.contentRect.width);
+    });
+    resizeObserver.observe(document.body);
   }
 }

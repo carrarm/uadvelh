@@ -1,9 +1,11 @@
-<nav>
+<nav [class.screen--small]="horizontalLayout()">
   <ul>
     @for (item of navItems; track item.label) {
       <li [routerLink]="item.route" routerLinkActive="active">
         <mat-icon [svgIcon]="item.icon" />
-        {{ item.label }}
+        @if (!horizontalLayout()) {
+          {{ item.label }}
+        }
       </li>
     }
   </ul>

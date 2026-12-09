@@ -1,18 +1,42 @@
-<div class="title">Feuille d'aventure</div>
-<div class="chapter">
-  Paragraphe
-  <mat-form-field class="uav-input-number">
-    <input matInput type="number" [(ngModel)]="currentParagraph" />
-  </mat-form-field>
-</div>
-<div class="note">
-  <span class="note__title">{{ activeNote().title }}</span>
-  <mat-form-field class="note__field">
-    <textarea
-      matInput
-      rows="8"
-      [ngModel]="activeNote().content"
-      (ngModelChange)="updateNoteContent($event)"
-    ></textarea>
-  </mat-form-field>
-</div>
+@if (sheetExpanded()) {
+  <section class="sheet--expanded parchment" [class.screen-small]="smallScreen()">
+    <div class="title">
+      Feuille d'aventure
+
+      <button class="expansion-toggle" mat-icon-button (click)="sheetExpanded.set(false)">
+        <mat-icon>expand_content</mat-icon>
+      </button>
+    </div>
+    <ng-container *ngTemplateOutlet="paragraphField" />
+    <div class="note">
+      <span class="note__title">{{ activeNote().title }}</span>
+      <mat-form-field class="note__field">
+        <textarea
+          matInput
+          rows="8"
+          [ngModel]="activeNote().content"
+          (ngModelChange)="updateNoteContent($event)"
+        ></textarea>
+      </mat-form-field>
+    </div>
+  </section>
+} @else {
+  <section class="sheet--collapsed parchment" [class.screen-xsmall]="xsmallScreen()">
+    @if (!xsmallScreen()) {
+      <ng-container *ngTemplateOutlet="paragraphField" />
+    }
+
+    <button class="expansion-toggle" mat-icon-button (click)="sheetExpanded.set(true)">
+      <mat-icon>expand_content</mat-icon>
+    </button>
+  </section>
+}
+
+<ng-template #paragraphField>
+  <div class="paragraph">
+    Paragraphe
+    <mat-form-field class="uav-input-number">
+      <input matInput type="number" [(ngModel)]="currentParagraph" />
+    </mat-form-field>
+  </div>
+</ng-template>

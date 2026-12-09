@@ -1,7 +1,8 @@
 ul {
-  padding: 0.5rem 1rem;
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius);
+  margin: 0;
+  padding: 0.5rem 1rem;
 
   list-style: none;
 }
@@ -18,6 +19,23 @@ li {
   color: var(--accent-color);
 
   &.active {
-    background: linear-gradient(to right, #37130B, #240F0B, #100A0A);
+    background: linear-gradient(to right, #37130b, #240f0b, #100a0a);
+  }
+}
+
+nav.screen--small {
+  ul {
+    display: flex;
+    padding: 0.5rem;
+  }
+
+  li {
+    width: fit-content;
+  }
+}
+
+@media (max-width: 380px) {
+  li {
+    padding: 0.5rem 0.75rem;
   }
 }
