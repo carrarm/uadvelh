@@ -1,4 +1,4 @@
-@if (fromAdventurer() && weapons.length > 2) {
+@if (list() === 'owned' && weapons().length > 2) {
   <div class="warning">Vous ne pouvez avoir que deux armes en votre possession</div>
 }
 @for (weapon of weapons(); track weapon) {
@@ -14,27 +14,29 @@
       </button>
     }
     @if (canSelect()) {
-      <uav-button icon-button (click)="selectWeapon(weapon)">
-        <fa-icon [icon]="icons.select" />
-      </uav-button>
+      <!--      <uav-button icon-button (click)="selectWeapon(weapon)">-->
+      <!--        <fa-icon [icon]="icons.select" />-->
+      <!--      </uav-button>-->
     }
+
+    @let isMastered = masteredWeapon() === weapon.key;
     <div class="weapon">
-      <div class="name">
-        {{ weapon.name }}
-        @if (readonly() && weapon.habModifier) {
-          <span class="uav-chip"> {{ weapon.habModifier }} HAB </span>
-        }
-      </div>
-      @if (hasModifiers()) {
-        <uav-counter
-          [value]="weapon.habModifier"
-          (valueChange)="modifyStat(weapon, $event)"
-        />
-      }
-      @if (weapon === selectedWeapon()) {
-        <fa-icon [icon]="icons.selected" size="lg" />
+      <div class="weapon__name">{{ weapon.name }}</div>
+      @if (isMastered) {
+        <div class="weapon__description">Arme maîtrisée : +2 HAB</div>
       }
     </div>
+    @if (isEditing()) {
+      @if (isMastered) {
+        <button mat-mini-fab (click)="toggleMasteredWeapon(weapon)">
+          <mat-icon>star</mat-icon>
+        </button>
+      } @else {
+        <button mat-icon-button (click)="toggleMasteredWeapon(weapon)">
+          <mat-icon>star</mat-icon>
+        </button>
+      }
+    }
   </div>
 }
 

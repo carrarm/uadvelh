@@ -12,10 +12,10 @@ interface AdventurerStorage {
 
 const ADVENTURER_STORAGE_KEY = 'adventurer';
 const initialState = getFromStorage<AdventurerStorage>(ADVENTURER_STORAGE_KEY, {
-  end: 0,
+  end: 10,
   gold: 0,
   hab: 0,
-  maxEnd: 0,
+  maxEnd: 10,
   heroOrder: 'KAI',
 });
 

@@ -1,5 +1,5 @@
 import { computed, inject, Service } from '@angular/core';
-import { AdventurerStateService } from '@core/services/adventurer-state.service';
+
 import { DISCIPLINES_KAI } from '@core/data/disciplines/disciplines-kai';
 import { AdventureStateService } from '@core/services/adventure-state.service';
 import { Discipline } from '@core/data/disciplines/discipline.model';
@@ -9,7 +9,6 @@ const disciplineComparator = (d1: Discipline, d2: Discipline) =>
 
 @Service()
 export class DisciplinesService {
-  private readonly adventurerState = inject(AdventurerStateService);
   private readonly adventureState = inject(AdventureStateService);
 
   public readonly knownDisciplines = computed<Discipline[]>(() =>

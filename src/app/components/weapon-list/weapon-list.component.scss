@@ -6,18 +6,15 @@
 
 .weapon {
   width: 100%;
+
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  flex-direction: column;
+  gap: 0.5rem;
 
-  .name {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-
-  fa-icon {
-    color: #2dbb0e;
+  .weapon__description {
+    font-size: 0.8rem;
+    color: var(--text-description-color);
   }
 }
 
