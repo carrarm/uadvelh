@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1795953657175,
+  "timestamp": 1796830426203,
   "index": "/uadvelh/index.html",
   "assetGroups": [
     {
@@ -11,17 +11,17 @@
         "ignoreVary": true
       },
       "urls": [
-        "/uadvelh/chunk-DDQw-UH1.js",
-        "/uadvelh/chunk-DGVeCsxb.js",
-        "/uadvelh/chunk-DPFfxaTf.js",
-        "/uadvelh/chunk-QG-JDVyV.js",
-        "/uadvelh/chunk-ZCN4ukwT.js",
+        "/uadvelh/chunk-Bdm6iND5.js",
+        "/uadvelh/chunk-Bqqkyqq0.js",
+        "/uadvelh/chunk-COCNJM4y.js",
+        "/uadvelh/chunk-D17vT7W7.js",
+        "/uadvelh/chunk-DI71FbKO.js",
         "/uadvelh/favicon.ico",
         "/uadvelh/index.html",
-        "/uadvelh/main-YJBI4MCV.js",
+        "/uadvelh/main-3N6BQ5WH.js",
         "/uadvelh/manifest.webmanifest",
         "/uadvelh/polyfills-LVNOU2XZ.js",
-        "/uadvelh/styles-LSM6TX5U.css"
+        "/uadvelh/styles-BMB52BKW.css"
       ],
       "patterns": []
     },
@@ -91,21 +91,21 @@
     "/uadvelh/assets/icons/wolf.svg": "b551b782f38672a13c17c0eb5ad774852de20d99",
     "/uadvelh/assets/main-background.webp": "db319c7d7900ff3095f399ce10c3f069d9dc2e1d",
     "/uadvelh/assets/parchment-bg.webp": "8d785a131c3fdb2667f8561ccc1be6b3b95322bd",
-    "/uadvelh/chunk-DDQw-UH1.js": "d44321a546e40cb096eb7152444bee2a6fdb5c83",
-    "/uadvelh/chunk-DGVeCsxb.js": "5912e2593ffe0e3e43f79da185924ec141f8f35c",
-    "/uadvelh/chunk-DPFfxaTf.js": "967349111837ab8eafbf3ee40ae64ef5bf4b7060",
-    "/uadvelh/chunk-QG-JDVyV.js": "171ee134e42b15d755c7477bc9739ffcc2e0b9a2",
-    "/uadvelh/chunk-ZCN4ukwT.js": "7dafd6c5a6e6ab6a67057d5016e17f262145d8dc",
+    "/uadvelh/chunk-Bdm6iND5.js": "e0a84e686223b0e1fffa7c0e1c51fb2f3932db15",
+    "/uadvelh/chunk-Bqqkyqq0.js": "b6b51abbf4417befac603d6369cbfe43d8ba898a",
+    "/uadvelh/chunk-COCNJM4y.js": "c37ba06d6890f413498d76359b3dbf73e5981e61",
+    "/uadvelh/chunk-D17vT7W7.js": "79b0bac346d724acbf5ff1246a9f83be791ad5d0",
+    "/uadvelh/chunk-DI71FbKO.js": "2b3f2b1c55962a1336f13f3e96009b92429aa5b8",
     "/uadvelh/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
-    "/uadvelh/index.html": "4d09be55ac295b5eb88d5f5202375f5086df60c7",
-    "/uadvelh/main-YJBI4MCV.js": "ee6d8fbd419967b7335f77143c26d8a350a9ba2e",
+    "/uadvelh/index.html": "c30ddff5de5f16362e6054dcb4ff3de0034c3c7a",
+    "/uadvelh/main-3N6BQ5WH.js": "17f7e3a1453cf262b931edec20bd41e8f249641d",
     "/uadvelh/manifest.webmanifest": "8d87e940b2d782da92e862be48a562993566abdc",
     "/uadvelh/media/header-bg-JWPOWQNG.webp": "1800a83cfb1d704772f712f8ed28e279ef0adeab",
     "/uadvelh/media/header-frame-ZNSD7CXF.svg": "08909df359e5239d5760589959987d1714cbf86d",
     "/uadvelh/media/main-background-YLFF45YW.webp": "db319c7d7900ff3095f399ce10c3f069d9dc2e1d",
     "/uadvelh/media/parchment-bg-ZA66AY3X.webp": "8d785a131c3fdb2667f8561ccc1be6b3b95322bd",
     "/uadvelh/polyfills-LVNOU2XZ.js": "2f9a12d1b36d16ea2c21645c118124acea70f07e",
-    "/uadvelh/styles-LSM6TX5U.css": "ba36db98dbc441a0da4245b77cf61d220d8f6b4e"
+    "/uadvelh/styles-BMB52BKW.css": "0d8c4d041bdefb5c3717224bd36bffae42da9b63"
   },
   "navigationUrls": [
     {

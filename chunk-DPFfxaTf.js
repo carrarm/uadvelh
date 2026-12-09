@@ -1,1 +1,0 @@
-import{$ as Pv,On as qE,Vn as tc,_n as nc}from"./chunk-DDQw-UH1.js";var a=(()=>{class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=Pv({type:t,selectors:[[`uav-history`]],decls:2,vars:0,template:function(e,m){e&1&&(tc(0,`p`),qE(1,`history works!`),nc())},encapsulation:2})}}return t})();export{a as HistoryComponent};

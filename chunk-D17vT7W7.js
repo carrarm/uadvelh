@@ -1,0 +1,1 @@
+import{dt as TE,m as Dc,mr as wc,w as HI}from"./chunk-COCNJM4y.js";var a=(()=>{class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=TE({type:t,selectors:[[`uav-history`]],decls:2,vars:0,template:function(e,m){e&1&&(Dc(0,`p`),HI(1,`history works!`),wc())},encapsulation:2})}}return t})();export{a as HistoryComponent};
