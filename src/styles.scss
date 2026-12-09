@@ -172,3 +172,9 @@ button[mat-mini-fab] {
 .mdc-text-field {
   padding: var(--uav-input-padding-y, 0) var(--uav-input-padding-x, 0.5rem) !important;
 }
+
+.mat-icon {
+  font-size: var(--uav-mat-icon-size, 24px);
+  width: var(--uav-mat-icon-size, 24px);
+  height: var(--uav-mat-icon-size, 24px);
+}

@@ -1,11 +1,13 @@
 import { effect, Service, signal } from '@angular/core';
 import { getFromStorage } from '@core/utils/storage.utils';
+import { HeroOrderKey } from '@core/data/disciplines/hero-titles';
 
 interface AdventurerStorage {
   hab: number;
   end: number;
   gold: number;
   maxEnd: number;
+  heroOrder: HeroOrderKey;
 }
 
 const ADVENTURER_STORAGE_KEY = 'adventurer';
@@ -14,6 +16,7 @@ const initialState = getFromStorage<AdventurerStorage>(ADVENTURER_STORAGE_KEY, {
   gold: 0,
   hab: 0,
   maxEnd: 0,
+  heroOrder: 'KAI',
 });
 
 @Service()
@@ -22,6 +25,7 @@ export class AdventurerStateService {
   public readonly endurance = signal(initialState.end);
   public readonly gold = signal(initialState.gold);
   public readonly maxEndurance = signal(initialState.maxEnd);
+  public readonly heroOrder = signal(initialState.heroOrder);
 
   constructor() {
     effect(() => {
@@ -30,6 +34,7 @@ export class AdventurerStateService {
         end: this.endurance(),
         gold: this.gold(),
         maxEnd: this.maxEndurance(),
+        heroOrder: this.heroOrder(),
       };
       localStorage.setItem(ADVENTURER_STORAGE_KEY, JSON.stringify(updatedStorage));
     });
