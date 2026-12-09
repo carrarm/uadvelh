@@ -139,7 +139,24 @@ button[mat-mini-fab] {
 }
 
 .uav-input-number {
-  width: var(--uav-input-number-width, 7ch);
+  width: var(--uav-input-number-width, 6ch);
+
+  .mat-mdc-text-field-wrapper {
+    background-color: var(--input-field-bg-color);
+  }
+
+  /* Chrome, Safari, Edge, Opera */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
 }
 
 .uav-unselectable {
@@ -150,4 +167,8 @@ button[mat-mini-fab] {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+.mdc-text-field {
+  padding: var(--uav-input-padding-y, 0) var(--uav-input-padding-x, 0.5rem) !important;
 }

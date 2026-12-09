@@ -1,23 +1,24 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
-import { CounterComponent } from '@components/common/counter/counter.component';
-import { AdventurerService } from '@core/services/adventurer.service';
+import { FormsModule } from '@angular/forms';
+import { MatFormField, MatInput } from '@angular/material/input';
+import { AdventureStateService } from '@core/services/adventure-state.service';
+import { NoteService } from '@core/services/note.service';
 
 @Component({
-  imports: [CounterComponent],
+  imports: [FormsModule, MatFormField, MatInput],
   selector: 'uav-adventure-sheet',
   styleUrl: './adventure-sheet.component.scss',
   templateUrl: './adventure-sheet.component.html',
 })
 export class AdventureSheetComponent {
-  private readonly adventurerService = inject(AdventurerService);
+  private readonly adventureState = inject(AdventureStateService);
+  private readonly noteService = inject(NoteService);
 
-  protected readonly currentChapter = signal(
-    this.adventurerService.currentChapter.getValue()
-  );
+  protected readonly currentParagraph = this.adventureState.paragraph;
+  protected readonly activeNote = this.adventureState.pinnedNote;
 
-  protected changeChapter(chapter: number): void {
-    this.adventurerService.currentChapter.setValue(chapter);
-    this.currentChapter.set(chapter);
+  protected updateNoteContent(content: string): void {
+    this.noteService.updateNote({ ...this.activeNote(), content });
   }
 }
