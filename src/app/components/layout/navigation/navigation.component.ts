@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
+import { ConfigStateService } from '@core/services/config-state.service';
 
 interface NavItem {
   label: string;
@@ -15,6 +16,8 @@ interface NavItem {
   templateUrl: './navigation.component.html',
 })
 export class NavigationComponent {
+  private readonly configState = inject(ConfigStateService);
+
   protected readonly navItems: NavItem[] = [
     { label: 'Personnage', route: '/aventurier', icon: 'wolf' },
     { label: 'Combat', route: '/combat', icon: 'monster' },
@@ -22,4 +25,6 @@ export class NavigationComponent {
     { label: 'Carte', route: '/carte', icon: 'map' },
     { label: 'Paramètres', route: '/parametres', icon: 'settings' },
   ];
+
+  protected readonly horizontalLayout = this.configState.mobileDisplay;
 }

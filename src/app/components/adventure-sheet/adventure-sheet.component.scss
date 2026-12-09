@@ -1,7 +1,21 @@
 :host {
+  display: block;
+  height: fit-content;
+
+  color: black;
+
+  --input-field-bg-color: rgba(255, 255, 255, 0.5);
+  --input-field-color: black;
+  --mat-form-field-outlined-input-text-color: black;
+}
+
+.parchment {
+  position: relative;
   background-image: url('../../../assets/parchment-bg.webp');
   background-size: 100% 100%;
+}
 
+.sheet--expanded {
   padding: 1.5rem;
   min-height: 300px;
 
@@ -9,24 +23,50 @@
   flex-direction: column;
   gap: 1rem;
 
-  color: black;
+  &.screen-small {
+    position: absolute;
+    right: 1.5rem;
+    top: 2rem;
+    z-index: 1000;
+  }
+}
 
-  --input-field-bg-color: rgba(255, 255, 255, 0.5);
-  --input-field-color: black;
+.sheet--collapsed {
+  height: 58px; // The navigation bar height in horizontal mode
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .paragraph {
+    font-weight: bold;
+  }
+
+  &.screen-xsmall {
+    padding: 0.5rem 5px;
+  }
 }
 
 .title {
   border-bottom: 1px solid black;
   padding-bottom: 0.25rem;
+  padding-left: 0.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
   font-size: 1.3rem;
   text-align: center;
 }
 
-.chapter {
+.paragraph {
   display: flex;
   gap: 1rem;
   align-items: center;
+  justify-content: space-between;
 }
 
 .note {
@@ -45,5 +85,11 @@
     background-color: var(--input-field-bg-color);
     border: none;
     border-radius: var(--border-radius);
+  }
+}
+
+.expansion-toggle {
+  mat-icon {
+    color: black;
   }
 }
