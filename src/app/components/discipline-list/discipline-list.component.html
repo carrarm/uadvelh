@@ -10,33 +10,31 @@
         <mat-icon>remove</mat-icon>
       </button>
     }
-    <div class="discipline">
-      @let isExpanded = expandedDiscipline() === discipline.key;
-      <div class="discipline__title">
-        {{ discipline.name }}
-        @if (!withDescription()) {
-          @if (isExpanded) {
-            <button class="discipline__expand" mat-button (click)="seeLess()">Voir moins</button>
-          } @else {
-            <button class="discipline__expand" mat-icon-button (click)="seeMore(discipline)">
-              <mat-icon>help</mat-icon>
-            </button>
-          }
-        }
-      </div>
-      @if (withDescription() || isExpanded) {
-        <div class="discipline__description">{{ discipline.description }}</div>
+    @let isExpanded = withDescription() || expandedDiscipline() === discipline.key;
+    <uav-discipline-row
+      [discipline]="discipline"
+      [expandable]="!withDescription()"
+      [expanded]="isExpanded"
+      (expandedChange)="toggleDisciplineDetail(discipline, $event)"
+    >
+      @if (discipline.key === weaponMasteryKey) {
+        <ng-container *ngTemplateOutlet="masteredWeapon" />
       }
-      <div
-        class="discipline__summary"
-        [class.discipline__summary--highlight]="withDescription()"
-      >
-        {{ discipline.summary }}
-      </div>
-    </div>
+    </uav-discipline-row>
   </div>
 }
 
 @if (!disciplines().length) {
   <div>Aucune discipline</div>
 }
+
+<ng-template #masteredWeapon>
+  @if (canDelete()) {
+    <uav-weapon-select [(value)]="weaponService.masteredWeaponKey" />
+<!--    <button>Aléatoire</button>-->
+  } @else if (!canAdd()) {
+    <span class="uav-row-description__text mastered-weapon__text">
+      Arme maîtrisée : {{ weaponService.masteredWeapon()?.name ?? 'Non défini' }}
+    </span>
+  }
+</ng-template>

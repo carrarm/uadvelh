@@ -32,10 +32,17 @@
   --mat-dialog-supporting-text-line-height: normal;
   --mat-form-field-container-vertical-padding: 2px;
   --mat-form-field-container-height: 20px;
+  --mat-select-trigger-text-size: 1rem;
+  --mat-select-panel-background-color: black;
 }
 
 html {
   height: 100%;
+
+  font-family: var(--font-family);
+  color: var(--text-color);
+  font-size: 0.9em;
+
   @include mat.theme(
     (
       color: (
@@ -55,10 +62,6 @@ body {
   height: 100%;
   background-image: url('./assets/main-background.webp');
   background-size: cover;
-
-  font-family: var(--font-family);
-  color: var(--text-color);
-  font-size: 0.9em;
 }
 
 h1,
@@ -177,4 +180,17 @@ button[mat-mini-fab] {
   font-size: var(--uav-mat-icon-size, 24px);
   width: var(--uav-mat-icon-size, 24px);
   height: var(--uav-mat-icon-size, 24px);
+}
+
+.uav-row-description__text {
+  font-size: 0.95rem;
+  color: var(--text-description-color);
+}
+
+.mat-mdc-select-panel {
+  border: solid 1px var(--border-color);
+}
+
+mat-option {
+  min-height: 30px !important;
 }

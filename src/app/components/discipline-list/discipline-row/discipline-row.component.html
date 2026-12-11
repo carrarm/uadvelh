@@ -1,0 +1,21 @@
+<div class="discipline__title">
+  {{ discipline().name }}
+  @if (expandable()) {
+    @if (expanded()) {
+      <button class="discipline__expand" mat-button (click)="expanded.set(false)">
+        Voir moins
+      </button>
+    } @else {
+      <button class="discipline__expand" mat-icon-button (click)="expanded.set(true)">
+        <mat-icon>help</mat-icon>
+      </button>
+    }
+  }
+</div>
+@if (expanded()) {
+  <div class="uav-row-description__text">{{ discipline().description }}</div>
+}
+<div class="uav-row-description__text" [class.discipline__summary--highlight]="expanded()">
+  {{ discipline().summary }}
+</div>
+<ng-content />

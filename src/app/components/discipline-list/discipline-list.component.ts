@@ -7,24 +7,38 @@ import {
   signal,
 } from '@angular/core';
 
-import { MatButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
+import { MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Discipline } from '@core/data/disciplines/discipline.model';
 import { DisciplinesService } from '@core/services/disciplines.service';
+import { DisciplineRowComponent } from '@components/discipline-list/discipline-row/discipline-row.component';
+import { NgTemplateOutlet } from '@angular/common';
+import { WeaponSelectComponent } from '@components/common/weapon-select/weapon-select.component';
+import { WeaponService } from '@core/services/weapon.service';
 
 @Component({
   selector: 'uav-discipline-list',
-  imports: [MatMiniFabButton, MatIcon, MatButton, MatIconButton],
+  imports: [
+    MatMiniFabButton,
+    MatIcon,
+    DisciplineRowComponent,
+    NgTemplateOutlet,
+    WeaponSelectComponent,
+  ],
   templateUrl: './discipline-list.component.html',
   styleUrl: './discipline-list.component.scss',
 })
 export class DisciplineListComponent {
-  private readonly disciplineService = inject(DisciplinesService);
-
   public readonly list = input<'known' | 'unknown' | 'all'>('all');
   public readonly text = input<'full' | 'summary'>('full');
   public readonly canAdd = input(false, { transform: booleanAttribute });
   public readonly canDelete = input(false, { transform: booleanAttribute });
+
+  protected readonly weaponService = inject(WeaponService);
+
+  private readonly disciplineService = inject(DisciplinesService);
+
+  protected readonly expandedDiscipline = signal<string | undefined>(undefined);
 
   protected readonly disciplines = computed<Discipline[]>(() => {
     const listByType = {
@@ -37,7 +51,7 @@ export class DisciplineListComponent {
 
   protected readonly withDescription = computed(() => this.text() === 'full');
 
-  protected readonly expandedDiscipline = signal<string | undefined>(undefined);
+  protected readonly weaponMasteryKey = 'MAITRISE_DES_ARMES';
 
   protected addToAdventurer(discipline: Discipline): void {
     this.disciplineService.learnDiscipline(discipline.key);
@@ -47,11 +61,7 @@ export class DisciplineListComponent {
     this.disciplineService.forgetDiscipline(discipline.key);
   }
 
-  protected seeMore(discipline: Discipline): void {
-    this.expandedDiscipline.set(discipline.key);
-  }
-
-  protected seeLess(): void {
-    this.expandedDiscipline.set(undefined);
+  protected toggleDisciplineDetail(discipline: Discipline, expanded: boolean): void {
+    this.expandedDiscipline.set(expanded ? discipline.key : undefined);
   }
 }

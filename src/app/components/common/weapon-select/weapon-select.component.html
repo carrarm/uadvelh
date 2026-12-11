@@ -1,0 +1,7 @@
+<mat-form-field>
+  <mat-select [(ngModel)]="value">
+    @for (weapon of allWeapons; track weapon.key) {
+      <mat-option [value]="weapon.key">{{ weapon.name }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

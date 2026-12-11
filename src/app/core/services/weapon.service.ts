@@ -14,7 +14,11 @@ export class WeaponService {
     WEAPONS.filter((weapon) => !this.adventureState.ownedWeapons().has(weapon.key))
   );
 
-  public readonly masteredWeapon = this.adventureState.masteredWeapon;
+  public readonly masteredWeaponKey = this.adventureState.masteredWeapon;
+  public readonly masteredWeapon = computed(() => {
+    const key = this.masteredWeaponKey();
+    return key ? WEAPONS.find((weapon) => weapon.key === key) : undefined;
+  });
 
   public obtainWeapon(weaponKey: string): void {
     this.adventureState.ownedWeapons.update((owned) => {
@@ -28,9 +32,5 @@ export class WeaponService {
       owned.delete(weaponKey);
       return new Set(owned);
     });
-  }
-
-  public masterWeapon(weaponKey: string | undefined): void {
-    this.adventureState.masteredWeapon.set(weaponKey);
   }
 }

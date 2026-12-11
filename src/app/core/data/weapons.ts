@@ -13,4 +13,4 @@ export const WEAPONS: Weapon[] = [
   { key: 'AXE', name: 'Hache' },
   { key: 'STAFF', name: 'Bâton' },
   { key: 'GLAIVE', name: 'Glaive' },
-];
+].sort((w1, w2) => w1.name.localeCompare(w2.name));

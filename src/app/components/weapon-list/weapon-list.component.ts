@@ -30,7 +30,7 @@ export class WeaponListComponent {
 
   public readonly selected = output<Weapon>();
 
-  protected readonly masteredWeapon = this.weaponService.masteredWeapon;
+  protected readonly masteredWeapon = this.weaponService.masteredWeaponKey;
 
   protected readonly weapons = computed(() => {
     const listByType = {
@@ -52,7 +52,7 @@ export class WeaponListComponent {
   }
 
   protected toggleMasteredWeapon(weapon: Weapon): void {
-    this.weaponService.masterWeapon(
+    this.weaponService.masteredWeaponKey.set(
       weapon.key === this.masteredWeapon() ? undefined : weapon.key
     );
   }
