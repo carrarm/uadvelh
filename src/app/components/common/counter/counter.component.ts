@@ -9,10 +9,11 @@ import {
 import { FormValueControl } from "@angular/forms/signals";
 import { MatFormField, MatInput } from "@angular/material/input";
 import { FormsModule } from "@angular/forms";
+import { MatRipple } from "@angular/material/core";
 
 @Component({
   selector: "uav-counter",
-  imports: [MatFormField, MatInput, FormsModule],
+  imports: [MatFormField, MatInput, FormsModule, MatRipple],
   templateUrl: "./counter.component.html",
   styleUrl: "./counter.component.scss",
 })
