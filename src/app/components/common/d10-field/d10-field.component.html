@@ -1,0 +1,7 @@
+<button (click)="rollDie()" title="Lancer le dé" [disabled]="isRolling()">
+  <mat-icon svgIcon="d10" [class.animate]="isRolling()" />
+</button>
+
+<div class="random-value uav-border">
+  {{ displayedValue() }}
+</div>

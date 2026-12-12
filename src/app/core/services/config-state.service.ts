@@ -1,4 +1,4 @@
-import { computed, Service, signal } from '@angular/core';
+import { computed, Service, signal } from "@angular/core";
 
 @Service()
 export class ConfigStateService {

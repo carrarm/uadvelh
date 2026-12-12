@@ -1,6 +1,6 @@
-import { signal, Signal, WritableSignal } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { StorageService } from './services/storage.service';
+import { signal, Signal, WritableSignal } from "@angular/core";
+import { BehaviorSubject, Observable } from "rxjs";
+import { StorageService } from "./services/storage.service";
 
 export class ContextItem<T> {
   protected readonly data: WritableSignal<T>;

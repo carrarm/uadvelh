@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'uav-checkbox',
+  selector: "uav-checkbox",
   imports: [],
-  templateUrl: './checkbox.component.html',
-  styleUrl: './checkbox.component.scss',
+  templateUrl: "./checkbox.component.html",
+  styleUrl: "./checkbox.component.scss",
 })
 export class CheckboxComponent {}

@@ -9,7 +9,11 @@
 
     <div class="stat-row">
       <span>Endurance max</span>
-      <uav-counter [value]="adventurerState.maxEndurance()" (valueChange)="changeMaxEndurance($event)" withInput />
+      <uav-counter
+        [value]="adventurerState.maxEndurance()"
+        (valueChange)="changeMaxEndurance($event)"
+        withInput
+      />
     </div>
   </div>
 </mat-dialog-content>

@@ -1,20 +1,20 @@
-import { Component, inject } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { MatDivider } from '@angular/material/list';
-import { MatButton } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, inject } from "@angular/core";
+import { MatIcon } from "@angular/material/icon";
+import { MatDivider } from "@angular/material/list";
+import { MatButton } from "@angular/material/button";
+import { MatDialog } from "@angular/material/dialog";
 
-import { AdventurerService } from '@core/services/adventurer.service';
-import { AdventurerStateService } from '@core/services/adventurer-state.service';
-import { CardComponent } from '@components/common/card/card.component';
-import { StatCardComponent } from '@components/stat-card/stat-card.component';
-import { AdventurerStatsEditorComponent } from '@pages/adventurer/adventurer-stats/adventurer-stats-editor/adventurer-stats-editor.component';
+import { AdventurerService } from "@core/services/adventurer.service";
+import { AdventurerStateService } from "@core/services/adventurer-state.service";
+import { CardComponent } from "@components/common/card/card.component";
+import { StatCardComponent } from "@components/stat-card/stat-card.component";
+import { AdventurerStatsEditorComponent } from "@pages/adventurer/adventurer-stats/adventurer-stats-editor/adventurer-stats-editor.component";
 
 @Component({
-  selector: 'uav-adventurer-stats',
+  selector: "uav-adventurer-stats",
   imports: [CardComponent, MatIcon, StatCardComponent, MatDivider, MatButton],
-  templateUrl: './adventurer-stats.component.html',
-  styleUrl: './adventurer-stats.component.scss',
+  templateUrl: "./adventurer-stats.component.html",
+  styleUrl: "./adventurer-stats.component.scss",
 })
 export class AdventurerStatsComponent {
   protected readonly adventurerService = inject(AdventurerService);

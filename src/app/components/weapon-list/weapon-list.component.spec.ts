@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { WeaponListComponent } from './weapon-list.component';
+import { WeaponListComponent } from "./weapon-list.component";
 
-describe('WeaponListComponent', () => {
+describe("WeaponListComponent", () => {
   let component: WeaponListComponent;
   let fixture: ComponentFixture<WeaponListComponent>;
 
@@ -15,7 +15,7 @@ describe('WeaponListComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });

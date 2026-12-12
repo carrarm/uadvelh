@@ -1,0 +1,46 @@
+:root {
+  --mat-sys-primary: var(--primary-color);
+  --mat-button-outlined-outline-color: var(--border-color);
+  --mat-button-outlined-horizontal-padding: 0.75rem;
+  --mat-dialog-container-color: black;
+  --mat-dialog-container-shape: var(--border-radius);
+  --mat-dialog-supporting-text-line-height: normal;
+  --mat-form-field-container-vertical-padding: 2px;
+  --mat-form-field-container-height: 20px;
+  --mat-select-trigger-text-size: 1rem;
+  --mat-select-panel-background-color: black;
+}
+
+// Buttons
+
+button[mat-mini-fab] {
+  width: var(--mat-mini-fab-size, 30px);
+  height: var(--mat-mini-fab-size, 30px);
+}
+
+// Icons
+
+.mat-icon {
+  font-size: var(--uav-mat-icon-size, 24px);
+  width: var(--uav-mat-icon-size, 24px) !important;
+  height: var(--uav-mat-icon-size, 24px) !important;
+}
+
+// Text fields
+
+.mdc-text-field {
+  padding: var(--uav-input-padding-y, 0) var(--uav-input-padding-x, 0.5rem) !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: var(--uav-input-bg-color);
+}
+
+// Select field
+.mat-mdc-select-panel {
+  border: solid 1px var(--border-color);
+}
+
+mat-option {
+  min-height: 30px !important;
+}

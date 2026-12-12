@@ -1,13 +1,13 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from "@angular/core";
 
-import { FormsModule } from '@angular/forms';
-import { MatFormField, MatInput } from '@angular/material/input';
-import { AdventureStateService } from '@core/services/adventure-state.service';
-import { NoteService } from '@core/services/note.service';
-import { ConfigStateService } from '@core/services/config-state.service';
-import { NgTemplateOutlet } from '@angular/common';
-import { MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
+import { FormsModule } from "@angular/forms";
+import { MatFormField, MatInput } from "@angular/material/input";
+import { AdventureStateService } from "@core/services/adventure-state.service";
+import { NoteService } from "@core/services/note.service";
+import { ConfigStateService } from "@core/services/config-state.service";
+import { NgTemplateOutlet } from "@angular/common";
+import { MatIconButton } from "@angular/material/button";
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
   imports: [
@@ -18,9 +18,9 @@ import { MatIcon } from '@angular/material/icon';
     MatIconButton,
     MatIcon,
   ],
-  selector: 'uav-adventure-sheet',
-  styleUrl: './adventure-sheet.component.scss',
-  templateUrl: './adventure-sheet.component.html',
+  selector: "uav-adventure-sheet",
+  styleUrl: "./adventure-sheet.component.scss",
+  templateUrl: "./adventure-sheet.component.html",
 })
 export class AdventureSheetComponent {
   private readonly adventureState = inject(AdventureStateService);

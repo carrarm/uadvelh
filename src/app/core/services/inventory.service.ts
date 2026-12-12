@@ -1,7 +1,7 @@
-import { inject, Service, Signal } from '@angular/core';
-import { ContextArrayItem } from '@core/context-item';
-import { InventoryObject } from '@core/data/objects';
-import { StorageService } from './storage.service';
+import { inject, Service, Signal } from "@angular/core";
+import { ContextArrayItem } from "@core/context-item";
+import { InventoryObject } from "@core/data/objects";
+import { StorageService } from "./storage.service";
 
 const objectComparator = (o1: InventoryObject, o2: InventoryObject) =>
   o1.name === o2.name;
@@ -11,25 +11,25 @@ export class InventoryService {
   private readonly storage = inject(StorageService);
 
   private readonly objects = new ContextArrayItem<InventoryObject>(
-    'objects',
+    "objects",
     [],
     objectComparator,
     this.storage
   );
   private readonly objectsHistory = new ContextArrayItem<InventoryObject>(
-    'objects-history',
+    "objects-history",
     [],
     objectComparator,
     this.storage
   );
   private readonly specialObjects = new ContextArrayItem<InventoryObject>(
-    'special-objects',
+    "special-objects",
     [],
     objectComparator,
     this.storage
   );
   private readonly specialObjectsHistory = new ContextArrayItem<InventoryObject>(
-    'special-objects-history',
+    "special-objects-history",
     [],
     objectComparator,
     this.storage

@@ -1,8 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { ObjectListComponent } from './object-list.component';
+import { ObjectListComponent } from "./object-list.component";
 
-describe('ObjectListComponent', () => {
+describe("ObjectListComponent", () => {
   let component: ObjectListComponent;
   let fixture: ComponentFixture<ObjectListComponent>;
 
@@ -15,7 +15,7 @@ describe('ObjectListComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 });
