@@ -1,8 +1,9 @@
 import { Component, computed, input, model, signal } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
+import { MatRipple } from "@angular/material/core";
 
 @Component({
-  imports: [MatIcon],
+  imports: [MatIcon, MatRipple],
   selector: "uav-d10-field",
   styleUrl: "./d10-field.component.scss",
   templateUrl: "./d10-field.component.html",
