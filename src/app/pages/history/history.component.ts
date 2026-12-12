@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'uav-history',
+  selector: "uav-history",
   imports: [],
-  templateUrl: './history.component.html',
-  styleUrl: './history.component.scss',
+  templateUrl: "./history.component.html",
+  styleUrl: "./history.component.scss",
 })
 export class HistoryComponent {}

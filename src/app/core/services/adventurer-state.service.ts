@@ -1,6 +1,6 @@
-import { effect, Service, signal } from '@angular/core';
-import { getFromStorage } from '@core/utils/storage.utils';
-import { HeroOrderKey } from '@core/data/disciplines/hero-titles';
+import { effect, Service, signal } from "@angular/core";
+import { getFromStorage } from "@core/utils/storage.utils";
+import { HeroOrderKey } from "@core/data/disciplines/hero-titles";
 
 interface AdventurerStorage {
   hab: number;
@@ -10,13 +10,13 @@ interface AdventurerStorage {
   heroOrder: HeroOrderKey;
 }
 
-const ADVENTURER_STORAGE_KEY = 'adventurer';
+const ADVENTURER_STORAGE_KEY = "adventurer";
 const initialState = getFromStorage<AdventurerStorage>(ADVENTURER_STORAGE_KEY, {
   end: 10,
   gold: 0,
   hab: 0,
   maxEnd: 10,
-  heroOrder: 'KAI',
+  heroOrder: "KAI",
 });
 
 @Service()

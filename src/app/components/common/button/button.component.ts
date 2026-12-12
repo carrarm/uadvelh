@@ -1,25 +1,25 @@
-import { booleanAttribute, Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from "@angular/core";
 
 @Component({
-  selector: 'uav-button',
-  templateUrl: './button.component.html',
-  styleUrl: './button.component.scss',
+  selector: "uav-button",
+  templateUrl: "./button.component.html",
+  styleUrl: "./button.component.scss",
 })
 export class ButtonComponent {
-  public readonly type = input<'primary' | 'default'>('default');
+  public readonly type = input<"primary" | "default">("default");
 
   public readonly isIconButton = input(false, {
-    alias: 'icon-button',
+    alias: "icon-button",
     transform: booleanAttribute,
   });
 
   public readonly hideBackground = input(false, {
-    alias: 'no-background',
+    alias: "no-background",
     transform: booleanAttribute,
   });
 
   public readonly hasShadow = input(false, {
-    alias: 'elevated',
+    alias: "elevated",
     transform: booleanAttribute,
   });
 }

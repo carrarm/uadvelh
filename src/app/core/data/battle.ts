@@ -1,4 +1,4 @@
-import { Blow } from './blow-table';
+import { Blow } from "./blow-table";
 
 export interface BattleConfiguration {
   startingHab: number;

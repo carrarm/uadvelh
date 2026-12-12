@@ -1,8 +1,8 @@
-import { computed, inject, Service } from '@angular/core';
+import { computed, inject, Service } from "@angular/core";
 
-import { DISCIPLINES_KAI } from '@core/data/disciplines/disciplines-kai';
-import { AdventureStateService } from '@core/services/adventure-state.service';
-import { Discipline } from '@core/data/disciplines/discipline.model';
+import { DISCIPLINES_KAI } from "@core/data/disciplines/disciplines-kai";
+import { AdventureStateService } from "@core/services/adventure-state.service";
+import { Discipline } from "@core/data/disciplines/discipline.model";
 
 const disciplineComparator = (d1: Discipline, d2: Discipline) =>
   d1.name.localeCompare(d2.name);
@@ -42,5 +42,8 @@ export class DisciplinesService {
       knownDisciplines.delete(disciplineKey);
       return new Set(knownDisciplines);
     });
+    if (disciplineKey === "MAITRISE_DES_ARMES") {
+      this.adventureState.masteredWeapon.set(undefined);
+    }
   }
 }

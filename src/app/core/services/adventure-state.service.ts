@@ -1,7 +1,7 @@
-import { computed, effect, Service, signal } from '@angular/core';
-import { Note } from '@core/data/note';
-import { getFromStorage } from '@core/utils/storage.utils';
-import { HeroOrderKey } from '@core/data/disciplines/hero-titles';
+import { computed, effect, Service, signal } from "@angular/core";
+import { Note } from "@core/data/note";
+import { getFromStorage } from "@core/utils/storage.utils";
+import { HeroOrderKey } from "@core/data/disciplines/hero-titles";
 
 interface AdventureStorage {
   paragraph: number;
@@ -11,10 +11,10 @@ interface AdventureStorage {
   weaponMastery?: string;
 }
 
-const ADVENTURE_STORAGE_KEY = 'adventure';
+const ADVENTURE_STORAGE_KEY = "adventure";
 const initialState = getFromStorage<AdventureStorage>(ADVENTURE_STORAGE_KEY, {
   paragraph: 0,
-  notes: [{ title: 'Note du héros' }],
+  notes: [{ title: "Note du héros" }],
   disciplines: [],
   weapons: [],
 });

@@ -1,9 +1,11 @@
-@use '@angular/material' as mat;
-@use './styles/_theme-colors' as theme;
+@use "@angular/material" as mat;
+@use "./styles/_theme-colors" as theme;
+@use "./styles/_material-overrides";
+@use "./styles/_utility-classes";
 
 :root {
-  --title-font-family: Cinzel, 'Helvetica Neue', Verdana, Geneva, Tahoma, sans-serif;
-  --font-family: 'Crimson Pro', Verdana, Geneva, Tahoma, sans-serif;
+  --title-font-family: Cinzel, "Helvetica Neue", Verdana, Geneva, Tahoma, sans-serif;
+  --font-family: "Crimson Pro", Verdana, Geneva, Tahoma, sans-serif;
   --table-row-space: 0.5rem;
 
   --bg-color: black;
@@ -22,18 +24,7 @@
   --border-color: #483d2b;
   --border-color-danger: #7e0809;
   --border-radius: 4px;
-
-  // Material overrides
-  --mat-sys-primary: var(--primary-color);
-  --mat-button-outlined-outline-color: var(--border-color);
-  --mat-button-outlined-horizontal-padding: 0.75rem;
-  --mat-dialog-container-color: black;
-  --mat-dialog-container-shape: var(--border-radius);
-  --mat-dialog-supporting-text-line-height: normal;
-  --mat-form-field-container-vertical-padding: 2px;
-  --mat-form-field-container-height: 20px;
-  --mat-select-trigger-text-size: 1rem;
-  --mat-select-panel-background-color: black;
+  --uav-border: solid 1px var(--border-color);
 }
 
 html {
@@ -49,7 +40,7 @@ html {
         primary: theme.$primary-palette,
         tertiary: theme.$tertiary-palette,
       ),
-      typography: 'Crimson Pro',
+      typography: "Crimson Pro",
       // Low density allows for more compact components
       density: -2,
     )
@@ -60,7 +51,7 @@ body {
   color-scheme: dark;
   margin: 0;
   height: 100%;
-  background-image: url('./assets/main-background.webp');
+  background-image: url("./assets/main-background.webp");
   background-size: cover;
 }
 
@@ -136,11 +127,6 @@ h3 {
   border-radius: var(--border-radius);
 }
 
-button[mat-mini-fab] {
-  width: var(--mat-mini-fab-size, 30px);
-  height: var(--mat-mini-fab-size, 30px);
-}
-
 .uav-input-number {
   width: var(--uav-input-number-width, 6ch);
 
@@ -156,41 +142,15 @@ button[mat-mini-fab] {
   }
 
   /* Firefox */
-  input[type='number'] {
+  input[type="number"] {
     appearance: textfield;
     -moz-appearance: textfield;
   }
 }
 
-.uav-unselectable {
-  // Make the text unselectable
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-.mdc-text-field {
-  padding: var(--uav-input-padding-y, 0) var(--uav-input-padding-x, 0.5rem) !important;
-}
-
-.mat-icon {
-  font-size: var(--uav-mat-icon-size, 24px);
-  width: var(--uav-mat-icon-size, 24px);
-  height: var(--uav-mat-icon-size, 24px);
-}
 
 .uav-row-description__text {
   font-size: 0.95rem;
   color: var(--text-description-color);
 }
 
-.mat-mdc-select-panel {
-  border: solid 1px var(--border-color);
-}
-
-mat-option {
-  min-height: 30px !important;
-}

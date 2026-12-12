@@ -15,7 +15,10 @@
 @if (expanded()) {
   <div class="uav-row-description__text">{{ discipline().description }}</div>
 }
-<div class="uav-row-description__text" [class.discipline__summary--highlight]="expanded()">
+<div
+  class="uav-row-description__text"
+  [class.discipline__summary--highlight]="expanded()"
+>
   {{ discipline().summary }}
 </div>
 <ng-content />

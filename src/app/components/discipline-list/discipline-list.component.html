@@ -30,11 +30,12 @@
 
 <ng-template #masteredWeapon>
   @if (canDelete()) {
-    <uav-weapon-select [(value)]="weaponService.masteredWeaponKey" />
-<!--    <button>Aléatoire</button>-->
+    <div class="weapon-mastery">
+      <uav-d10-field [value]="d10Value()" [valueLabel]="d10Weapons" (valueChange)="masterRandomWeapon($event)"/>
+    </div>
   } @else if (!canAdd()) {
     <span class="uav-row-description__text mastered-weapon__text">
-      Arme maîtrisée : {{ weaponService.masteredWeapon()?.name ?? 'Non défini' }}
+      Arme maîtrisée : {{ weaponService.masteredWeapon()?.name ?? "Non défini" }}
     </span>
   }
 </ng-template>

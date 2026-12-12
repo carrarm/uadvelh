@@ -1,11 +1,11 @@
-import { inject, Service, Signal } from '@angular/core';
+import { inject, Service, Signal } from "@angular/core";
 
-import { ContextItem } from '@core/context-item';
-import { Battle } from '@core/data/battle';
-import { getBlow } from '@core/data/blow-table';
-import { AdventurerStateService } from '@core/services/adventurer-state.service';
+import { ContextItem } from "@core/context-item";
+import { Battle } from "@core/data/battle";
+import { getBlow } from "@core/data/blow-table";
+import { AdventurerStateService } from "@core/services/adventurer-state.service";
 
-import { StorageService } from './storage.service';
+import { StorageService } from "./storage.service";
 
 @Service()
 export class BattleService {
@@ -13,7 +13,7 @@ export class BattleService {
   private readonly storage = inject(StorageService);
 
   private readonly activeBattle = new ContextItem<Battle | undefined>(
-    'active-battle',
+    "active-battle",
     undefined,
     this.storage
   );
@@ -49,8 +49,8 @@ export class BattleService {
         },
       ],
       adventurerEnd:
-        blow.adventurer === 'T' ? 0 : Math.max(battle.adventurerEnd - blow.adventurer, 0),
-      foeEnd: blow.foe === 'T' ? 0 : Math.max(battle.foeEnd - blow.foe, 0),
+        blow.adventurer === "T" ? 0 : Math.max(battle.adventurerEnd - blow.adventurer, 0),
+      foeEnd: blow.foe === "T" ? 0 : Math.max(battle.foeEnd - blow.foe, 0),
     };
 
     this.activeBattle.setValue(updatedBattle);

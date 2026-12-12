@@ -1,22 +1,22 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from "@angular/core";
+import { RouterOutlet } from "@angular/router";
 import {
   faClipboardList,
   faHandBackFist,
   faUserNinja,
-} from '@fortawesome/free-solid-svg-icons';
-import { HeaderComponent } from '@components/layout/header/header.component';
-import { NavigationComponent } from '@components/layout/navigation/navigation.component';
-import { AdventureSheetComponent } from '@components/adventure-sheet/adventure-sheet.component';
-import { MatIconRegistry } from '@angular/material/icon';
-import { DomSanitizer } from '@angular/platform-browser';
-import { ConfigStateService } from '@core/services/config-state.service';
+} from "@fortawesome/free-solid-svg-icons";
+import { HeaderComponent } from "@components/layout/header/header.component";
+import { NavigationComponent } from "@components/layout/navigation/navigation.component";
+import { AdventureSheetComponent } from "@components/adventure-sheet/adventure-sheet.component";
+import { MatIconRegistry } from "@angular/material/icon";
+import { DomSanitizer } from "@angular/platform-browser";
+import { ConfigStateService } from "@core/services/config-state.service";
 
 @Component({
-  selector: 'uav-root',
+  selector: "uav-root",
   imports: [AdventureSheetComponent, HeaderComponent, NavigationComponent, RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+  templateUrl: "./app.component.html",
+  styleUrl: "./app.component.scss",
 })
 export class AppComponent {
   private readonly iconRegistry = inject(MatIconRegistry);
@@ -32,17 +32,18 @@ export class AppComponent {
 
   private registerIcons(): void {
     const customIcons = [
-      'bag',
-      'fire',
-      'heart',
-      'map',
-      'money',
-      'monster',
-      'notes',
-      'settings',
-      'swords',
-      'target',
-      'wolf',
+      "bag",
+      "d10",
+      "fire",
+      "heart",
+      "map",
+      "money",
+      "monster",
+      "notes",
+      "settings",
+      "swords",
+      "target",
+      "wolf",
     ];
     customIcons.forEach((icon) => {
       this.iconRegistry.addSvgIcon(

@@ -1,6 +1,6 @@
-import { computed, inject, Service } from '@angular/core';
-import { Weapon, WEAPONS } from '@core/data/weapons';
-import { AdventureStateService } from '@core/services/adventure-state.service';
+import { computed, inject, Service } from "@angular/core";
+import { Weapon, WEAPONS } from "@core/data/weapons";
+import { AdventureStateService } from "@core/services/adventure-state.service";
 
 @Service()
 export class WeaponService {

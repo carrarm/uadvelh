@@ -6,21 +6,21 @@ import {
   signal,
   computed,
   effect,
-} from '@angular/core';
-import { FormField, form, required } from '@angular/forms/signals';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faAdd, faMinus } from '@fortawesome/free-solid-svg-icons';
+} from "@angular/core";
+import { FormField, form, required } from "@angular/forms/signals";
+import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
+import { faAdd, faMinus } from "@fortawesome/free-solid-svg-icons";
 
-import { ButtonComponent } from '@components/common/button/button.component';
-import { TextInputComponent } from '@components/common/text-input/text-input.component';
-import { InventoryObject } from '@core/data/objects';
-import { InventoryService } from '@core/services/inventory.service';
+import { ButtonComponent } from "@components/common/button/button.component";
+import { TextInputComponent } from "@components/common/text-input/text-input.component";
+import { InventoryObject } from "@core/data/objects";
+import { InventoryService } from "@core/services/inventory.service";
 
 @Component({
-  selector: 'uav-object-list',
+  selector: "uav-object-list",
   imports: [ButtonComponent, FontAwesomeModule, FormField, TextInputComponent],
-  templateUrl: './object-list.component.html',
-  styleUrl: './object-list.component.scss',
+  templateUrl: "./object-list.component.html",
+  styleUrl: "./object-list.component.scss",
 })
 export class ObjectListComponent {
   private readonly inventoryService = inject(InventoryService);
@@ -37,7 +37,7 @@ export class ObjectListComponent {
   });
   protected readonly objectForm = form(this.newObject, (path) => {
     required(path.name, {
-      message: 'Le nom est obligatoire.',
+      message: "Le nom est obligatoire.",
     });
   });
   protected readonly hasReachedMaxLimit = computed(
@@ -49,7 +49,7 @@ export class ObjectListComponent {
   };
 
   private static readonly DEFAULT_NEW_OBJECT: InventoryObject = {
-    name: '',
+    name: "",
     endModifier: 0,
     habModifier: 0,
     quantity: 1,
