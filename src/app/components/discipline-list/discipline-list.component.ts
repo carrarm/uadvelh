@@ -13,7 +13,6 @@ import { Discipline } from "@core/data/disciplines/discipline.model";
 import { DisciplinesService } from "@core/services/disciplines.service";
 import { DisciplineRowComponent } from "@components/discipline-list/discipline-row/discipline-row.component";
 import { NgTemplateOutlet } from "@angular/common";
-import { WeaponSelectComponent } from "@components/common/weapon-select/weapon-select.component";
 import { WeaponService } from "@core/services/weapon.service";
 import { D10FieldComponent } from "@components/common/d10-field/d10-field.component";
 import { MASTERY_WEAPONS } from "@core/data/weapons";
@@ -25,7 +24,6 @@ import { MASTERY_WEAPONS } from "@core/data/weapons";
     MatIcon,
     DisciplineRowComponent,
     NgTemplateOutlet,
-    WeaponSelectComponent,
     D10FieldComponent,
   ],
   templateUrl: "./discipline-list.component.html",
