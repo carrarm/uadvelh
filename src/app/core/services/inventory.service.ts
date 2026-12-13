@@ -1,4 +1,4 @@
-import { inject, Service, Signal } from "@angular/core";
+import { inject, Service } from "@angular/core";
 import { ContextArrayItem } from "@core/context-item";
 import { InventoryObject } from "@core/data/objects";
 import { StorageService } from "./storage.service";

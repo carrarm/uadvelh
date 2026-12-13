@@ -1,11 +1,10 @@
 import {
+  booleanAttribute,
   Component,
+  computed,
+  inject,
   input,
   output,
-  inject,
-  booleanAttribute,
-  computed,
-  signal,
 } from "@angular/core";
 
 import { MatIcon } from "@angular/material/icon";

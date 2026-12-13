@@ -1,10 +1,5 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { RouterOutlet } from "@angular/router";
-import {
-  faClipboardList,
-  faHandBackFist,
-  faUserNinja,
-} from "@fortawesome/free-solid-svg-icons";
 import { HeaderComponent } from "@components/layout/header/header.component";
 import { NavigationComponent } from "@components/layout/navigation/navigation.component";
 import { AdventureSheetComponent } from "@components/adventure-sheet/adventure-sheet.component";

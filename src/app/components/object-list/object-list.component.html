@@ -9,7 +9,7 @@
     <uav-text-input label="Objet" [formField]="objectForm.name" />
     <!--    <uav-counter label="Endurance" [formField]="objectForm.endModifier" />-->
     <!--    <uav-counter label="Habileté" [formField]="objectForm.habModifier" />-->
-    <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>
+    <!--    <uav-button type="primary" (click)="addObject()">Ajouter</uav-button>-->
   </div>
 }
 
@@ -17,14 +17,14 @@
   <div class="uav-table__row">
     <div class="object">
       @if (canDelete()) {
-        <uav-button icon-button (click)="removeObject(obj)">
-          <fa-icon [icon]="icons.delete" />
-        </uav-button>
+        <!--        <uav-button icon-button (click)="removeObject(obj)">-->
+        <!--          <fa-icon [icon]="icons.delete" />-->
+        <!--        </uav-button>-->
       }
       @if (history()) {
-        <uav-button icon-button (click)="addFromHistory(obj)">
-          <fa-icon [icon]="icons.add" />
-        </uav-button>
+        <!--        <uav-button icon-button (click)="addFromHistory(obj)">-->
+        <!--          <fa-icon [icon]="icons.add" />-->
+        <!--        </uav-button>-->
       }
       @if (hasQuantity()) {
         <!--        <uav-counter-->

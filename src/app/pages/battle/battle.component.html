@@ -26,7 +26,7 @@
   <div class="battle-log">
     <div class="title">
       <h2>Feuille de combat</h2>
-      <uav-button (click)="cancelBattle()">Annuler le combat</uav-button>
+      <!--      <uav-button (click)="cancelBattle()">Annuler le combat</uav-button>-->
     </div>
     <div class="blow-row">
       @if (battleDone()) {
@@ -36,19 +36,19 @@
         @if (foeEnd() === 0) {
           <span>Vous avez vaincu l'ennemi !</span>
         }
-        <uav-button type="primary" (click)="battleCompleted()">
-          Terminer le combat
-        </uav-button>
+        <!--        <uav-button type="primary" (click)="battleCompleted()">-->
+        <!--          Terminer le combat-->
+        <!--        </uav-button>-->
       } @else {
         <span>Puissance de l'attaque</span>
         <uav-counter [(value)]="blowStrength" />
-        <uav-button icon-button (click)="randomAttack()">
-          <fa-icon [icon]="icons.randomThrow" size="2xl" />
-        </uav-button>
-        <uav-button type="primary" (click)="attack()">
-          <fa-icon [icon]="icons.fight" size="xl" />
-          Attaquer
-        </uav-button>
+        <!--        <uav-button icon-button (click)="randomAttack()">-->
+        <!--          <fa-icon [icon]="icons.randomThrow" size="2xl" />-->
+        <!--        </uav-button>-->
+        <!--        <uav-button type="primary" (click)="attack()">-->
+        <!--          <fa-icon [icon]="icons.fight" size="xl" />-->
+        <!--          Attaquer-->
+        <!--        </uav-button>-->
       }
     </div>
     @for (blow of blowHistory(); track $index) {
@@ -92,5 +92,5 @@
       </div>
     </div>
   </div>
-  <uav-button type="primary" (click)="startBattle()">Démarrer le combat</uav-button>
+  <!--  <uav-button type="primary" (click)="startBattle()">Démarrer le combat</uav-button>-->
 }

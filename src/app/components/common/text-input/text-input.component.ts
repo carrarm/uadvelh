@@ -1,4 +1,4 @@
-import { Component, input, model, output } from "@angular/core";
+import { Component, input, model } from "@angular/core";
 import { FormValueControl } from "@angular/forms/signals";
 
 @Component({

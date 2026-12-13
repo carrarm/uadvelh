@@ -1,24 +1,22 @@
 import {
-  Component,
-  input,
-  inject,
   booleanAttribute,
-  signal,
+  Component,
   computed,
   effect,
+  inject,
+  input,
+  signal,
 } from "@angular/core";
-import { FormField, form, required } from "@angular/forms/signals";
-import { FontAwesomeModule } from "@fortawesome/angular-fontawesome";
+import { form, FormField, required } from "@angular/forms/signals";
 import { faAdd, faMinus } from "@fortawesome/free-solid-svg-icons";
 
-import { ButtonComponent } from "@components/common/button/button.component";
 import { TextInputComponent } from "@components/common/text-input/text-input.component";
 import { InventoryObject } from "@core/data/objects";
 import { InventoryService } from "@core/services/inventory.service";
 
 @Component({
   selector: "uav-object-list",
-  imports: [ButtonComponent, FontAwesomeModule, FormField, TextInputComponent],
+  imports: [FormField, TextInputComponent],
   templateUrl: "./object-list.component.html",
   styleUrl: "./object-list.component.scss",
 })
@@ -87,11 +85,11 @@ export class ObjectListComponent {
     this.inventoryService.addObject(obj, this.special());
   }
 
-  protected updateObjectQuantity(obj: InventoryObject, quantity: number): void {
-    if (quantity <= 0) {
-      this.removeObject(obj);
-    } else {
-      this.inventoryService.updateObjectQuantity(obj, quantity, this.special());
-    }
-  }
+  // protected updateObjectQuantity(obj: InventoryObject, quantity: number): void {
+  //   if (quantity <= 0) {
+  //     this.removeObject(obj);
+  //   } else {
+  //     this.inventoryService.updateObjectQuantity(obj, quantity, this.special());
+  //   }
+  // }
 }
