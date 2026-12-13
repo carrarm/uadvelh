@@ -9,6 +9,7 @@
   --mat-form-field-container-height: 20px;
   --mat-select-trigger-text-size: 1rem;
   --mat-select-panel-background-color: black;
+  --mat-dialog-container-max-width: 90vw
 }
 
 // Buttons
@@ -43,4 +44,16 @@ button[mat-mini-fab] {
 
 mat-option {
   min-height: 30px !important;
+}
+
+// Dialog
+
+.mat-mdc-dialog-content {
+  max-height: 80vh !important;
+}
+
+@media (max-width: 600px) {
+  .mat-mdc-dialog-content {
+    max-height: 85vh !important;
+  }
 }
