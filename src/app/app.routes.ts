@@ -1,7 +1,4 @@
 import { Routes } from "@angular/router";
-import { AdventurerComponent } from "./pages/adventurer/adventurer.component";
-import { BattleComponent } from "./pages/battle/battle.component";
-import { HistoryComponent } from "./pages/history/history.component";
 
 export const routes: Routes = [
   {

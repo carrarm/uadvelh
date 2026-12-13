@@ -1,7 +1,6 @@
 import { computed, effect, Service, signal } from "@angular/core";
 import { Note } from "@core/data/note";
 import { getFromStorage } from "@core/utils/storage.utils";
-import { HeroOrderKey } from "@core/data/disciplines/hero-titles";
 
 interface AdventureStorage {
   paragraph: number;

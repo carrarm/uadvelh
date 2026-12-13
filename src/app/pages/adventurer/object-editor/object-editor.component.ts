@@ -1,12 +1,10 @@
-import { Component, input, inject, booleanAttribute } from "@angular/core";
-
-import { ButtonComponent } from "@components/common/button/button.component";
+import { booleanAttribute, Component, inject, input } from "@angular/core";
 import { ObjectListComponent } from "@components/object-list/object-list.component";
 import { InventoryService } from "@core/services/inventory.service";
 
 @Component({
   selector: "uav-object-editor",
-  imports: [ButtonComponent, ObjectListComponent],
+  imports: [ObjectListComponent],
   templateUrl: "./object-editor.component.html",
   styleUrl: "./object-editor.component.scss",
 })

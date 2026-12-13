@@ -108,8 +108,8 @@ export const getBlow = (
   quotient: number,
   strength: number
 ): { foe: Blow; adventurer: Blow } => {
-  let foeBlow: Blow[] = [];
-  let adventurerBlow: Blow[] = [];
+  let foeBlow: Blow[];
+  let adventurerBlow: Blow[];
   const appliedQuotient = Math.abs(quotient - 1);
   if (quotient === 0) {
     foeBlow = NEUTRAL_FOE;
