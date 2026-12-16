@@ -4,7 +4,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   imports: [MatIconButton, MatIcon],
-  selector: "uav-card",
+  selector: "ls-card",
   styleUrl: "./card.component.scss",
   templateUrl: "./card.component.html",
 })

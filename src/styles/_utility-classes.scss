@@ -1,9 +1,9 @@
-.uav-border {
+.ls-border {
   border: solid 1px var(--ls-border-color);
   border-radius: var(--ls-border-radius);
 }
 
-.uav-unselectable {
+.ls-unselectable {
   // Make the text unselectable
   -webkit-touch-callout: none;
   -webkit-user-select: none;

@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
-  selector: "uav-history",
+  selector: "ls-history",
   imports: [],
   templateUrl: "./history.component.html",
   styleUrl: "./history.component.scss",

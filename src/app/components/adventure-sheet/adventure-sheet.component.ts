@@ -18,7 +18,7 @@ import { MatIcon } from "@angular/material/icon";
     MatIconButton,
     MatIcon,
   ],
-  selector: "uav-adventure-sheet",
+  selector: "ls-adventure-sheet",
   styleUrl: "./adventure-sheet.component.scss",
   templateUrl: "./adventure-sheet.component.html",
 })

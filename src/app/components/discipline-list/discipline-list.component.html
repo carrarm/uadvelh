@@ -1,5 +1,5 @@
 @for (discipline of disciplines(); track discipline.key) {
-  <div class="uav-table__row">
+  <div class="ls-table__row">
     @if (canAdd()) {
       <button mat-mini-fab (click)="addToAdventurer(discipline)">
         <mat-icon>add</mat-icon>
@@ -11,7 +11,7 @@
       </button>
     }
     @let isExpanded = withDescription() || expandedDiscipline() === discipline.key;
-    <uav-discipline-row
+    <ls-discipline-row
       [discipline]="discipline"
       [expandable]="!withDescription()"
       [expanded]="isExpanded"
@@ -20,7 +20,7 @@
       @if (discipline.key === weaponMasteryKey) {
         <ng-container *ngTemplateOutlet="masteredWeapon" />
       }
-    </uav-discipline-row>
+    </ls-discipline-row>
   </div>
 }
 
@@ -31,14 +31,14 @@
 <ng-template #masteredWeapon>
   @if (canDelete()) {
     <div class="weapon-mastery">
-      <uav-d10-field
+      <ls-d10-field
         [value]="d10Value()"
         [valueLabel]="d10Weapons"
         (valueChange)="masterRandomWeapon($event)"
       />
     </div>
   } @else if (!canAdd()) {
-    <span class="uav-row-description__text mastered-weapon__text">
+    <span class="ls-row-description__text mastered-weapon__text">
       Arme maîtrisée : {{ weaponService.masteredWeapon()?.name ?? "Non défini" }}
     </span>
   }

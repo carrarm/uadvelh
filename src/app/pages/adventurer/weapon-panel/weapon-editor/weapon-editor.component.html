@@ -1,19 +1,19 @@
-<uav-dialog-title label="Sélection des armes" />
+<ls-dialog-title label="Sélection des armes" />
 
 <mat-dialog-content>
   <div class="content">
     <section>
-      <div class="uav-section__title">Possédées</div>
-      <uav-cropped-frame>
-        <uav-weapon-list list="owned" canDelete hasModifiers />
-      </uav-cropped-frame>
+      <div class="ls-section__title">Possédées</div>
+      <ls-cropped-frame>
+        <ls-weapon-list list="owned" canDelete hasModifiers />
+      </ls-cropped-frame>
     </section>
 
     <section>
-      <div class="uav-section__title">Disponibles</div>
-      <uav-cropped-frame>
-        <uav-weapon-list canAdd list="available" />
-      </uav-cropped-frame>
+      <div class="ls-section__title">Disponibles</div>
+      <ls-cropped-frame>
+        <ls-weapon-list canAdd list="available" />
+      </ls-cropped-frame>
     </section>
   </div>
 </mat-dialog-content>

@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     }),
     {
       provide: MAT_DIALOG_DEFAULT_OPTIONS,
-      useValue: { panelClass: "uav-dialog__container" },
+      useValue: { panelClass: "ls-dialog__container" },
     },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,

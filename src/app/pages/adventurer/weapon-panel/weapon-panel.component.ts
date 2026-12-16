@@ -10,7 +10,7 @@ import { WeaponEditorComponent } from "./weapon-editor/weapon-editor.component";
 
 @Component({
   imports: [CardComponent, MatIcon, MatButton, WeaponListComponent],
-  selector: "uav-weapon-panel",
+  selector: "ls-weapon-panel",
   styleUrl: "./weapon-panel.component.scss",
   templateUrl: "./weapon-panel.component.html",
 })

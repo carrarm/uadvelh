@@ -1,6 +1,6 @@
 :host {
-  --uav-mat-icon-size: 1.875rem !important;
-  --uav-input-bg-color: black;
+  --ls-mat-icon-size: 1.875rem !important;
+  --ls-input-bg-color: black;
 
   display: flex;
   align-items: center;
@@ -22,7 +22,7 @@ button {
 }
 
 .random-value {
-  width: var(--uav-d10-input-width);
+  width: var(--ls-d10-input-width);
   height: 1rem;
   margin-left: -1rem;
   min-width: 50px;

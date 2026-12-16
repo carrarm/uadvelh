@@ -2,7 +2,7 @@ import { Component, input, model } from "@angular/core";
 import { FormValueControl } from "@angular/forms/signals";
 
 @Component({
-  selector: "uav-text-input",
+  selector: "ls-text-input",
   imports: [],
   templateUrl: "./text-input.component.html",
   styleUrl: "./text-input.component.scss",

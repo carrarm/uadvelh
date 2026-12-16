@@ -11,7 +11,7 @@ import { StatCardComponent } from "@components/stat-card/stat-card.component";
 import { AdventurerStatsEditorComponent } from "@pages/adventurer/adventurer-stats/adventurer-stats-editor/adventurer-stats-editor.component";
 
 @Component({
-  selector: "uav-adventurer-stats",
+  selector: "ls-adventurer-stats",
   imports: [CardComponent, MatIcon, StatCardComponent, MatDivider, MatButton],
   templateUrl: "./adventurer-stats.component.html",
   styleUrl: "./adventurer-stats.component.scss",

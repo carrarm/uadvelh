@@ -11,7 +11,7 @@ interface NavItem {
 
 @Component({
   imports: [RouterLink, RouterLinkActive, MatIcon],
-  selector: "uav-navigation",
+  selector: "ls-navigation",
   styleUrl: "./navigation.component.scss",
   templateUrl: "./navigation.component.html",
 })

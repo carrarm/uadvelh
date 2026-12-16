@@ -1,4 +1,4 @@
-<uav-card>
+<ls-card>
   <mat-icon svgIcon="wolf" card-icon />
   <span card-title>Personnage</span>
   <span card-description>
@@ -14,7 +14,7 @@
 
   <ng-container card-content>
     <div class="card__content">
-      <uav-stat-card
+      <ls-stat-card
         svgIcon="target"
         label="Habileté"
         [(value)]="adventurerState.dexterity"
@@ -23,7 +23,7 @@
 
       <mat-divider vertical />
 
-      <uav-stat-card
+      <ls-stat-card
         svgIcon="heart"
         label="Endurance"
         [(value)]="adventurerState.endurance"
@@ -33,7 +33,7 @@
 
       <mat-divider vertical />
 
-      <uav-stat-card
+      <ls-stat-card
         svgIcon="money"
         label="Bourse"
         maxValue="50"
@@ -41,4 +41,4 @@
       />
     </div>
   </ng-container>
-</uav-card>
+</ls-card>

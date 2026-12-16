@@ -13,7 +13,7 @@ import { WeaponService } from "@core/services/weapon.service";
 import { Weapon, WEAPONS } from "@core/data/weapons";
 
 @Component({
-  selector: "uav-weapon-list",
+  selector: "ls-weapon-list",
   imports: [MatIcon, MatMiniFabButton, MatIconButton],
   templateUrl: "./weapon-list.component.html",
   styleUrl: "./weapon-list.component.scss",

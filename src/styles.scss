@@ -22,20 +22,20 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.uav-section__title {
+.ls-section__title {
   font-size: 1rem;
   font-family: var(--ls-title-font-family);
   margin-bottom: 1rem;
   color: var(--ls-title-color);
 }
 
-.uav-input-field__label {
+.ls-input-field__label {
   font-family: var(--ls-title-font-family);
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
-.uav-input-field {
+.ls-input-field {
   background-color: var(--input-field-bg-color, #0b0b0b);
   border-radius: 5px;
   width: fit-content;
@@ -52,17 +52,17 @@ body {
     }
   }
 
-  &.uav-input-field--small {
+  &.ls-input-field--small {
     --input-field-font-size: 0.7rem;
     --input-field-padding: 0.3rem;
   }
 
-  &.uav-input-field--large {
+  &.ls-input-field--large {
     --input-field-font-size: 1.1rem;
   }
 }
 
-.uav-table__row {
+.ls-table__row {
   display: flex;
   align-items: center;
   gap: 1.5rem;
@@ -76,21 +76,21 @@ body {
   }
 }
 
-.uav-chip {
+.ls-chip {
   font-size: 0.7rem;
   border-radius: 20px;
   padding: 0.3rem 0.5rem;
   background-color: #1e394f;
 }
 
-.uav-dialog__container {
+.ls-dialog__container {
   border: solid 1px var(--ls-border-color);
   border-radius: var(--ls-border-radius);
   max-height: 95vh !important;
 }
 
-.uav-input-number {
-  width: var(--uav-input-number-width, 6ch);
+.ls-input-number {
+  width: var(--ls-input-number-width, 6ch);
 
   .mat-mdc-text-field-wrapper {
     background-color: var(--input-field-bg-color);
@@ -110,7 +110,7 @@ body {
   }
 }
 
-.uav-row-description__text {
+.ls-row-description__text {
   font-size: 0.95rem;
   color: var(--ls-text-description-color);
 }

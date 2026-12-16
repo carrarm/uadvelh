@@ -5,7 +5,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @Component({
   imports: [MatDialogTitle, MatIconButton, MatDialogClose, MatIcon],
-  selector: "uav-dialog-title",
+  selector: "ls-dialog-title",
   styleUrl: "./dialog-title.component.scss",
   templateUrl: "./dialog-title.component.html",
 })

@@ -8,7 +8,7 @@ import { DomSanitizer } from "@angular/platform-browser";
 import { ConfigStateService } from "@core/services/config-state.service";
 
 @Component({
-  selector: "uav-root",
+  selector: "ls-root",
   imports: [AdventureSheetComponent, HeaderComponent, NavigationComponent, RouterOutlet],
   templateUrl: "./app.component.html",
   styleUrl: "./app.component.scss",

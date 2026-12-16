@@ -31,7 +31,7 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "uav",
+      "prefix": "ls",
       "architect": {
         "build": {
           "builder": "@angular/build:application",

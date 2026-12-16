@@ -18,7 +18,7 @@ import { D10FieldComponent } from "@components/common/d10-field/d10-field.compon
 import { MASTERY_WEAPONS } from "@core/data/weapons";
 
 @Component({
-  selector: "uav-discipline-list",
+  selector: "ls-discipline-list",
   imports: [
     MatMiniFabButton,
     MatIcon,

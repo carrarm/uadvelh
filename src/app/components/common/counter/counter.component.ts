@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { MatRipple } from "@angular/material/core";
 
 @Component({
-  selector: "uav-counter",
+  selector: "ls-counter",
   imports: [MatFormField, MatInput, FormsModule, MatRipple],
   templateUrl: "./counter.component.html",
   styleUrl: "./counter.component.scss",

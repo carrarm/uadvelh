@@ -4,10 +4,10 @@ import { WeaponListComponent } from "@components/weapon-list/weapon-list.compone
 import { BattleConfiguration } from "@core/data/battle";
 import { BattleService } from "@core/services/battle.service";
 import { faDiceThree, faHandFist } from "@fortawesome/free-solid-svg-icons";
-import { AdventurerStateService } from "@core/services/adventurer-state.service";
+import { AdventurerStateService } from "@core/state/adventurer-state.service";
 
 @Component({
-  selector: "uav-battle",
+  selector: "ls-battle",
   imports: [CounterComponent, WeaponListComponent],
   templateUrl: "./battle.component.html",
   styleUrl: "./battle.component.scss",

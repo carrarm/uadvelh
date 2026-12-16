@@ -5,7 +5,7 @@ import { DialogTitleComponent } from "@components/common/dialog-title/dialog-tit
 import { CroppedFrameComponent } from "@components/layout/cropped-frame/cropped-frame.component";
 
 @Component({
-  selector: "uav-discipline-editor",
+  selector: "ls-discipline-editor",
   imports: [
     DisciplineListComponent,
     MatDialogContent,

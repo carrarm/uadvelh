@@ -22,19 +22,19 @@ button[mat-mini-fab] {
 // Icons
 
 .mat-icon {
-  font-size: var(--uav-mat-icon-size, 24px);
-  width: var(--uav-mat-icon-size, 24px) !important;
-  height: var(--uav-mat-icon-size, 24px) !important;
+  font-size: var(--ls-mat-icon-size, 24px);
+  width: var(--ls-mat-icon-size, 24px) !important;
+  height: var(--ls-mat-icon-size, 24px) !important;
 }
 
 // Text fields
 
 .mdc-text-field {
-  padding: var(--uav-input-padding-y, 0) var(--uav-input-padding-x, 0.5rem) !important;
+  padding: var(--ls-input-padding-y, 0) var(--ls-input-padding-x, 0.5rem) !important;
 }
 
 .mat-mdc-text-field-wrapper {
-  background-color: var(--uav-input-bg-color);
+  background-color: var(--ls-input-bg-color);
 }
 
 // Select field

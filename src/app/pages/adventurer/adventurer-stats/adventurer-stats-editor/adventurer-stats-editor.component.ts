@@ -6,7 +6,7 @@ import { AdventurerStateService } from "@core/services/adventurer-state.service"
 
 @Component({
   imports: [DialogTitleComponent, MatDialogContent, CounterComponent],
-  selector: "uav-adventurer-stats-editor",
+  selector: "ls-adventurer-stats-editor",
   styleUrl: "./adventurer-stats-editor.component.scss",
   templateUrl: "./adventurer-stats-editor.component.html",
 })

@@ -15,7 +15,7 @@ import { InventoryObject } from "@core/data/objects";
 import { InventoryService } from "@core/services/inventory.service";
 
 @Component({
-  selector: "uav-object-list",
+  selector: "ls-object-list",
   imports: [FormField, TextInputComponent],
   templateUrl: "./object-list.component.html",
   styleUrl: "./object-list.component.scss",

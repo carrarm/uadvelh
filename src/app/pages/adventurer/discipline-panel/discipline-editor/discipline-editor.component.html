@@ -1,19 +1,19 @@
-<uav-dialog-title label="Sélection des disciplines" />
+<ls-dialog-title label="Sélection des disciplines" />
 
 <mat-dialog-content>
   <div class="content">
     <section class="content__list">
-      <div class="uav-section__title">Actives</div>
-      <uav-cropped-frame>
-        <uav-discipline-list list="known" canDelete />
-      </uav-cropped-frame>
+      <div class="ls-section__title">Actives</div>
+      <ls-cropped-frame>
+        <ls-discipline-list list="known" canDelete />
+      </ls-cropped-frame>
     </section>
 
     <section class="content__list">
-      <div class="uav-section__title">Disponibles</div>
-      <uav-cropped-frame>
-        <uav-discipline-list list="unknown" canAdd />
-      </uav-cropped-frame>
+      <div class="ls-section__title">Disponibles</div>
+      <ls-cropped-frame>
+        <ls-discipline-list list="unknown" canAdd />
+      </ls-cropped-frame>
     </section>
   </div>
 </mat-dialog-content>

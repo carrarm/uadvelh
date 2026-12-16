@@ -2,7 +2,7 @@
   <div class="warning">Vous ne pouvez avoir que deux armes en votre possession</div>
 }
 @for (weapon of weapons(); track weapon) {
-  <div class="uav-table__row">
+  <div class="ls-table__row">
     @if (canAdd()) {
       <button mat-mini-fab (click)="addToAdventurer(weapon)">
         <mat-icon>add</mat-icon>
@@ -14,9 +14,9 @@
       </button>
     }
     @if (canSelect()) {
-      <!--      <uav-button icon-button (click)="selectWeapon(weapon)">-->
+      <!--      <ls-button icon-button (click)="selectWeapon(weapon)">-->
       <!--        <fa-icon [icon]="icons.select" />-->
-      <!--      </uav-button>-->
+      <!--      </ls-button>-->
     }
 
     @let isMastered = masteredWeapon() === weapon.key;
