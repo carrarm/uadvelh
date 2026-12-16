@@ -5,8 +5,8 @@
 html {
   height: 100%;
 
-  font-family: var(--font-family);
-  color: var(--text-color);
+  font-family: var(--ls-font-family);
+  color: var(--ls-text-color);
   font-size: 0.9em;
 }
 
@@ -24,13 +24,13 @@ body {
 
 .uav-section__title {
   font-size: 1rem;
-  font-family: var(--title-font-family);
+  font-family: var(--ls-title-font-family);
   margin-bottom: 1rem;
-  color: var(--title-color);
+  color: var(--ls-title-color);
 }
 
 .uav-input-field__label {
-  font-family: var(--title-font-family);
+  font-family: var(--ls-title-font-family);
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
@@ -67,7 +67,7 @@ body {
   align-items: center;
   gap: 1.5rem;
   border-bottom: solid 1px #222222;
-  padding-bottom: var(--table-row-space);
+  padding-bottom: var(--ls-table-row-space);
 
   --icon-button-size: 2rem;
 
@@ -84,8 +84,8 @@ body {
 }
 
 .uav-dialog__container {
-  border: solid 1px var(--border-color);
-  border-radius: var(--border-radius);
+  border: solid 1px var(--ls-border-color);
+  border-radius: var(--ls-border-radius);
   max-height: 95vh !important;
 }
 
@@ -112,5 +112,5 @@ body {
 
 .uav-row-description__text {
   font-size: 0.95rem;
-  color: var(--text-description-color);
+  color: var(--ls-text-description-color);
 }

@@ -1,9 +1,9 @@
 :root {
-  --mat-sys-primary: var(--primary-color);
-  --mat-button-outlined-outline-color: var(--border-color);
+  --mat-sys-primary: var(--ls-color-primary);
+  --mat-button-outlined-outline-color: var(--ls-border-color);
   --mat-button-outlined-horizontal-padding: 0.75rem;
   --mat-dialog-container-color: black;
-  --mat-dialog-container-shape: var(--border-radius);
+  --mat-dialog-container-shape: var(--ls-border-radius);
   --mat-dialog-supporting-text-line-height: normal;
   --mat-form-field-container-vertical-padding: 2px;
   --mat-form-field-container-height: 20px;
@@ -39,7 +39,7 @@ button[mat-mini-fab] {
 
 // Select field
 .mat-mdc-select-panel {
-  border: solid 1px var(--border-color);
+  border: solid 1px var(--ls-border-color);
 }
 
 mat-option {

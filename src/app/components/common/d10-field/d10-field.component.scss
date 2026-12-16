@@ -8,13 +8,13 @@
 
 button {
   background-color: black;
-  border: var(--uav-border);
+  border: var(--ls-border);
   border-radius: 100%;
   padding: 0.5rem;
   cursor: pointer;
   z-index: 10;
 
-  color: var(--accent-color);
+  color: var(--ls-color-accent);
 
   &:hover {
     background-color: #10100c;

@@ -1,6 +1,6 @@
 :host {
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--ls-border-color);
+  border-radius: var(--ls-border-radius);
 
   display: flex;
   flex-direction: column;
@@ -8,7 +8,7 @@
 
 .card__header {
   padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--ls-border-color);
 
   display: flex;
   align-items: center;
@@ -30,13 +30,13 @@
       align-items: center;
       gap: 0.5rem;
 
-      color: var(--title-color);
+      color: var(--ls-title-color);
       font-size: 1rem;
-      font-family: var(--title-font-family);
+      font-family: var(--ls-title-font-family);
     }
 
     .card__header__description {
-      color: var(--text-description-color);
+      color: var(--ls-text-description-color);
       font-size: 0.8rem;
     }
   }

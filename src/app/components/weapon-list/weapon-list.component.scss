@@ -1,7 +1,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--table-row-space);
+  gap: var(--ls-table-row-space);
 }
 
 .weapon {
@@ -14,7 +14,7 @@
 
   .weapon__description {
     font-size: 0.8rem;
-    color: var(--text-description-color);
+    color: var(--ls-text-description-color);
   }
 }
 

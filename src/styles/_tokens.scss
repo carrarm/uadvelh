@@ -1,0 +1,36 @@
+:root {
+  /*
+   * Appearance
+   */
+
+  --ls-font-family: "Crimson Pro", Verdana, Geneva, Tahoma, sans-serif;
+
+  --ls-color-accent: #d9a95b;
+  --ls-color-primary: #c5b08f;
+  --ls-color-secondary: #a18f78;
+  --ls-color-danger: #c22123;
+
+  --ls-text-color: #e9e9e9;
+  --ls-text-description-color: #a1aab5;
+
+  --ls-title-font-family: Cinzel, "Helvetica Neue", Verdana, Geneva, Tahoma, sans-serif;
+  --ls-title-color: #b79660;
+
+  /*
+   * Structural
+   */
+
+  --ls-header-height: 80px;
+
+  --ls-border: solid 1px var(--ls-border-color);
+  --ls-border-color: #483d2b;
+  --ls-border-color-danger: #7e0809;
+  --ls-border-radius: 4px;
+
+  /*
+   * Components
+   */
+
+  --ls-table-row-space: 0.5rem;
+  --ls-divider-color: #16242f;
+}
