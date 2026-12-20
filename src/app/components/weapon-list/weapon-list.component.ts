@@ -11,10 +11,11 @@ import { MatIcon } from "@angular/material/icon";
 import { MatIconButton, MatMiniFabButton } from "@angular/material/button";
 import { WeaponService } from "@core/services/weapon.service";
 import { Weapon, WEAPONS } from "@core/data/weapons";
+import { MessageComponent } from "@components/common/message/message.component";
 
 @Component({
-  selector: "uav-weapon-list",
-  imports: [MatIcon, MatMiniFabButton, MatIconButton],
+  selector: "ls-weapon-list",
+  imports: [MatIcon, MatMiniFabButton, MatIconButton, MessageComponent],
   templateUrl: "./weapon-list.component.html",
   styleUrl: "./weapon-list.component.scss",
 })

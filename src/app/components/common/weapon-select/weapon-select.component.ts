@@ -5,7 +5,7 @@ import { FormsModule } from "@angular/forms";
 
 @Component({
   imports: [MatSelect, MatOption, MatFormField, FormsModule],
-  selector: "uav-weapon-select",
+  selector: "ls-weapon-select",
   styleUrl: "./weapon-select.component.scss",
   templateUrl: "./weapon-select.component.html",
 })

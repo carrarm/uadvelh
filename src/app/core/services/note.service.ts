@@ -1,5 +1,5 @@
 import { inject, Service } from "@angular/core";
-import { AdventureStateService } from "@core/services/adventure-state.service";
+import { AdventureStateService } from "@core/state/adventure-state.service";
 import { Note } from "@core/data/note";
 
 @Service()

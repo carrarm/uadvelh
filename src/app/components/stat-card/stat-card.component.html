@@ -13,10 +13,10 @@
     }
   </div>
   @if (type() === "progress") {
-    <uav-life-bar [currentValue]="value()" [maxValue]="maxValue()!" />
+    <ls-life-bar [currentValue]="value()" [maxValue]="maxValue()!" />
   }
 </div>
 
 @if (!readonly()) {
-  <uav-counter [(value)]="value" [max]="maxValue()" />
+  <ls-counter [(value)]="value" [max]="maxValue()" />
 }

@@ -8,7 +8,7 @@ import { DisciplineEditorComponent } from "@pages/adventurer/discipline-panel/di
 
 @Component({
   imports: [CardComponent, MatIcon, DisciplineListComponent, MatButton],
-  selector: "uav-discipline-panel",
+  selector: "ls-discipline-panel",
   styleUrl: "./discipline-panel.component.scss",
   templateUrl: "./discipline-panel.component.html",
 })

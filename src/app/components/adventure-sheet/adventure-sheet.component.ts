@@ -2,7 +2,7 @@ import { Component, computed, inject, linkedSignal } from "@angular/core";
 
 import { FormsModule } from "@angular/forms";
 import { MatFormField, MatInput } from "@angular/material/input";
-import { AdventureStateService } from "@core/services/adventure-state.service";
+import { AdventureStateService } from "@core/state/adventure-state.service";
 import { NoteService } from "@core/services/note.service";
 import { ConfigStateService } from "@core/services/config-state.service";
 import { NgTemplateOutlet } from "@angular/common";
@@ -18,7 +18,7 @@ import { MatIcon } from "@angular/material/icon";
     MatIconButton,
     MatIcon,
   ],
-  selector: "uav-adventure-sheet",
+  selector: "ls-adventure-sheet",
   styleUrl: "./adventure-sheet.component.scss",
   templateUrl: "./adventure-sheet.component.html",
 })

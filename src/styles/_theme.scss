@@ -1,33 +1,10 @@
 @use "@angular/material" as mat;
 @use "./_theme-colors" as theme;
-
-:root {
-  --title-font-family: Cinzel, "Helvetica Neue", Verdana, Geneva, Tahoma, sans-serif;
-  --font-family: "Crimson Pro", Verdana, Geneva, Tahoma, sans-serif;
-  --table-row-space: 0.5rem;
-
-  --bg-color: black;
-  --title-color: #b79660;
-  --accent-color: #d9a95b;
-  --primary-color: #c5b08f;
-  --secondary-color: #a18f78;
-  --danger-color: #c22123;
-  --text-color: #e9e9e9;
-  --text-description-color: #a1aab5;
-
-  --divider-color: #16242f;
-
-  --header-height: 80px;
-
-  --border-color: #483d2b;
-  --border-color-danger: #7e0809;
-  --border-radius: 4px;
-  --uav-border: solid 1px var(--border-color);
-}
+@use "./_tokens";
 
 html {
-  font-family: var(--font-family);
-  color: var(--text-color);
+  font-family: var(--ls-font-family);
+  color: var(--ls-text-color);
   font-size: 0.9em;
 
   @include mat.theme(
@@ -46,5 +23,12 @@ html {
 h1,
 h2,
 h3 {
-  font-family: var(--title-font-family);
+  font-family: var(--ls-title-font-family);
+}
+
+.ls-btn-danger {
+  --mat-button-outlined-label-text-color: var(--ls-color-danger-high-contrast);
+  --mat-button-outlined-outline-color: var(--ls-color-danger);
+
+  color: var(--ls-color-danger-high-contrast);
 }

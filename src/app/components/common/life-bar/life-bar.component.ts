@@ -2,7 +2,7 @@ import { Component, computed, input } from "@angular/core";
 
 @Component({
   imports: [],
-  selector: "uav-life-bar",
+  selector: "ls-life-bar",
   styleUrl: "./life-bar.component.scss",
   templateUrl: "./life-bar.component.html",
 })

@@ -5,7 +5,7 @@ import { Discipline } from "@core/data/disciplines/discipline.model";
 
 @Component({
   imports: [MatIcon, MatButton, MatIconButton],
-  selector: "uav-discipline-row",
+  selector: "ls-discipline-row",
   styleUrl: "./discipline-row.component.scss",
   templateUrl: "./discipline-row.component.html",
 })

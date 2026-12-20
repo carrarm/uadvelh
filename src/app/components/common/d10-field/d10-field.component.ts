@@ -4,7 +4,7 @@ import { MatRipple } from "@angular/material/core";
 
 @Component({
   imports: [MatIcon, MatRipple],
-  selector: "uav-d10-field",
+  selector: "ls-d10-field",
   styleUrl: "./d10-field.component.scss",
   templateUrl: "./d10-field.component.html",
 })

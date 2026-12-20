@@ -1,6 +1,6 @@
 ul {
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--ls-border-color);
+  border-radius: var(--ls-border-radius);
   margin: 0;
   padding: 0.5rem 1rem;
 
@@ -17,7 +17,7 @@ li {
   align-items: center;
   gap: 1rem;
 
-  color: var(--accent-color);
+  color: var(--ls-color-accent);
 
   &.active {
     background: linear-gradient(to right, #37130b, #240f0b, #100a0a);

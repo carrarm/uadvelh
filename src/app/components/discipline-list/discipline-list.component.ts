@@ -1,9 +1,9 @@
 import {
-  Component,
-  input,
-  inject,
-  computed,
   booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
   signal,
 } from "@angular/core";
 
@@ -16,15 +16,17 @@ import { NgTemplateOutlet } from "@angular/common";
 import { WeaponService } from "@core/services/weapon.service";
 import { D10FieldComponent } from "@components/common/d10-field/d10-field.component";
 import { MASTERY_WEAPONS } from "@core/data/weapons";
+import { DividerComponent } from "@components/common/divider/divider.component";
 
 @Component({
-  selector: "uav-discipline-list",
+  selector: "ls-discipline-list",
   imports: [
     MatMiniFabButton,
     MatIcon,
     DisciplineRowComponent,
     NgTemplateOutlet,
     D10FieldComponent,
+    DividerComponent,
   ],
   templateUrl: "./discipline-list.component.html",
   styleUrl: "./discipline-list.component.scss",

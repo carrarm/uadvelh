@@ -1,6 +1,6 @@
 :host {
-  --uav-mat-icon-size: 1.875rem !important;
-  --uav-input-bg-color: black;
+  --ls-mat-icon-size: 1.875rem !important;
+  --ls-input-bg-color: black;
 
   display: flex;
   align-items: center;
@@ -8,13 +8,13 @@
 
 button {
   background-color: black;
-  border: var(--uav-border);
+  border: var(--ls-border);
   border-radius: 100%;
   padding: 0.5rem;
   cursor: pointer;
   z-index: 10;
 
-  color: var(--accent-color);
+  color: var(--ls-color-accent);
 
   &:hover {
     background-color: #10100c;
@@ -22,7 +22,7 @@ button {
 }
 
 .random-value {
-  width: var(--uav-d10-input-width);
+  width: var(--ls-d10-input-width);
   height: 1rem;
   margin-left: -1rem;
   min-width: 50px;
@@ -39,7 +39,7 @@ mat-icon {
   transform-origin: center;
 
   &.animate {
-    animation: roll 0.5s ease-out forwards;
+    animation: roll 1s ease-out forwards;
   }
 }
 
@@ -49,6 +49,6 @@ mat-icon {
   }
 
   to {
-    transform: rotate(360deg);
+    transform: rotate(720deg);
   }
 }

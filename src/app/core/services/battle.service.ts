@@ -3,7 +3,7 @@ import { inject, Service, Signal } from "@angular/core";
 import { ContextItem } from "@core/context-item";
 import { Battle } from "@core/data/battle";
 import { getBlow } from "@core/data/blow-table";
-import { AdventurerStateService } from "@core/services/adventurer-state.service";
+import { AdventurerStateService } from "@core/state/adventurer-state.service";
 
 import { StorageService } from "./storage.service";
 

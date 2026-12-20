@@ -1,0 +1,25 @@
+:host {
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  --mat-button-text-container-shape: 0;
+  --mat-button-text-label-text-color: var(--ls-text-color);
+}
+
+.item__name {
+  justify-content: flex-start;
+
+  &--owned {
+    color: gray;
+    font-style: italic;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}

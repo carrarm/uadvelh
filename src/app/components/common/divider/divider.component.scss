@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  height: 1px;
+  width: 100%;
+  border-top: 1px solid;
+  border-image-slice: 1;
+
+  &.divider--bright {
+    $baseColor: #b58542;
+
+    border-image-source: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($baseColor, 0.12) 5%,
+      rgba($baseColor, 0.35) 15%,
+      rgba($baseColor, 0.65) 30%,
+      rgba($baseColor, 0.85) 50%,
+      rgba($baseColor, 0.65) 70%,
+      rgba($baseColor, 0.35) 85%,
+      rgba($baseColor, 0.12) 95%,
+      transparent 100%
+    );
+  }
+
+  &.divider--neutral {
+    $baseColor: #373737;
+
+    border-image-source: linear-gradient(
+      to right,
+      $baseColor 0%,
+      rgba($baseColor, 0.6) 40%,
+      rgba($baseColor, 0.4) 75%,
+      rgba($baseColor, 0.2) 100%
+    );
+  }
+}

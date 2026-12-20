@@ -1,0 +1,28 @@
+@for (item of allItems(); track item.key) {
+  <div class="item">
+    <ls-stroked-icon-button
+      shape="rounded"
+      color="danger"
+      matTooltip="Supprimer l'objet"
+      (click)="deleteObject(item); $event.stopPropagation()"
+    >
+      <mat-icon>delete</mat-icon>
+    </ls-stroked-icon-button>
+    @let isOwned = item.owned > 0;
+    <span
+      matTooltip="Cet objet est déjà dans votre sac"
+      [matTooltipDisabled]="!isOwned"
+      matTooltipPosition="after"
+    >
+      <button
+        mat-button
+        class="item__name"
+        [disabled]="isOwned"
+        [class.item--owned]="isOwned"
+        (click)="selected.emit(item)"
+      >
+        {{ item.name }}
+      </button>
+    </span>
+  </div>
+}

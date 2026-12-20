@@ -5,7 +5,7 @@ import { MatDialogContent } from "@angular/material/dialog";
 import { CroppedFrameComponent } from "@components/layout/cropped-frame/cropped-frame.component";
 
 @Component({
-  selector: "uav-weapon-editor",
+  selector: "ls-weapon-editor",
   imports: [
     WeaponListComponent,
     DialogTitleComponent,

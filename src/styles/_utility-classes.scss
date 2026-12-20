@@ -1,9 +1,9 @@
-.uav-border {
-  border: solid 1px var(--border-color);
-  border-radius: var(--border-radius);
+.ls-border {
+  border: solid 1px var(--ls-border-color);
+  border-radius: var(--ls-border-radius);
 }
 
-.uav-unselectable {
+.ls-unselectable {
   // Make the text unselectable
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -11,4 +11,12 @@
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+.ls-hidden {
+  display: none !important;
+}
+
+.ls-spacer {
+  flex: 1;
 }

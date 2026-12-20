@@ -1,0 +1,12 @@
+form {
+  margin-bottom: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form__row {
+  display: flex;
+  gap: 1rem;
+}

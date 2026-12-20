@@ -1,0 +1,10 @@
+<div>
+  <div class="ls-section__title">Possédés</div>
+  <ls-object-list owned canCreate canDelete [special]="special()" />
+</div>
+
+<div class="section">
+  <div class="ls-section__title">Objets récents</div>
+  <!--  <ls-button (click)="clearHistory()">Effacer l'historique</ls-button>-->
+  <ls-object-list [special]="special()" history />
+</div>

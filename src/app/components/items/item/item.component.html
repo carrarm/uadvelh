@@ -1,0 +1,24 @@
+@if (mode() === "edit") {
+  <ls-stroked-icon-button
+    shape="rounded"
+    matTooltip="Retirer du sac"
+    (click)="remove.emit()"
+  >
+    <mat-icon>close</mat-icon>
+  </ls-stroked-icon-button>
+}
+
+<ls-item-image [imageName]="itemImage()" />
+
+<div class="item-info">
+  <div class="item-info__title">{{ item().name }} (x{{ item().owned }})</div>
+  <div class="ls-row-description__text">{{ item().description }}</div>
+</div>
+
+@if (mode() === "view") {
+  <ls-counter [value]="item().owned" min="0" (valueChange)="changeAmount($event)" />
+} @else {
+  <ls-stroked-icon-button matTooltip="Modifier l'objet" (click)="edit.emit()">
+    <mat-icon>edit</mat-icon>
+  </ls-stroked-icon-button>
+}

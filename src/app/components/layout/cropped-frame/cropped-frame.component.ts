@@ -2,7 +2,7 @@ import { Component } from "@angular/core";
 
 @Component({
   imports: [],
-  selector: "uav-cropped-frame",
+  selector: "ls-cropped-frame",
   styleUrl: "./cropped-frame.component.scss",
   templateUrl: "./cropped-frame.component.html",
 })

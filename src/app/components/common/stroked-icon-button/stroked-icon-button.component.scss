@@ -1,0 +1,40 @@
+:host {
+  display: inline-block;
+
+  --ls-mat-icon-size: 1rem;
+}
+
+button {
+  $minSize: fit-content;
+
+  border: 1px solid var(--ls-border-color);
+  border-radius: var(--ls-border-radius);
+  cursor: pointer;
+  background-color: unset;
+  width: var(--ls-stroked-icon-button-size, $minSize);
+  height: var(--ls-stroked-icon-button-size, $minSize);
+  min-width: var(--ls-stroked-icon-button-size, $minSize);
+  min-height: var(--ls-stroked-icon-button-size, $minSize);
+  padding: var(--ls-stroked-icon-button-padding, 4px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: x-large;
+  font-family: sans-serif;
+  color: var(--ls-stroked-icon-button-color, #cccccc);
+
+  &.rounded {
+    --ls-border-radius: 50px;
+  }
+
+  &.accent {
+    --ls-stroked-icon-button-color: var(--ls-color-accent);
+  }
+
+  &.danger {
+    --ls-stroked-icon-button-color: var(--ls-color-danger-high-contrast);
+    --ls-border-color: var(--ls-color-danger);
+  }
+}

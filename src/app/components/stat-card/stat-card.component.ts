@@ -11,7 +11,7 @@ import { LifeBarComponent } from "@components/common/life-bar/life-bar.component
 
 @Component({
   imports: [MatIcon, CounterComponent, LifeBarComponent],
-  selector: "uav-stat-card",
+  selector: "ls-stat-card",
   styleUrl: "./stat-card.component.scss",
   templateUrl: "./stat-card.component.html",
 })

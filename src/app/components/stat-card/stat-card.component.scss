@@ -22,7 +22,7 @@
 }
 
 mat-icon {
-  color: var(--accent-color);
+  color: var(--ls-color-accent);
 }
 
 .value {
@@ -42,9 +42,9 @@ mat-icon {
 
 .value__max {
   font-size: small;
-  color: var(--accent-color);
+  color: var(--ls-color-accent);
 }
 
-uav-life-bar {
+ls-life-bar {
   width: 7ch;
 }

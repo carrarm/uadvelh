@@ -1,7 +1,7 @@
 import { computed, inject, Service } from "@angular/core";
 
 import { DISCIPLINES_KAI } from "@core/data/disciplines/disciplines-kai";
-import { AdventureStateService } from "@core/services/adventure-state.service";
+import { AdventureStateService } from "@core/state/adventure-state.service";
 import { Discipline } from "@core/data/disciplines/discipline.model";
 
 const disciplineComparator = (d1: Discipline, d2: Discipline) =>
