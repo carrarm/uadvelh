@@ -2,7 +2,7 @@ import { Component, inject } from "@angular/core";
 import { DialogTitleComponent } from "@components/common/dialog-title/dialog-title.component";
 import { MatDialogContent } from "@angular/material/dialog";
 import { CounterComponent } from "@components/common/counter/counter.component";
-import { AdventurerStateService } from "@core/services/adventurer-state.service";
+import { AdventurerStateService } from "@core/state/adventurer-state.service";
 
 @Component({
   imports: [DialogTitleComponent, MatDialogContent, CounterComponent],

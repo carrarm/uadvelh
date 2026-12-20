@@ -12,3 +12,11 @@
   -ms-user-select: none;
   user-select: none;
 }
+
+.ls-hidden {
+  display: none !important;
+}
+
+.ls-spacer {
+  flex: 1;
+}

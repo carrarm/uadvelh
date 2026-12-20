@@ -1,6 +1,9 @@
 @if (list() === "owned" && weapons().length > 2) {
-  <div class="warning">Vous ne pouvez avoir que deux armes en votre possession</div>
+  <ls-message role="status" [visible]="weapons().length > 2">
+    Vous ne pouvez avoir que deux armes en votre possession.
+  </ls-message>
 }
+
 @for (weapon of weapons(); track weapon) {
   <div class="ls-table__row">
     @if (canAdd()) {

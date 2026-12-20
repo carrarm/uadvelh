@@ -8,7 +8,8 @@
   --ls-color-accent: #d9a95b;
   --ls-color-primary: #c5b08f;
   --ls-color-secondary: #a18f78;
-  --ls-color-danger: #c22123;
+  --ls-color-danger: #8c0002;
+  --ls-color-danger-high-contrast: #f50205;
 
   --ls-text-color: #e9e9e9;
   --ls-text-description-color: #a1aab5;
@@ -31,6 +32,6 @@
    * Components
    */
 
-  --ls-table-row-space: 0.5rem;
+  --ls-table-row-space: 0.6rem;
   --ls-divider-color: #16242f;
 }

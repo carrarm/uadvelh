@@ -1,18 +1,25 @@
-import { booleanAttribute, Component, input, model } from "@angular/core";
+import {
+  booleanAttribute,
+  Component,
+  input,
+  model,
+  numberAttribute,
+} from "@angular/core";
 import { MatFormField, MatInput } from "@angular/material/input";
 import { FormsModule } from "@angular/forms";
-import { MatRipple } from "@angular/material/core";
+import { StrokedIconButtonComponent } from "@components/common/stroked-icon-button/stroked-icon-button.component";
+import { MatIcon } from "@angular/material/icon";
 
 @Component({
   selector: "ls-counter",
-  imports: [MatFormField, MatInput, FormsModule, MatRipple],
+  imports: [MatFormField, MatInput, FormsModule, StrokedIconButtonComponent, MatIcon],
   templateUrl: "./counter.component.html",
   styleUrl: "./counter.component.scss",
 })
 export class CounterComponent {
   public readonly value = model<number>(0);
-  public readonly min = input<number>(0);
-  public readonly max = input<number>();
+  public readonly min = input<number>(0, { transform: numberAttribute });
+  public readonly max = input<number>(undefined, { transform: numberAttribute });
   public readonly withInput = input(false, { transform: booleanAttribute });
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly size = input<"small" | "medium" | "large">("medium");

@@ -4,26 +4,3 @@
   align-items: center;
   gap: 0.5rem;
 }
-
-.input__modifier {
-  border: 1px solid var(--ls-border-color);
-  border-radius: var(--ls-border-radius);
-  cursor: pointer;
-  background-color: unset;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 1em;
-  height: 1em;
-
-  font-size: x-large;
-  font-family: sans-serif;
-
-  div {
-    padding: 0.5rem 0.7rem;
-    font-size: small;
-    color: #989898;
-  }
-}

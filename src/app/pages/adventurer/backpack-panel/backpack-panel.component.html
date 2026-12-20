@@ -1,0 +1,17 @@
+<ls-card>
+  <mat-icon svgIcon="bag" card-icon />
+  <span card-title>Sac à dos</span>
+  <span card-description [class.ls-error-badge]="hasTooManyItems()">
+    {{ totalOwned() }}/{{ MAX_ITEMS }} objet(s)
+  </span>
+  <ng-container card-actions>
+    <button mat-stroked-button color="primary" (click)="openEditor()">Modifier</button>
+  </ng-container>
+
+  <div card-content>
+    <ls-message role="status" [visible]="hasTooManyItems()">
+      Votre sac contient trop d'objets.
+    </ls-message>
+    <ls-item-list type="backpack" />
+  </div>
+</ls-card>

@@ -1,15 +1,22 @@
 :root {
   --mat-sys-primary: var(--ls-color-primary);
+
   --mat-button-outlined-outline-color: var(--ls-border-color);
   --mat-button-outlined-horizontal-padding: 0.75rem;
+  --mat-button-outlined-container-height: 2rem;
+
   --mat-dialog-container-color: black;
   --mat-dialog-container-shape: var(--ls-border-radius);
+  --mat-dialog-container-max-width: 90vw;
   --mat-dialog-supporting-text-line-height: normal;
-  --mat-form-field-container-vertical-padding: 2px;
+
+  --mat-form-field-container-vertical-padding: 0.25rem;
   --mat-form-field-container-height: 20px;
+
   --mat-select-trigger-text-size: 1rem;
   --mat-select-panel-background-color: black;
-  --mat-dialog-container-max-width: 90vw;
+
+  --mat-form-field-outlined-label-text-color: var(--ls-color-primary);
 }
 
 // Buttons
@@ -17,6 +24,10 @@
 button[mat-mini-fab] {
   width: var(--mat-mini-fab-size, 30px);
   height: var(--mat-mini-fab-size, 30px);
+}
+
+button[mat-stroked-button] {
+  --ls-mat-icon-size: 1.125rem;
 }
 
 // Icons
@@ -50,6 +61,12 @@ mat-option {
 
 .mat-mdc-dialog-content {
   max-height: 80vh !important;
+}
+
+.mat-mdc-dialog-surface {
+  background:
+    radial-gradient(ellipse at 50% 35%, #111720 0%, transparent 70%),
+    linear-gradient(145deg, #101010 0%, #0c0b09 55%, #080808 100%);
 }
 
 @media (max-width: 600px) {

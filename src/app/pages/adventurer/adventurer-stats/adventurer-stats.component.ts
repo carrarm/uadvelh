@@ -5,7 +5,7 @@ import { MatButton } from "@angular/material/button";
 import { MatDialog } from "@angular/material/dialog";
 
 import { AdventurerService } from "@core/services/adventurer.service";
-import { AdventurerStateService } from "@core/services/adventurer-state.service";
+import { AdventurerStateService } from "@core/state/adventurer-state.service";
 import { CardComponent } from "@components/common/card/card.component";
 import { StatCardComponent } from "@components/stat-card/stat-card.component";
 import { AdventurerStatsEditorComponent } from "@pages/adventurer/adventurer-stats/adventurer-stats-editor/adventurer-stats-editor.component";

@@ -23,6 +23,7 @@ export class NavigationComponent {
     { label: "Combat", route: "/combat", icon: "monster" },
     { label: "Notes", route: "/notes", icon: "notes" },
     { label: "Carte", route: "/carte", icon: "map" },
+    { label: "Aide mémoire", route: "/help", icon: "notes" },
     { label: "Paramètres", route: "/parametres", icon: "settings" },
   ];
 

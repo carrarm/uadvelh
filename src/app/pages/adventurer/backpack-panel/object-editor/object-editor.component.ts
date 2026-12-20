@@ -3,7 +3,7 @@ import { ObjectListComponent } from "@components/object-list/object-list.compone
 import { InventoryService } from "@core/services/inventory.service";
 
 @Component({
-  selector: "uav-object-editor",
+  selector: "ls-object-editor",
   imports: [ObjectListComponent],
   templateUrl: "./object-editor.component.html",
   styleUrl: "./object-editor.component.scss",

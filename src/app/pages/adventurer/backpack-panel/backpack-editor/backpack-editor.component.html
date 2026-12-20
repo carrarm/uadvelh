@@ -1,0 +1,30 @@
+@if (itemEditorActive()) {
+  @let label = editedItem() ? "Modification de l'objet" : "Création d'un objet";
+  <ls-dialog-title [label]="label" />
+  <mat-dialog-content>
+    <ls-item-editor [itemKey]="editedItem()" (editorClosed)="closeItemEditor()" />
+  </mat-dialog-content>
+} @else {
+  <ls-dialog-title label="Contenu du sac" />
+  <mat-dialog-content>
+    <div class="content">
+      <ls-item-list type="backpack" mode="edit" (edit)="editItem($event)" />
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="center">
+    <button mat-stroked-button [matMenuTriggerFor]="backpackObjectMenu">
+      Ajouter un objet
+    </button>
+  </mat-dialog-actions>
+}
+
+<mat-menu #backpackObjectMenu="matMenu">
+  <div class="menu">
+    <ls-backpack-object-selector (selected)="addExistingToBackpack($event)" />
+    <ls-divider />
+    <button mat-stroked-button (click)="itemEditorActive.set(true)">
+      <mat-icon>add</mat-icon>
+      Nouvel objet
+    </button>
+  </div>
+</mat-menu>

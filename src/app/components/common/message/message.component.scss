@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.message-content {
+  background: linear-gradient(
+  135deg,
+  #17130e 0%,
+  #211a10 50%,
+  #100f0d 100%
+);
+
+  padding: 0.3rem 1rem;
+  border-radius: var(--ls-border-radius);
+  border: var(--ls-border);
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: var(--ls-color-primary);
+}

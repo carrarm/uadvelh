@@ -1,8 +1,8 @@
 import { computed, inject, Service } from "@angular/core";
 
 import { HERO_ORDERS } from "@core/data/disciplines/hero-titles";
-import { AdventurerStateService } from "@core/services/adventurer-state.service";
-import { AdventureStateService } from "@core/services/adventure-state.service";
+import { AdventurerStateService } from "@core/state/adventurer-state.service";
+import { AdventureStateService } from "@core/state/adventure-state.service";
 
 @Service()
 export class AdventurerService {

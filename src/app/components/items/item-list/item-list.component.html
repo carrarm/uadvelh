@@ -1,0 +1,16 @@
+@for (item of items(); track item.key; let isLast = $last) {
+  <div class="ls-table__row">
+    <ls-item
+      [mode]="mode()"
+      [item]="item"
+      (itemChange)="saveItem($event)"
+      (edit)="edit.emit(item.key)"
+      (remove)="removeItem(item.key)"
+    />
+  </div>
+  @if (!isLast) {
+    <ls-divider />
+  }
+} @empty {
+  Aucun objet
+}

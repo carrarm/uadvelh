@@ -39,7 +39,7 @@ mat-icon {
   transform-origin: center;
 
   &.animate {
-    animation: roll 0.5s ease-out forwards;
+    animation: roll 1s ease-out forwards;
   }
 }
 
@@ -49,6 +49,6 @@ mat-icon {
   }
 
   to {
-    transform: rotate(360deg);
+    transform: rotate(720deg);
   }
 }

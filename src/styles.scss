@@ -66,14 +66,8 @@ body {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  border-bottom: solid 1px #222222;
-  padding-bottom: var(--ls-table-row-space);
 
   --icon-button-size: 2rem;
-
-  &:last-of-type {
-    border-bottom: none;
-  }
 }
 
 .ls-chip {
@@ -113,4 +107,48 @@ body {
 .ls-row-description__text {
   font-size: 0.95rem;
   color: var(--ls-text-description-color);
+}
+
+.ls-error-badge {
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(125, 35, 20, 0.4), rgba(55, 18, 12, 0.7));
+  border: 1px solid rgba(205, 75, 45, 0.85);
+  box-shadow:
+    inset 0 0 8px rgba(200, 55, 30, 0.15),
+    0 0 10px rgba(190, 50, 25, 0.18);
+
+  display: inline-flex;
+  align-items: center;
+
+  color: #ff9a72;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+fieldset {
+  $baseColor: #483d2b;
+  $fadedColor: rgba($baseColor, 0.3);
+
+  // Apply a faded effect to the border
+  border: 1px solid;
+  border-image-slice: 1;
+  border-image-source: linear-gradient(
+    to top right,
+    $fadedColor 0%,
+    $baseColor 25%,
+    $baseColor 85%,
+    $fadedColor 100%
+  );
+
+  legend {
+    color: var(--ls-color-accent);
+  }
+}
+
+.ls-action-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
 }

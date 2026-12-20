@@ -1,4 +1,4 @@
-@for (discipline of disciplines(); track discipline.key) {
+@for (discipline of disciplines(); track discipline.key; let isLast = $last) {
   <div class="ls-table__row">
     @if (canAdd()) {
       <button mat-mini-fab (click)="addToAdventurer(discipline)">
@@ -22,6 +22,10 @@
       }
     </ls-discipline-row>
   </div>
+
+  @if (!isLast) {
+    <ls-divider />
+  }
 }
 
 @if (!disciplines().length) {

@@ -1,4 +1,4 @@
-import { Component, signal } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
 import { ObjectListComponent } from "@components/object-list/object-list.component";
@@ -7,9 +7,10 @@ import { DisciplinePanelComponent } from "@pages/adventurer/discipline-panel/dis
 
 import { AdventurerStatsComponent } from "./adventurer-stats/adventurer-stats.component";
 import { WeaponPanelComponent } from "@pages/adventurer/weapon-panel/weapon-panel.component";
+import { BackpackPanelComponent } from "@pages/adventurer/backpack-panel/backpack-panel.component";
 
 @Component({
-  selector: "uav-adventurer",
+  selector: "ls-adventurer",
   imports: [
     AdventurerStatsComponent,
     ObjectListComponent,
@@ -18,19 +19,9 @@ import { WeaponPanelComponent } from "@pages/adventurer/weapon-panel/weapon-pane
     MatIcon,
     DisciplinePanelComponent,
     WeaponPanelComponent,
+    BackpackPanelComponent,
   ],
   templateUrl: "./adventurer.component.html",
   styleUrl: "./adventurer.component.scss",
 })
-export class AdventurerComponent {
-  protected readonly specialItemEditorOpen = signal(false);
-  protected readonly itemEditorOpen = signal(false);
-
-  protected toggleSpecialItemEditor(): void {
-    this.specialItemEditorOpen.update((value) => !value);
-  }
-
-  protected toggleItemEditor(): void {
-    this.itemEditorOpen.update((value) => !value);
-  }
-}
+export class AdventurerComponent {}
