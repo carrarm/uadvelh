@@ -8,11 +8,13 @@ interface BackpackStorage {
   specialItems: BackpackItem[];
 }
 
-const BACKPACK_STORAGE_KEY = "backpack";
-const initialState = getFromStorage<BackpackStorage>(BACKPACK_STORAGE_KEY, {
+const defaultState: BackpackStorage = {
   backpackItems: [...BOOK_1_ITEMS],
   specialItems: [],
-});
+};
+
+const BACKPACK_STORAGE_KEY = "backpack";
+const initialState = getFromStorage<BackpackStorage>(BACKPACK_STORAGE_KEY, defaultState);
 
 @Service()
 export class BackpackStateService {
@@ -35,6 +37,11 @@ export class BackpackStateService {
       };
       localStorage.setItem(BACKPACK_STORAGE_KEY, JSON.stringify(updatedStorage));
     });
+  }
+
+  public resetAll(): void {
+    this.backpackItems.set(defaultState.backpackItems);
+    this.specialItems.set(defaultState.specialItems);
   }
 }
 

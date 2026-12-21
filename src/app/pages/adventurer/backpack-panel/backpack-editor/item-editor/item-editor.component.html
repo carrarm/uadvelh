@@ -1,23 +1,15 @@
 <form (ngSubmit)="saveItem()">
-  <div class="form__row">
-    <mat-form-field>
-      <mat-label>Nom</mat-label>
-      <input matInput [formField]="itemForm.name" />
-    </mat-form-field>
+  <ls-image-select
+    [formField]="itemForm.image"
+    imageType="item"
+    matTooltip="Changer l'image"
+  />
 
-    <mat-form-field>
-      <mat-label>Catégorie</mat-label>
+  <mat-form-field>
+    <mat-label>Nom</mat-label>
+    <input matInput [formField]="itemForm.name" />
+  </mat-form-field>
 
-      <mat-select [formField]="itemForm.image">
-        <mat-option value="">Par défaut</mat-option>
-        <mat-option value="jewelery">Bijou</mat-option>
-        <mat-option value="key">Clé</mat-option>
-        <mat-option value="gem">Gemme</mat-option>
-        <mat-option value="light">Lumière</mat-option>
-        <mat-option value="potion">Potion</mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
   <mat-form-field>
     <mat-label>Description</mat-label>
     <input matInput [formField]="itemForm.description" />
@@ -38,8 +30,6 @@
     <button type="button" mat-stroked-button (click)="editorClosed.emit()">
       Annuler
     </button>
-    <button type="submit" color="primary" mat-stroked-button>
-      Valider
-    </button>
+    <button type="submit" color="primary" mat-stroked-button>Valider</button>
   </div>
 </form>

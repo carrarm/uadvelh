@@ -1,7 +1,6 @@
 import { computed, effect, Service, signal } from "@angular/core";
 import { Note } from "@core/data/note";
 import { getFromStorage } from "@core/utils/storage.utils";
-import { BackpackItem } from "@core/data/items/item.model";
 
 interface AdventureStorage {
   paragraph: number;
@@ -9,17 +8,20 @@ interface AdventureStorage {
   disciplines: string[];
   weapons: string[];
   weaponMastery?: string;
-  backpackItems: BackpackItem[];
 }
 
-const ADVENTURE_STORAGE_KEY = "adventure";
-const initialState = getFromStorage<AdventureStorage>(ADVENTURE_STORAGE_KEY, {
+const defaultState: AdventureStorage = {
   paragraph: 0,
   notes: [{ title: "Note du héros" }],
   disciplines: [],
   weapons: [],
-  backpackItems: [],
-});
+};
+
+const ADVENTURE_STORAGE_KEY = "adventure";
+const initialState = getFromStorage<AdventureStorage>(
+  ADVENTURE_STORAGE_KEY,
+  defaultState
+);
 
 @Service()
 export class AdventureStateService {
@@ -28,7 +30,6 @@ export class AdventureStateService {
   public readonly knownDisciplines = signal(new Set(initialState.disciplines));
   public readonly ownedWeapons = signal(new Set(initialState.weapons));
   public readonly masteredWeapon = signal(initialState.weaponMastery);
-  public readonly backpackItems = signal(initialState.backpackItems);
 
   public readonly pinnedNote = computed(
     () => this.notes().find((note) => note.pinned) ?? this.notes()[0]
@@ -42,9 +43,16 @@ export class AdventureStateService {
         disciplines: [...this.knownDisciplines()],
         weapons: [...this.ownedWeapons()],
         weaponMastery: this.masteredWeapon(),
-        backpackItems: this.backpackItems(),
       };
       localStorage.setItem(ADVENTURE_STORAGE_KEY, JSON.stringify(updatedStorage));
     });
+  }
+
+  public resetAll(): void {
+    this.paragraph.set(defaultState.paragraph);
+    this.notes.set(defaultState.notes);
+    this.knownDisciplines.set(new Set(defaultState.disciplines));
+    this.ownedWeapons.set(new Set(defaultState.weapons));
+    this.masteredWeapon.set(undefined);
   }
 }

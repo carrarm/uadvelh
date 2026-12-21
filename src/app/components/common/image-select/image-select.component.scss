@@ -1,0 +1,15 @@
+input {
+  display: none;
+}
+
+.image-list {
+  width: 300px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.image-option--selected {
+  --ls-item-image-border-color: var(--ls-color-accent);
+}

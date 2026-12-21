@@ -81,6 +81,7 @@ body {
   border: solid 1px var(--ls-border-color);
   border-radius: var(--ls-border-radius);
   max-height: 95vh !important;
+  max-width: 95vw;
 }
 
 .ls-input-number {
@@ -151,4 +152,9 @@ fieldset {
   justify-content: center;
   align-items: center;
   gap: 2rem;
+}
+
+.ls-popover {
+  background-color: var(--mat-menu-container-color);
+  padding: 1rem;
 }

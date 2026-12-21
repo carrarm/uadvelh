@@ -6,7 +6,10 @@ form {
   gap: 1.5rem;
 }
 
-.form__row {
-  display: flex;
-  gap: 1rem;
+ls-image-select {
+  align-self: center;
+}
+
+ls-item-editor {
+  width: 400px;
 }

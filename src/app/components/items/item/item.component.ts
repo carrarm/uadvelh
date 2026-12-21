@@ -26,14 +26,7 @@ export class ItemComponent {
   public readonly edit = output<void>();
   public readonly remove = output<void>();
 
-  protected readonly itemImage = computed(() => {
-    switch (this.item().image) {
-      case "potion":
-        return "potion.webp";
-      default:
-        return "custom-object.webp";
-    }
-  });
+  protected readonly itemImage = computed(() => this.item().image || "default");
 
   protected changeAmount(newAmount: number) {
     this.item.update((i) => ({ ...i, owned: newAmount }));
