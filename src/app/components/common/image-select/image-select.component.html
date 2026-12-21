@@ -12,6 +12,8 @@
   [cdkConnectedOverlayOrigin]="origin"
   [cdkConnectedOverlayOpen]="popoverOpen()"
   cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayFlexibleDimensions
+  [cdkConnectedOverlayPositions]="overlayPosition"
   cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
   (backdropClick)="popoverOpen.set(false)"
   (detach)="popoverOpen.set(false)"

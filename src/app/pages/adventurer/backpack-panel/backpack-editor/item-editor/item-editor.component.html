@@ -1,16 +1,15 @@
 <form (ngSubmit)="saveItem()">
-  <div class="form__row">
-    <mat-form-field>
-      <mat-label>Nom</mat-label>
-      <input matInput [formField]="itemForm.name" />
-    </mat-form-field>
+  <ls-image-select
+    [formField]="itemForm.image"
+    imageType="item"
+    matTooltip="Changer l'image"
+  />
 
-    <ls-image-select
-      [formField]="itemForm.image"
-      imageType="item"
-      matTooltip="Changer l'image"
-    />
-  </div>
+  <mat-form-field>
+    <mat-label>Nom</mat-label>
+    <input matInput [formField]="itemForm.name" />
+  </mat-form-field>
+
   <mat-form-field>
     <mat-label>Description</mat-label>
     <input matInput [formField]="itemForm.description" />

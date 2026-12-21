@@ -2,11 +2,14 @@ import { Component, computed, input, model, signal } from "@angular/core";
 import { FormValueControl } from "@angular/forms/signals";
 import { ITEM_IMAGES } from "@core/data/items/item.model";
 import { ItemImageComponent } from "@components/common/item-image/item-image.component";
-import { MatMenu } from "@angular/material/menu";
-import { CdkConnectedOverlay, CdkOverlayOrigin } from "@angular/cdk/overlay";
+import {
+  CdkConnectedOverlay,
+  CdkOverlayOrigin,
+  ConnectedPosition,
+} from "@angular/cdk/overlay";
 
 @Component({
-  imports: [ItemImageComponent, MatMenu, CdkConnectedOverlay, CdkOverlayOrigin],
+  imports: [ItemImageComponent, CdkConnectedOverlay, CdkOverlayOrigin],
   selector: "ls-image-select",
   styleUrl: "./image-select.component.scss",
   templateUrl: "./image-select.component.html",
@@ -24,4 +27,13 @@ export class ImageSelectComponent implements FormValueControl<string> {
   );
 
   protected readonly popoverOpen = signal(false);
+
+  protected readonly overlayPosition: ConnectedPosition[] = [
+    {
+      originX: "center",
+      originY: "bottom",
+      overlayX: "center",
+      overlayY: "top",
+    },
+  ];
 }

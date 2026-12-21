@@ -1,7 +1,9 @@
 <ls-card>
   <mat-icon svgIcon="swords" card-icon />
   <span card-title>Armes</span>
-  <span card-description [class.ls-error-badge]="hasTooManyWeapons()">{{ totalWeapons() }}/{{ MAX_WEAPONS }} arme(s)</span>
+  <span card-description [class.ls-error-badge]="hasTooManyWeapons()"
+    >{{ totalWeapons() }}/{{ MAX_WEAPONS }} arme(s)</span
+  >
   <ng-container card-actions>
     <button mat-stroked-button color="primary" (click)="openEditor()">Modifier</button>
   </ng-container>

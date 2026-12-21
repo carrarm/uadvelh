@@ -29,6 +29,6 @@ export class BackpackPanelComponent {
   protected readonly MAX_ITEMS = 8;
 
   protected openEditor(): void {
-    this.dialog.open(BackpackEditorComponent, { minWidth: "400px", minHeight: "200px" });
+    this.dialog.open(BackpackEditorComponent, { width: "400px", minHeight: "200px" });
   }
 }
