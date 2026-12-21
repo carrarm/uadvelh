@@ -10,14 +10,19 @@ interface AdventurerStorage {
   heroOrder: HeroOrderKey;
 }
 
-const ADVENTURER_STORAGE_KEY = "adventurer";
-const initialState = getFromStorage<AdventurerStorage>(ADVENTURER_STORAGE_KEY, {
+const defaultState: AdventurerStorage = {
   end: 10,
   gold: 0,
   hab: 0,
   maxEnd: 10,
   heroOrder: "KAI",
-});
+};
+
+const ADVENTURER_STORAGE_KEY = "adventurer";
+const initialState = getFromStorage<AdventurerStorage>(
+  ADVENTURER_STORAGE_KEY,
+  defaultState
+);
 
 @Service()
 export class AdventurerStateService {
@@ -38,5 +43,13 @@ export class AdventurerStateService {
       };
       localStorage.setItem(ADVENTURER_STORAGE_KEY, JSON.stringify(updatedStorage));
     });
+  }
+
+  public resetAll(): void {
+    this.dexterity.set(defaultState.hab);
+    this.endurance.set(defaultState.end);
+    this.gold.set(defaultState.gold);
+    this.maxEndurance.set(defaultState.maxEnd);
+    this.heroOrder.set(defaultState.heroOrder);
   }
 }

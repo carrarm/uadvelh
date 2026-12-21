@@ -18,5 +18,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import("./pages/history/history.component").then((c) => c.HistoryComponent),
   },
+  {
+    path: "parametres",
+    loadComponent: () =>
+      import("./pages/settings/settings.component").then((c) => c.SettingsComponent),
+  },
   { path: "**", redirectTo: "/aventurier" },
 ];
