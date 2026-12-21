@@ -152,3 +152,8 @@ fieldset {
   align-items: center;
   gap: 2rem;
 }
+
+.ls-popover {
+  background-color: var(--mat-menu-container-color);
+  padding: 1rem;
+}

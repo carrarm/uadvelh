@@ -1,0 +1,33 @@
+<ls-item-image
+  class="ls-cursor-pointer"
+  [imageName]="value()"
+  [imageType]="imageType()"
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  (click)="popoverOpen.update((open) => !open)"
+/>
+
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="popoverOpen()"
+  cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+  (backdropClick)="popoverOpen.set(false)"
+  (detach)="popoverOpen.set(false)"
+>
+  <div class="ls-popover image-list" role="radiogroup" [attr.aria-label]="actionLabel()">
+    @for (image of images(); track image) {
+      <label class="ls-cursor-pointer" [class.image-option--selected]="value() === image">
+        <input
+          type="radio"
+          name="image-select"
+          [value]="image"
+          [checked]="value() === image"
+          (change)="value.set(image)"
+        />
+        <ls-item-image [imageName]="image" [imageType]="imageType()" />
+      </label>
+    }
+  </div>
+</ng-template>

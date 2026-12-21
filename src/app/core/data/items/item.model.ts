@@ -1,9 +1,31 @@
-export type ImageType = "potion" | "key" | "gem" | "food" | "light" | "jewelry";
-
 export interface BackpackItem {
   name: string;
   description: string;
   owned: number;
   key: string;
-  image?: ImageType;
+  image?: string;
 }
+
+export const ITEM_IMAGES = [
+  "default",
+  "potion-red",
+  "potion-green",
+  "potion-blue",
+  "bread",
+  "herbs",
+  "gold-key",
+  "rope",
+  "book",
+  "scroll",
+  "lantern",
+  "compass",
+  "gem",
+  "crystal",
+  "silver-bar",
+  "purse",
+  "coin",
+  "cloak",
+  "ring",
+  "pendant",
+  "knife",
+];

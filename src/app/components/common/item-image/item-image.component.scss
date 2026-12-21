@@ -2,7 +2,7 @@
   display: block;
   width: var(--ls-item-image-size, 40px);
   height: var(--ls-item-image-size, 40px);
-  border: double 3px #525252;
+  border: double 3px var(--ls-item-image-border-color, #525252);
   border-radius: 4px;
   overflow: hidden;
 }
