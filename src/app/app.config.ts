@@ -11,6 +11,11 @@ import {
   MAT_TOOLTIP_DEFAULT_OPTIONS,
   MatTooltipDefaultOptions,
 } from "@angular/material/tooltip";
+import {
+  MAT_SNACK_BAR_DEFAULT_OPTIONS,
+  MatSnackBarConfig,
+} from "@angular/material/snack-bar";
+import { SnackbarConfig } from "@core/config";
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -34,6 +39,13 @@ export const appConfig: ApplicationConfig = {
     {
       provide: MAT_TOOLTIP_DEFAULT_OPTIONS,
       useValue: { showDelay: 300 } satisfies Partial<MatTooltipDefaultOptions>,
+    },
+    {
+      provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
+      useValue: {
+        duration: SnackbarConfig.durationDefault,
+        panelClass: "ls-snackbar-panel",
+      } satisfies Partial<MatSnackBarConfig>,
     },
   ],
 };

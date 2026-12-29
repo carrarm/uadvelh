@@ -1,18 +1,24 @@
+$dieSize: 2rem;
+
 :host {
-  --ls-mat-icon-size: 1.875rem !important;
-  --ls-input-bg-color: black;
+  --ls-mat-icon-size: #{$dieSize} !important;
 
   display: flex;
   align-items: center;
 }
 
-button {
+.die-button {
+  $buttonSize: $dieSize + 1rem;
   background-color: black;
-  border: var(--ls-border);
-  border-radius: 100%;
-  padding: 0.5rem;
+  border-width: 2px;
+  border-radius: 50px;
   cursor: pointer;
   z-index: 10;
+  width: $buttonSize;
+  height: $buttonSize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   color: var(--ls-color-accent);
 
@@ -22,16 +28,26 @@ button {
 }
 
 .random-value {
+  $borderRadius: 30px;
+
   width: var(--ls-d10-input-width);
   height: 1rem;
   margin-left: -1rem;
-  min-width: 50px;
-  padding: 0.5rem 1rem 0.5rem 1.5rem;
+  min-width: 2ch;
+  padding: 0.4rem 1rem 0.4rem 1.5rem;
+  background-color: var(--ls-d10-input-bg, #000);
+  border-top-right-radius: $borderRadius;
+  border-bottom-right-radius: $borderRadius;
+  border-width: 2px;
 
   display: flex;
   align-items: center;
 
   font-size: 1rem;
+
+  &--clickable {
+    cursor: pointer;
+  }
 }
 
 mat-icon {
