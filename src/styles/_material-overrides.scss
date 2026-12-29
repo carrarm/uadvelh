@@ -76,3 +76,24 @@ mat-option {
     max-height: 85vh !important;
   }
 }
+
+// Snackbar
+
+.ls-snackbar-panel {
+  --mat-button-text-horizontal-padding: 0px;
+  --mat-snack-bar-supporting-text-weight: 500;
+  --mat-snack-bar-container-color: #1f1f1f;
+  --mat-snack-bar-supporting-text-color: #ababab;
+
+  .mat-mdc-snack-bar-label {
+    text-align: center;
+  }
+
+  & > div {
+    min-width: 200px !important;
+  }
+
+  .mdc-button {
+    min-width: 4ch;
+  }
+}
