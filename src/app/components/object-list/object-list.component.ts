@@ -8,7 +8,6 @@ import {
   signal,
 } from "@angular/core";
 import { form, FormField, required } from "@angular/forms/signals";
-import { faAdd, faMinus } from "@fortawesome/free-solid-svg-icons";
 
 import { TextInputComponent } from "@components/common/text-input/text-input.component";
 import { InventoryObject } from "@core/data/objects";
@@ -41,10 +40,6 @@ export class ObjectListComponent {
   protected readonly hasReachedMaxLimit = computed(
     () => this.objects().reduce((total, obj) => total + obj.quantity, 0) > 8
   );
-  protected readonly icons = {
-    delete: faMinus,
-    add: faAdd,
-  };
 
   private static readonly DEFAULT_NEW_OBJECT: InventoryObject = {
     name: "",

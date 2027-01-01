@@ -3,7 +3,6 @@ import { CounterComponent } from "@components/common/counter/counter.component";
 import { WeaponListComponent } from "@components/weapon-list/weapon-list.component";
 import { BattleConfiguration } from "@core/data/battle";
 import { BattleService } from "@core/services/battle.service";
-import { faDiceThree, faHandFist } from "@fortawesome/free-solid-svg-icons";
 import { AdventurerStateService } from "@core/state/adventurer-state.service";
 
 @Component({
@@ -35,10 +34,6 @@ export class BattleComponent {
     weaponHab: 0,
   };
   protected readonly foeEndDraft = signal(0);
-  protected icons = {
-    randomThrow: faDiceThree,
-    fight: faHandFist,
-  };
   protected blowStrength = 0;
 
   constructor() {
