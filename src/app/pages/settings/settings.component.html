@@ -1,1 +1,28 @@
-<button mat-stroked-button (click)="resetAdventure()">Réinitialiser l'aventure</button>
+<ls-card>
+  <ng-container card-title>Aventure</ng-container>
+
+  <div card-content>
+    <button mat-stroked-button (click)="resetAdventure()">
+      Réinitialiser l'aventure
+    </button>
+  </div>
+</ls-card>
+
+<ls-card>
+  <ng-container card-title>Application</ng-container>
+  <ng-container card-description>
+    @if (hasAppUpdate()) {
+      <ls-badge color="accent">Mise à jour disponible</ls-badge>
+    }
+  </ng-container>
+
+  <div card-content>
+    @if (hasAppUpdate()) {
+      <div class="application__update">
+        Une mise à jour est disponible
+
+        <button mat-stroked-button (click)="updateApp()">Mettre à jour</button>
+      </div>
+    }
+  </div>
+</ls-card>
