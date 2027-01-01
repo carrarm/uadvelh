@@ -1,11 +1,12 @@
 :host {
   display: block;
+  --ls-mat-icon-size: 1.25rem;
 }
 
-.message-content {
+.message__container {
   background: linear-gradient(135deg, #17130e 0%, #211a10 50%, #100f0d 100%);
 
-  padding: 0.3rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--ls-border-radius);
   border: var(--ls-border);
 
@@ -14,4 +15,18 @@
   gap: 0.5rem;
 
   color: var(--ls-color-primary);
+}
+
+.message__title {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  font-size: 1.1em;
+
+  &:empty {
+    display: none;
+  }
+}
+
+mat-icon {
+  flex-shrink: 0;
 }

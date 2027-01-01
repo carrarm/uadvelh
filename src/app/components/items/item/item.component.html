@@ -1,7 +1,7 @@
 @if (mode() === "edit") {
   <ls-stroked-icon-button
     shape="rounded"
-    matTooltip="Retirer du sac"
+    [matTooltip]="removeItemTooltip()"
     (click)="remove.emit()"
   >
     <mat-icon>close</mat-icon>
@@ -11,14 +11,16 @@
 <ls-item-image [imageName]="itemImage()" imageType="item" />
 
 <div class="item-info">
-  <div class="item-info__title">{{ item().name }} (x{{ item().owned }})</div>
+  <div class="item-info__title">{{ item().name }}</div>
   <div class="ls-row-description__text">{{ item().description }}</div>
 </div>
 
-@if (mode() === "view") {
-  <ls-counter [value]="item().owned" min="0" (valueChange)="changeAmount($event)" />
-} @else {
-  <ls-stroked-icon-button matTooltip="Modifier l'objet" (click)="edit.emit()">
+@if (mode() === "edit") {
+  <ls-stroked-icon-button matTooltip="Modifier" (click)="edit.emit()">
     <mat-icon>edit</mat-icon>
   </ls-stroked-icon-button>
+
+  <ng-content select="[edit-mode-actions]" />
+} @else {
+  <ng-content select="[view-mode-actions]" />
 }

@@ -18,15 +18,15 @@ import { MatIcon } from "@angular/material/icon";
 })
 export class CounterComponent {
   public readonly value = model<number>(0);
-  public readonly min = input<number>(0, { transform: numberAttribute });
-  public readonly max = input<number>(undefined, { transform: numberAttribute });
+  public readonly minValue = input<number>(0, { transform: numberAttribute });
+  public readonly maxValue = input<number>(undefined, { transform: numberAttribute });
   public readonly withInput = input(false, { transform: booleanAttribute });
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly size = input<"small" | "medium" | "large">("medium");
 
   protected addValue(value: number): void {
-    const max = this.max();
-    const min = this.min();
+    const max = this.maxValue();
+    const min = this.minValue();
     const updatedValue = (this.value() ?? 0) + value;
     if ((max && updatedValue > max) || updatedValue < min) {
       return;

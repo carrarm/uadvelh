@@ -8,7 +8,11 @@
   <ls-dialog-title label="Contenu du sac" />
   <mat-dialog-content>
     <div class="content">
-      <ls-item-list type="backpack" mode="edit" (edit)="editItem($event)" />
+      <ls-backpack-item-list
+        mode="edit"
+        (edit)="editItem($event)"
+        (remove)="removeItem($event)"
+      />
     </div>
   </mat-dialog-content>
   <mat-dialog-actions align="center">

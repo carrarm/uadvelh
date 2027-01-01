@@ -1,0 +1,19 @@
+<ls-item-list [items]="items()">
+  <ng-template #itemTemplate let-item>
+    <ls-item
+      [item]="item"
+      removeItemTooltip="Retirer du sac"
+      [mode]="mode()"
+      (edit)="edit.emit(item.key)"
+      (remove)="remove.emit(item.key)"
+    >
+      <ng-container view-mode-actions>
+        <ls-counter
+          [value]="item.baseItem.owned"
+          minValue="0"
+          (valueChange)="changeAmount(item.key, $event)"
+        />
+      </ng-container>
+    </ls-item>
+  </ng-template>
+</ls-item-list>

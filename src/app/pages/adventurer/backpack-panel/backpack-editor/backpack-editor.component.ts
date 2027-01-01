@@ -6,10 +6,10 @@ import { MatMenu, MatMenuTrigger } from "@angular/material/menu";
 import { BackpackObjectSelectorComponent } from "@pages/adventurer/backpack-panel/backpack-editor/backpack-object-selector/backpack-object-selector.component";
 import { BackpackItem } from "@core/data/items/item.model";
 import { BackpackService } from "@core/services/backpack.service";
-import { ItemListComponent } from "@components/items/item-list/item-list.component";
 import { DividerComponent } from "@components/common/divider/divider.component";
 import { MatIcon } from "@angular/material/icon";
 import { ItemEditorComponent } from "@pages/adventurer/backpack-panel/backpack-editor/item-editor/item-editor.component";
+import { BackpackItemListComponent } from "@components/items/backpack-item-list/backpack-item-list.component";
 
 @Component({
   imports: [
@@ -19,11 +19,11 @@ import { ItemEditorComponent } from "@pages/adventurer/backpack-panel/backpack-e
     MatMenu,
     MatMenuTrigger,
     BackpackObjectSelectorComponent,
-    ItemListComponent,
     MatDialogActions,
     DividerComponent,
     MatIcon,
     ItemEditorComponent,
+    BackpackItemListComponent,
   ],
   selector: "ls-backpack-editor",
   styleUrl: "./backpack-editor.component.scss",
@@ -43,6 +43,10 @@ export class BackpackEditorComponent {
   protected editItem(itemKey: string): void {
     this.editedItem.set(itemKey);
     this.itemEditorActive.set(true);
+  }
+
+  protected removeItem(itemKey: string): void {
+    this.backpackService.removeBackpackItem(itemKey);
   }
 
   protected closeItemEditor(): void {

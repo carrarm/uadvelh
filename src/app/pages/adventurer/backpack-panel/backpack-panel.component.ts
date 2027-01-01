@@ -8,6 +8,7 @@ import { ItemListComponent } from "@components/items/item-list/item-list.compone
 import { BackpackService } from "@core/services/backpack.service";
 import { MessageComponent } from "@components/common/message/message.component";
 import { BadgeComponent } from "@components/common/badge/badge.component";
+import { BackpackItemListComponent } from "@components/items/backpack-item-list/backpack-item-list.component";
 
 const MAX_ITEMS = 8;
 
@@ -16,9 +17,9 @@ const MAX_ITEMS = 8;
     CardComponent,
     MatIcon,
     MatButton,
-    ItemListComponent,
     MessageComponent,
     BadgeComponent,
+    BackpackItemListComponent,
   ],
   selector: "ls-backpack-panel",
   styleUrl: "./backpack-panel.component.scss",

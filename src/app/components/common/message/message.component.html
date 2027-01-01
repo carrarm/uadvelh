@@ -1,6 +1,9 @@
 @if (visible()) {
-  <div class="message-content">
+  <div class="message__container">
     <mat-icon>info</mat-icon>
-    <ng-content />
+    <div>
+      <div class="message__title"><ng-content select="[message-title]" /></div>
+      <ng-content />
+    </div>
   </div>
 }
