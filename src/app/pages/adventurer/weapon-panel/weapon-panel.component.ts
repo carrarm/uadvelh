@@ -8,9 +8,12 @@ import { WeaponListComponent } from "@components/weapon-list/weapon-list.compone
 
 import { WeaponEditorComponent } from "./weapon-editor/weapon-editor.component";
 import { WeaponService } from "@core/services/weapon.service";
+import { BadgeComponent } from "@components/common/badge/badge.component";
+
+const MAX_WEAPONS = 2;
 
 @Component({
-  imports: [CardComponent, MatIcon, MatButton, WeaponListComponent],
+  imports: [CardComponent, MatIcon, MatButton, WeaponListComponent, BadgeComponent],
   selector: "ls-weapon-panel",
   styleUrl: "./weapon-panel.component.scss",
   templateUrl: "./weapon-panel.component.html",
@@ -24,10 +27,12 @@ export class WeaponPanelComponent {
   );
 
   protected readonly hasTooManyWeapons = computed(
-    () => this.totalWeapons() > this.MAX_WEAPONS
+    () => this.totalWeapons() > MAX_WEAPONS
   );
 
-  protected readonly MAX_WEAPONS = 2;
+  protected readonly ownedWeaponsText = computed(
+    () => `${this.totalWeapons()}/${MAX_WEAPONS} arme(s)`
+  );
 
   protected openEditor(): void {
     this.dialog.open(WeaponEditorComponent);

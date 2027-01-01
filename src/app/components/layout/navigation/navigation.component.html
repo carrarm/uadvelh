@@ -8,5 +8,18 @@
         }
       </li>
     }
+    <li routerLink="/parametres" routerLinkActive="active">
+      <mat-icon
+        svgIcon="settings"
+        matBadge="Mise à jour"
+        matBadgeSize="small"
+        matBadgeOverlap="false"
+        [matBadgeHidden]="!hasUpdate()"
+      />
+
+      @if (!horizontalLayout()) {
+        Paramètres
+      }
+    </li>
   </ul>
 </nav>

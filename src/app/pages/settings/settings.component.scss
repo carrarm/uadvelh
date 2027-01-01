@@ -1,4 +1,28 @@
 :host {
-  display: block;
+  width: 100%;
+  display: grid;
   padding: 1rem;
+
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  box-sizing: border-box;
+}
+
+ls-card {
+  height: fit-content;
+}
+
+.application__update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #242424;
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  :host {
+    grid-template-columns: 1fr;
+  }
 }
