@@ -1,0 +1,1 @@
+import{Ct as QI,bt as OE,dt as Ic,rt as Ec}from"./main-RYC3BA6P.js";var a=(()=>{class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=OE({type:t,selectors:[[`ls-history`]],decls:2,vars:0,template:function(e,m){e&1&&(Ec(0,`p`),QI(1,`history works!`),Ic())},encapsulation:2})}}return t})();export{a as HistoryComponent};

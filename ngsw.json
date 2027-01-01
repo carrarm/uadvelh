@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1798796443752,
+  "timestamp": 1798817311666,
   "index": "/uadvelh/index.html",
   "assetGroups": [
     {
@@ -11,18 +11,18 @@
         "ignoreVary": true
       },
       "urls": [
-        "/uadvelh/chunk-7KsfwQ7R.js",
-        "/uadvelh/chunk-BL8kGc72.js",
-        "/uadvelh/chunk-Crw33dD9.js",
-        "/uadvelh/chunk-DWitNWOi.js",
-        "/uadvelh/chunk-DbharhG0.js",
-        "/uadvelh/chunk-DlJ_KusD.js",
-        "/uadvelh/chunk-YyngxdA3.js",
+        "/uadvelh/chunk-BQevOH1l.js",
+        "/uadvelh/chunk-Bbotr41Z.js",
+        "/uadvelh/chunk-Bq3mhPcf.js",
+        "/uadvelh/chunk-CCdb7J-A.js",
+        "/uadvelh/chunk-CpW7C-A9.js",
+        "/uadvelh/chunk-DBTk_mjx.js",
+        "/uadvelh/chunk-DCqVfA1o.js",
         "/uadvelh/index.html",
-        "/uadvelh/main-Q5X4ITRF.js",
+        "/uadvelh/main-RYC3BA6P.js",
         "/uadvelh/manifest.webmanifest",
         "/uadvelh/polyfills-LVNOU2XZ.js",
-        "/uadvelh/styles-3B35KJ6E.css"
+        "/uadvelh/styles-5A5AGM2F.css"
       ],
       "patterns": []
     },
@@ -83,23 +83,23 @@
     "/uadvelh/assets/images/item/potion-red.webp": "2eae23305960af50795878f92e0ef972b768954f",
     "/uadvelh/assets/main-background.webp": "db319c7d7900ff3095f399ce10c3f069d9dc2e1d",
     "/uadvelh/assets/parchment-bg.webp": "8d785a131c3fdb2667f8561ccc1be6b3b95322bd",
-    "/uadvelh/chunk-7KsfwQ7R.js": "8e9dfc16cec34c7e169d409bffbcf6e52990e342",
-    "/uadvelh/chunk-BL8kGc72.js": "52802b45c2c9895dbe0cd6043a7cfed4bc56d2ce",
-    "/uadvelh/chunk-Crw33dD9.js": "c3322d533904635b7b20304a98e9c56dd38fc130",
-    "/uadvelh/chunk-DWitNWOi.js": "b915583c351b187393dddc0fdabd41a115956286",
-    "/uadvelh/chunk-DbharhG0.js": "c1309d258ed031ae72405aa4e6f9c87d0867cb94",
-    "/uadvelh/chunk-DlJ_KusD.js": "878d6652cf351219f5633c0d2ef635bc40f57de3",
-    "/uadvelh/chunk-YyngxdA3.js": "de002acf3adf770ef3bdcd5df3037aa3c3cbed8c",
+    "/uadvelh/chunk-BQevOH1l.js": "8156fec889787310ef275a5ea09e67f7e9046700",
+    "/uadvelh/chunk-Bbotr41Z.js": "fd94a3366fb4256bdca3f8fd5627c4b8565ce2fd",
+    "/uadvelh/chunk-Bq3mhPcf.js": "5c8410c3ddb25c50a3201b08d85303ff7fb71d7e",
+    "/uadvelh/chunk-CCdb7J-A.js": "c0c6f9cf9bea2e4481c0ce8a3e423f0e0e55cc5a",
+    "/uadvelh/chunk-CpW7C-A9.js": "6b3fd609b8d18009eb8110f14839a58a128cab1b",
+    "/uadvelh/chunk-DBTk_mjx.js": "f3facfd3e626496a32b5f1030c8b89ea3bf7a70a",
+    "/uadvelh/chunk-DCqVfA1o.js": "58830d158af825d463688f441219ced5cc86574e",
     "/uadvelh/favicon.svg": "d5c5c14c65f54180f3846c99f187453ccd6d8a13",
-    "/uadvelh/index.html": "4253cae75366770e7022fe9ec7e2d819cb6f39dc",
-    "/uadvelh/main-Q5X4ITRF.js": "82ef47712528528b7c65fd89d184255679c0fc5c",
+    "/uadvelh/index.html": "32a1edee8aee2ca2095cc2195270f1b2b8ee0997",
+    "/uadvelh/main-RYC3BA6P.js": "79fc5a1a1992f863bcda6e646d40ee24ceaa3e07",
     "/uadvelh/manifest.webmanifest": "8a649629cefb2353017c4d69f2aa0eace559e798",
     "/uadvelh/media/header-bg-JWPOWQNG.webp": "1800a83cfb1d704772f712f8ed28e279ef0adeab",
     "/uadvelh/media/header-frame-ZNSD7CXF.svg": "08909df359e5239d5760589959987d1714cbf86d",
     "/uadvelh/media/main-background-YLFF45YW.webp": "db319c7d7900ff3095f399ce10c3f069d9dc2e1d",
     "/uadvelh/media/parchment-bg-ZA66AY3X.webp": "8d785a131c3fdb2667f8561ccc1be6b3b95322bd",
     "/uadvelh/polyfills-LVNOU2XZ.js": "2f9a12d1b36d16ea2c21645c118124acea70f07e",
-    "/uadvelh/styles-3B35KJ6E.css": "bfc3cc1120225167b11d4eedc15a7ca6736e8e0d"
+    "/uadvelh/styles-5A5AGM2F.css": "cec16f46b7ca27a06c1f2ceee9b9494bdef95102"
   },
   "navigationUrls": [
     {

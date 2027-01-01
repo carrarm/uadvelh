@@ -1,1 +1,0 @@
-import{St as QI,nt as Ec,ut as Ic,yt as OE}from"./main-Q5X4ITRF.js";var a=(()=>{class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=OE({type:t,selectors:[[`ls-history`]],decls:2,vars:0,template:function(e,m){e&1&&(Ec(0,`p`),QI(1,`history works!`),Ic())},encapsulation:2})}}return t})();export{a as HistoryComponent};
