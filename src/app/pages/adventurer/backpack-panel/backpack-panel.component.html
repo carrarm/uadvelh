@@ -13,7 +13,7 @@
   </ng-container>
 
   <div card-content>
-    <ls-message role="status" [visible]="hasTooManyItems()">
+    <ls-message role="status" color="danger" icon="block" [visible]="hasTooManyItems()">
       Votre sac contient trop d'objets.
     </ls-message>
     <ls-backpack-item-list />

@@ -1,19 +1,79 @@
-<ls-dialog-title label="Sélection des armes" />
+<ls-dialog-title label="Modification des armes" />
 
 <mat-dialog-content>
-  <div class="content">
-    <section>
-      <div class="ls-section__title">Possédées</div>
-      <ls-cropped-frame>
-        <ls-weapon-list list="owned" canDelete hasModifiers />
-      </ls-cropped-frame>
-    </section>
+  <form class="content" (ngSubmit)="saveWeapons()">
+    @if (weaponsForm.weapons.length) {
+      <ls-message color="primary" class="dexterity-info">
+        <ng-container message-title>Bonus de dextérité d'une arme</ng-container>
+        <p>
+          Ne saisissez dans ce champ qu'un bonus d'habileté <strong>fixe</strong> qui sera
+          toujours appliqué lors d'un combat, hors bonus de maîtrise de l'arme.
+        </p>
+        <p>
+          Utilisez la description de l'arme pour indiquer un bonus d'habileté conditionnel
+          (par exemple : "applicable seulement aux ennemis volants"). Vous pourrez ajuster
+          manuellement l'habileté avant chaque combat.
+        </p>
+      </ls-message>
+    }
 
-    <section>
-      <div class="ls-section__title">Disponibles</div>
-      <ls-cropped-frame>
-        <ls-weapon-list canAdd list="available" />
-      </ls-cropped-frame>
-    </section>
-  </div>
+    @for (weapon of weaponsForm.weapons; track weapon.key; let idx = $index) {
+      @let formRow = weaponsForm.weapons[idx];
+      <div class="weapon__form">
+        <div class="form__row">
+          <mat-form-field class="form-field__type">
+            <mat-label>Type d'arme</mat-label>
+            <mat-select
+              [formField]="formRow.type"
+              (valueChange)="updateWeaponType(idx, $event)"
+            >
+              @for (type of allWeaponTypes; track type.key) {
+                <mat-option [value]="type.key">{{ type.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field class="form-field__name">
+            <mat-label>Nom</mat-label>
+            <input matInput [formField]="formRow.name" />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field>
+          <mat-label>Description</mat-label>
+          <input matInput [formField]="formRow.description" />
+        </mat-form-field>
+
+        <div class="form-field__dexterity">
+          <span>Bonus de dextérité</span>
+          <ls-counter
+            [formField]="formRow.dexterityBonus"
+            [minValue]="undefined"
+            showValue
+          />
+        </div>
+
+        <button
+          class="weapon__throw-btn ls-btn-neutral"
+          mat-stroked-button
+          type="button"
+          (click)="removeWeapon(idx)"
+        >
+          Jeter l'arme
+        </button>
+      </div>
+    }
+
+    @for (slot of emptySlots(); track slot) {
+      <div class="weapon__form weapon__form--empty" (click)="addWeapon()">
+        <mat-icon>add</mat-icon>
+        Ajouter une arme
+      </div>
+    }
+
+    <div class="ls-action-row">
+      <button type="button" mat-stroked-button mat-dialog-close>Annuler</button>
+      <button mat-stroked-button>Valider</button>
+    </div>
+  </form>
 </mat-dialog-content>

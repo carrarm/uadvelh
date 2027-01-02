@@ -1,7 +1,58 @@
 .content {
-  width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+.weapon__form {
+  background-color: #ffffff0f;
+  padding: 1rem;
+  border-radius: 3px;
 
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+
+  .form__row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .form-field__type {
+    width: 200px;
+  }
+
+  .form-field__name {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .form-field__dexterity {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &--empty {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    font-size: 1.2em;
+    cursor: pointer;
+  }
+}
+
+.weapon__throw-btn {
+  align-self: center;
+}
+
+.dexterity-info {
+  p:last-child {
+    margin-bottom: 0;
+  }
 }

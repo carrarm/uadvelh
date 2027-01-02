@@ -1,20 +1,47 @@
 :host {
   display: block;
-  --ls-mat-icon-size: 1.25rem;
+  --ls-mat-icon-size: var(--ls-message-icon-size, 1.5rem);
 }
 
 .message__container {
-  background: linear-gradient(135deg, #17130e 0%, #211a10 50%, #100f0d 100%);
+  // Default colors correspond to the "neutral" message color parameter
+
+  background: var(
+    --ls-message-background,
+    linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 50%, #1b1b1b 100%)
+  );
 
   padding: 0.5rem 1rem;
   border-radius: var(--ls-border-radius);
-  border: var(--ls-border);
+  border: var(--ls-message-border, solid 1px #434343);
 
   display: flex;
   align-items: center;
   gap: 0.5rem;
 
-  color: var(--ls-color-primary);
+  color: var(--ls-message-text-color, #b1b1b1);
+
+  &.primary {
+    --ls-message-text-color: var(--ls-color-primary);
+    --ls-message-background: linear-gradient(
+      135deg,
+      #231c13 0%,
+      #3d2f1a 50%,
+      #171510 100%
+    );
+    --ls-message-border: var(--ls-border);
+  }
+
+  &.danger {
+    --ls-message-text-color: #ff6e6e;
+    --ls-message-background: linear-gradient(
+      135deg,
+      #210000 0%,
+      #301616 50%,
+      #120000 100%
+    );
+    --ls-message-border: solid 1px #510000;
+  }
 }
 
 .message__title {

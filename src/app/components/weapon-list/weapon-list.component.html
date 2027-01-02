@@ -1,48 +1,29 @@
-@if (list() === "owned" && weapons().length > 2) {
+@if (weapons().length > 2) {
   <ls-message role="status" [visible]="weapons().length > 2">
     Vous ne pouvez avoir que deux armes en votre possession.
   </ls-message>
 }
 
-@for (weapon of weapons(); track weapon) {
-  <div class="ls-table__row">
-    @if (canAdd()) {
-      <button mat-mini-fab (click)="addToAdventurer(weapon)">
-        <mat-icon>add</mat-icon>
-      </button>
-    }
-    @if (canDelete()) {
-      <button mat-mini-fab (click)="removeFromAdventurer(weapon)">
-        <mat-icon>remove</mat-icon>
-      </button>
-    }
-    @if (canSelect()) {
-      <!--      <ls-button icon-button (click)="selectWeapon(weapon)">-->
-      <!--        <fa-icon [icon]="icons.select" />-->
-      <!--      </ls-button>-->
-    }
+<ls-item-list [items]="weapons()" emptyText="Aucune arme">
+  <ng-template #itemTemplate let-item>
+    <ls-item [item]="item">
+      <ng-container view-mode-actions>
+        @if (item.baseItem.mastered) {
+          <ls-badge matTooltip="Bonus d'HAB de maîtrise des armes">
+            <mat-icon svgIcon="fire" />
+            +2
+          </ls-badge>
+        }
 
-    @let isMastered = masteredWeapon() === weapon.key;
-    <div class="weapon">
-      <div class="weapon__name">{{ weapon.name }}</div>
-      @if (isMastered) {
-        <div class="weapon__description">Arme maîtrisée : +2 HAB</div>
-      }
-    </div>
-    @if (isEditing()) {
-      @if (isMastered) {
-        <button mat-mini-fab (click)="toggleMasteredWeapon(weapon)">
-          <mat-icon>star</mat-icon>
-        </button>
-      } @else {
-        <button mat-icon-button (click)="toggleMasteredWeapon(weapon)">
-          <mat-icon>star</mat-icon>
-        </button>
-      }
-    }
-  </div>
-}
-
-@if (!weapons().length) {
-  <div>Aucune arme</div>
-}
+        @let dexterityBonus = item.baseItem.dexterityBonus;
+        @if (dexterityBonus) {
+          @let bonusSign = dexterityBonus > 0 ? "+" : "";
+          <ls-badge matTooltip="Bonus d'HAB de l'arme">
+            <mat-icon svgIcon="target" />
+            {{ bonusSign }}{{ dexterityBonus }}
+          </ls-badge>
+        }
+      </ng-container>
+    </ls-item>
+  </ng-template>
+</ls-item-list>

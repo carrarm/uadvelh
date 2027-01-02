@@ -1,36 +1,33 @@
 import { computed, inject, Service } from "@angular/core";
-import { Weapon, WEAPONS } from "@core/data/weapons";
+import { Weapon, WEAPON_TYPES } from "@core/data/weapons";
 import { AdventureStateService } from "@core/state/adventure-state.service";
+import { generateKey } from "@core/utils/storage.utils";
 
 @Service()
 export class WeaponService {
   private readonly adventureState = inject(AdventureStateService);
 
-  public readonly ownedWeapons = computed<Weapon[]>(() =>
-    WEAPONS.filter((weapon) => this.adventureState.ownedWeapons().has(weapon.key))
-  );
-
-  public readonly availableWeapons = computed<Weapon[]>(() =>
-    WEAPONS.filter((weapon) => !this.adventureState.ownedWeapons().has(weapon.key))
-  );
+  public readonly ownedWeapons = this.adventureState.ownedWeapons.asReadonly();
 
   public readonly masteredWeaponKey = this.adventureState.masteredWeapon;
-  public readonly masteredWeapon = computed(() => {
+  public readonly masteredWeaponType = computed(() => {
     const key = this.masteredWeaponKey();
-    return key ? WEAPONS.find((weapon) => weapon.key === key) : undefined;
+    return key ? WEAPON_TYPES.find((weapon) => weapon.key === key) : undefined;
   });
 
-  public obtainWeapon(weaponKey: string): void {
-    this.adventureState.ownedWeapons.update((owned) => {
-      owned.add(weaponKey);
-      return new Set(owned);
-    });
+  public isMasteredWeapon(weapon: Weapon): boolean {
+    return weapon.type === this.masteredWeaponKey();
+  }
+
+  public updateWeapons(weapons: Weapon[]): void {
+    this.adventureState.ownedWeapons.set(
+      weapons.map((w, idx) => ({ ...w, key: w.key ?? generateKey(idx) }))
+    );
   }
 
   public releaseWeapon(weaponKey: string): void {
-    this.adventureState.ownedWeapons.update((owned) => {
-      owned.delete(weaponKey);
-      return new Set(owned);
-    });
+    this.adventureState.ownedWeapons.update((owned) =>
+      owned.filter((weapon) => weapon.key !== weaponKey)
+    );
   }
 }

@@ -54,7 +54,7 @@ export class DisciplineListComponent {
   });
   protected readonly withDescription = computed(() => this.text() === "full");
   protected readonly d10Value = computed(() =>
-    this.weaponService.masteredWeaponKey()
+    this.weaponService.masteredWeaponType()
       ? MASTERY_WEAPONS.findIndex(
           (w) => w.key === this.weaponService.masteredWeaponKey()
         ) + 1

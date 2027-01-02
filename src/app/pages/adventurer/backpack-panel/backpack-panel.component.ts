@@ -4,7 +4,6 @@ import { MatIcon } from "@angular/material/icon";
 import { MatButton } from "@angular/material/button";
 import { MatDialog } from "@angular/material/dialog";
 import { BackpackEditorComponent } from "@pages/adventurer/backpack-panel/backpack-editor/backpack-editor.component";
-import { ItemListComponent } from "@components/items/item-list/item-list.component";
 import { BackpackService } from "@core/services/backpack.service";
 import { MessageComponent } from "@components/common/message/message.component";
 import { BadgeComponent } from "@components/common/badge/badge.component";
@@ -42,6 +41,6 @@ export class BackpackPanelComponent {
   );
 
   protected openEditor(): void {
-    this.dialog.open(BackpackEditorComponent, { width: "400px", minHeight: "200px" });
+    this.dialog.open(BackpackEditorComponent, { width: "500px", minHeight: "200px" });
   }
 }

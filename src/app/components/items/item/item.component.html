@@ -8,7 +8,9 @@
   </ls-stroked-icon-button>
 }
 
-<ls-item-image [imageName]="itemImage()" imageType="item" />
+@if (item().image; as image) {
+  <ls-item-image [imageName]="image" imageType="item" />
+}
 
 <div class="item-info">
   <div class="item-info__title">{{ item().name }}</div>

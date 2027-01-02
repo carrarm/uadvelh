@@ -6,54 +6,45 @@ import {
   input,
   output,
 } from "@angular/core";
-
-import { MatIcon } from "@angular/material/icon";
-import { MatIconButton, MatMiniFabButton } from "@angular/material/button";
 import { WeaponService } from "@core/services/weapon.service";
-import { Weapon, WEAPONS } from "@core/data/weapons";
+import { Weapon } from "@core/data/weapons";
 import { MessageComponent } from "@components/common/message/message.component";
+import { ItemListComponent } from "@components/items/item-list/item-list.component";
+import { ItemComponent } from "@components/items/item/item.component";
+import { ListItem } from "@components/items/list-item.model";
+import { BadgeComponent } from "@components/common/badge/badge.component";
+import { MatIcon } from "@angular/material/icon";
+import { MatTooltip } from "@angular/material/tooltip";
+
+type WeaponItem = Weapon & { mastered: boolean };
 
 @Component({
   selector: "ls-weapon-list",
-  imports: [MatIcon, MatMiniFabButton, MatIconButton, MessageComponent],
+  imports: [
+    MessageComponent,
+    ItemListComponent,
+    ItemComponent,
+    BadgeComponent,
+    MatIcon,
+    MatTooltip,
+  ],
   templateUrl: "./weapon-list.component.html",
   styleUrl: "./weapon-list.component.scss",
 })
 export class WeaponListComponent {
   private readonly weaponService = inject(WeaponService);
 
-  public readonly list = input<"owned" | "available" | "all">("all");
-  public readonly canAdd = input(false, { transform: booleanAttribute });
-  public readonly canDelete = input(false, { transform: booleanAttribute });
-  public readonly canSelect = input(false, { transform: booleanAttribute });
-  public readonly hasModifiers = input(false, { transform: booleanAttribute });
+  public readonly selectable = input(false, { transform: booleanAttribute });
+  public readonly withModifiers = input(false, { transform: booleanAttribute });
 
   public readonly selected = output<Weapon>();
 
-  protected readonly masteredWeapon = this.weaponService.masteredWeaponKey;
-
-  protected readonly weapons = computed(() => {
-    const listByType = {
-      owned: this.weaponService.ownedWeapons(),
-      available: this.weaponService.availableWeapons(),
-      all: [...WEAPONS],
-    };
-    return listByType[this.list()];
-  });
-
-  protected readonly isEditing = computed(() => this.canAdd() || this.canDelete());
-
-  protected addToAdventurer(weapon: Weapon): void {
-    this.weaponService.obtainWeapon(weapon.key);
-  }
-
-  protected removeFromAdventurer(weapon: Weapon): void {
-    this.weaponService.releaseWeapon(weapon.key);
-  }
-
-  protected toggleMasteredWeapon(weapon: Weapon): void {
-    this.weaponService.masteredWeaponKey.set(
-      weapon.key === this.masteredWeapon() ? undefined : weapon.key
-    );
-  }
+  protected readonly weapons = computed<ListItem<WeaponItem>[]>(() =>
+    this.weaponService.ownedWeapons().map((weapon) => ({
+      key: weapon.key,
+      name: weapon.name,
+      description: weapon.description,
+      baseItem: { ...weapon, mastered: this.weaponService.isMasteredWeapon(weapon) },
+    }))
+  );
 }

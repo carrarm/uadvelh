@@ -4,8 +4,18 @@
 
 @if (withInput()) {
   <mat-form-field class="ls-input-number">
-    <input matInput type="number" [(ngModel)]="value" min="0" />
+    <input
+      matInput
+      type="number"
+      [(ngModel)]="value"
+      [min]="minValue() ?? null"
+      [max]="maxValue() ?? null"
+    />
   </mat-form-field>
+}
+
+@if (showValue()) {
+  <div class="value-text">{{ value() }}</div>
 }
 
 <ls-stroked-icon-button (click)="addValue(1)">

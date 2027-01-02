@@ -1,6 +1,9 @@
 @if (visible()) {
-  <div class="message__container">
-    <mat-icon>info</mat-icon>
+  <div class="message__container" [class]="color()">
+    @if (icon()) {
+      <mat-icon>{{ icon() }}</mat-icon>
+    }
+
     <div>
       <div class="message__title"><ng-content select="[message-title]" /></div>
       <ng-content />

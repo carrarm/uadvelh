@@ -1,4 +1,4 @@
-import { Component, computed, input, model, output } from "@angular/core";
+import { Component, input, model, output } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
 import { StrokedIconButtonComponent } from "@components/common/stroked-icon-button/stroked-icon-button.component";
 import { FormsModule } from "@angular/forms";
@@ -24,6 +24,4 @@ export class ItemComponent<B> {
   public readonly removeItemTooltip = input("Retirer");
   public readonly edit = output<void>();
   public readonly remove = output<void>();
-
-  protected readonly itemImage = computed(() => this.item().image || "default");
 }
