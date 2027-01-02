@@ -29,6 +29,9 @@ import { MatIcon } from "@angular/material/icon";
   templateUrl: "./message.component.html",
 })
 export class MessageComponent {
+  public readonly color = input<"neutral" | "primary" | "danger">("neutral");
+  public readonly icon = input<string>();
+
   /**
    * Prefer this property over an `@if` when the `role` attribute is set: the live region
    * must already exist in the DOM for screen readers to announce the message.

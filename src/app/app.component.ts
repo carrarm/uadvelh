@@ -28,6 +28,7 @@ export class AppComponent {
   private registerIcons(): void {
     const customIcons = [
       "bag",
+      "book",
       "d10",
       "fire",
       "heart",

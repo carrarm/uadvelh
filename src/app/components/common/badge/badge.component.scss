@@ -1,5 +1,7 @@
 .badge {
-  padding: 0.25rem 0.7rem;
+  --ls-mat-icon-size: 1em;
+
+  padding: var(--ls-badge-padding-y, 0.25rem) var(--ls-badge-padding-x, 0.7rem);
   border-radius: 20px;
   background: linear-gradient(
     135deg,

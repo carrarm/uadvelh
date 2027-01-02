@@ -3,16 +3,16 @@
 <mat-dialog-content>
   <div class="content">
     <section class="content__list">
-      <div class="ls-section__title">Actives</div>
-      <ls-cropped-frame>
-        <ls-discipline-list list="known" canDelete />
-      </ls-cropped-frame>
-    </section>
-
-    <section class="content__list">
       <div class="ls-section__title">Disponibles</div>
       <ls-cropped-frame>
         <ls-discipline-list list="unknown" canAdd />
+      </ls-cropped-frame>
+    </section>
+    
+    <section class="content__list">
+      <div class="ls-section__title">Actives</div>
+      <ls-cropped-frame>
+        <ls-discipline-list list="known" canDelete />
       </ls-cropped-frame>
     </section>
   </div>

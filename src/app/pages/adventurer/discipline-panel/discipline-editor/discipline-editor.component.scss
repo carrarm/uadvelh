@@ -11,7 +11,9 @@
 
 @media (max-width: 1000px) {
   .content {
-    flex-direction: column;
+    // The landscape layout shows the available disciplines first: reverse the order in portrait layout
+    // to have direct access to the owned disciplines
+    flex-direction: column-reverse;
   }
 
   .content__list {

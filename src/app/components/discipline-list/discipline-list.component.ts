@@ -6,8 +6,6 @@ import {
   input,
   signal,
 } from "@angular/core";
-
-import { MatMiniFabButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
 import { Discipline } from "@core/data/disciplines/discipline.model";
 import { DisciplinesService } from "@core/services/disciplines.service";
@@ -17,16 +15,19 @@ import { WeaponService } from "@core/services/weapon.service";
 import { D10FieldComponent } from "@components/common/d10-field/d10-field.component";
 import { MASTERY_WEAPONS } from "@core/data/weapons";
 import { DividerComponent } from "@components/common/divider/divider.component";
+import { StrokedIconButtonComponent } from "@components/common/stroked-icon-button/stroked-icon-button.component";
+import { MatTooltip } from "@angular/material/tooltip";
 
 @Component({
   selector: "ls-discipline-list",
   imports: [
-    MatMiniFabButton,
     MatIcon,
     DisciplineRowComponent,
     NgTemplateOutlet,
     D10FieldComponent,
     DividerComponent,
+    StrokedIconButtonComponent,
+    MatTooltip,
   ],
   templateUrl: "./discipline-list.component.html",
   styleUrl: "./discipline-list.component.scss",
@@ -53,7 +54,7 @@ export class DisciplineListComponent {
   });
   protected readonly withDescription = computed(() => this.text() === "full");
   protected readonly d10Value = computed(() =>
-    this.weaponService.masteredWeaponKey()
+    this.weaponService.masteredWeaponType()
       ? MASTERY_WEAPONS.findIndex(
           (w) => w.key === this.weaponService.masteredWeaponKey()
         ) + 1

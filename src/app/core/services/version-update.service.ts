@@ -11,19 +11,19 @@ export class VersionUpdateService {
     this.workerUpdates.versionUpdates.subscribe((versionUpdate) => {
       switch (versionUpdate.type) {
         case "VERSION_DETECTED":
-          console.log(`Downloading new app version: ${versionUpdate.version.hash}`);
+          console.info(`Downloading new app version: ${versionUpdate.version.hash}`);
           break;
 
         case "VERSION_READY":
-          console.log(`Current app version: ${versionUpdate.currentVersion.hash}`);
-          console.log(
+          console.info(`Current app version: ${versionUpdate.currentVersion.hash}`);
+          console.info(
             `New app version ready for use: ${versionUpdate.latestVersion.hash}`
           );
           this.newVersionReady.set(true);
           break;
 
         case "VERSION_INSTALLATION_FAILED":
-          console.log(
+          console.info(
             `Failed to install app version '${versionUpdate.version.hash}': ${versionUpdate.error}`
           );
           break;

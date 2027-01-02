@@ -1,12 +1,13 @@
 import { computed, effect, Service, signal } from "@angular/core";
 import { Note } from "@core/data/note";
 import { getFromStorage } from "@core/utils/storage.utils";
+import { Weapon } from "@core/data/weapons";
 
 interface AdventureStorage {
   paragraph: number;
   notes: Note[];
   disciplines: string[];
-  weapons: string[];
+  weapons: Weapon[];
   weaponMastery?: string;
 }
 
@@ -28,7 +29,7 @@ export class AdventureStateService {
   public readonly paragraph = signal(initialState.paragraph);
   public readonly notes = signal(initialState.notes);
   public readonly knownDisciplines = signal(new Set(initialState.disciplines));
-  public readonly ownedWeapons = signal(new Set(initialState.weapons));
+  public readonly ownedWeapons = signal(initialState.weapons);
   public readonly masteredWeapon = signal(initialState.weaponMastery);
 
   public readonly pinnedNote = computed(
@@ -50,9 +51,9 @@ export class AdventureStateService {
 
   public resetAll(): void {
     this.paragraph.set(defaultState.paragraph);
-    this.notes.set(defaultState.notes);
+    this.notes.set([...defaultState.notes]);
     this.knownDisciplines.set(new Set(defaultState.disciplines));
-    this.ownedWeapons.set(new Set(defaultState.weapons));
+    this.ownedWeapons.set([...defaultState.weapons]);
     this.masteredWeapon.set(undefined);
   }
 }

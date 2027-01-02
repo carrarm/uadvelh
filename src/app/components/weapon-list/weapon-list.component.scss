@@ -4,20 +4,15 @@
   gap: var(--ls-table-row-space);
 }
 
-.weapon {
-  width: 100%;
-
-  display: flex;
-  justify-content: space-between;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  .weapon__description {
-    font-size: 0.8rem;
-    color: var(--ls-text-description-color);
-  }
-}
-
 ls-message:not(:empty) {
   margin-bottom: 1rem;
+}
+
+ls-badge {
+  --ls-badge-padding-y: 0.2rem;
+  --ls-badge-padding-x: 0.5rem;
+
+  mat-icon {
+    margin-right: 0.3rem;
+  }
 }

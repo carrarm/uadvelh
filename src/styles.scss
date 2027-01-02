@@ -108,6 +108,8 @@ body {
 .ls-row-description__text {
   font-size: 0.95rem;
   color: var(--ls-text-description-color);
+  white-space: pre;
+  text-wrap: wrap;
 }
 
 fieldset {
@@ -140,4 +142,9 @@ fieldset {
 .ls-popover {
   background-color: var(--mat-menu-container-color);
   padding: 1rem;
+}
+
+.ls-btn-neutral {
+  --mat-button-outlined-label-text-color: #b5b5b5;
+  --mat-button-outlined-outline-color: #b5b5b5;
 }
