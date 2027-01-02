@@ -1,0 +1,1 @@
+import{At as Ic,On as kE,St as Dc,en as ZI}from"./main-6ONRT2MP.js";var a=(()=>{class t{static{this.ɵfac=function(e){return new(e||t)}}static{this.ɵcmp=kE({type:t,selectors:[[`ls-history`]],decls:2,vars:0,template:function(e,m){e&1&&(Ic(0,`p`),ZI(1,`history works!`),Dc())},encapsulation:2})}}return t})();export{a as HistoryComponent};
